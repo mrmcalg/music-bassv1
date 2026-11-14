@@ -109,22 +109,40 @@ def _frame_cosine(a, b, weights=None):
     return float(np.sum(cos * w))
 
 
-def score_audio(y_orig, y_syn, est_onsets, sr=SR):
-    """Puntaje 0..1 y desglose. y_orig y y_syn: misma longitud y sr."""
+def reference_features(y_orig, sr=SR, hop=512):
+    """Lo que score_audio mide del audio original. No depende de la tab, asi que la
+    auto-mejora lo calcula una vez y lo reutiliza en todos los intentos."""
+    import librosa
+
+    kw = dict(sr=sr, hop_length=hop, fmin=librosa.note_to_hz("C1"), n_bins=48, bins_per_octave=12)
+    return {
+        "n": len(y_orig), "sr": sr, "hop": hop,
+        "onsets": librosa.onset.onset_detect(y=y_orig, sr=sr, hop_length=hop, units="time"),
+        "rms": librosa.feature.rms(y=y_orig, hop_length=hop)[0],
+        "chroma": librosa.feature.chroma_cqt(y=y_orig, sr=sr, hop_length=hop, fmin=librosa.note_to_hz("C1")),
+        "cqt": np.abs(librosa.cqt(y_orig, **kw)),
+    }
+
+
+def score_audio(y_orig, y_syn, est_onsets, sr=SR, ref=None):
+    """Puntaje 0..1 y desglose. y_orig y y_syn: misma longitud y sr.
+    ref: reference_features(y_orig) ya calculado; si no sirve para este caso se recalcula."""
     import librosa
 
     n = min(len(y_orig), len(y_syn))
     y_orig, y_syn = y_orig[:n], y_syn[:n]
     hop = 512
+    if ref is None or (ref["n"], ref["sr"], ref["hop"]) != (n, sr, hop):
+        ref = reference_features(y_orig, sr, hop)
 
-    ref_onsets = librosa.onset.onset_detect(y=y_orig, sr=sr, hop_length=hop, units="time")
+    ref_onsets = ref["onsets"]
     onset = _onset_f1(est_onsets, ref_onsets)
 
     # peso por energia del original: los silencios no deben dominar la media
-    rms_o = librosa.feature.rms(y=y_orig, hop_length=hop)[0]
+    rms_o = ref["rms"]
     rms_s = librosa.feature.rms(y=y_syn, hop_length=hop)[0]
 
-    c_o = librosa.feature.chroma_cqt(y=y_orig, sr=sr, hop_length=hop, fmin=librosa.note_to_hz("C1"))
+    c_o = ref["chroma"]
     c_s = librosa.feature.chroma_cqt(y=y_syn, sr=sr, hop_length=hop, fmin=librosa.note_to_hz("C1"))
     m = min(c_o.shape[1], c_s.shape[1], len(rms_o))
     w = rms_o[:m] ** 2
@@ -132,7 +150,7 @@ def score_audio(y_orig, y_syn, est_onsets, sr=SR):
 
     # CQT con octava (4 octavas desde E1): castiga los errores de octava que el chroma no ve
     kw = dict(sr=sr, hop_length=hop, fmin=librosa.note_to_hz("C1"), n_bins=48, bins_per_octave=12)
-    q_o = np.abs(librosa.cqt(y_orig, **kw))
+    q_o = ref["cqt"]
     q_s = np.abs(librosa.cqt(y_syn, **kw))
     m2 = min(q_o.shape[1], q_s.shape[1], len(rms_o))
     cqt = _frame_cosine(q_o[:, :m2], q_s[:, :m2], rms_o[:m2] ** 2)
@@ -149,10 +167,10 @@ def score_audio(y_orig, y_syn, est_onsets, sr=SR):
     return round(total, 4), parts
 
 
-def score_result(result, y_orig, sr=SR):
+def score_result(result, y_orig, sr=SR, ref=None):
     events = tab_events(result)
     syn = synth_events(events, len(y_orig), sr)
-    return score_audio(y_orig, syn, [e[0] for e in events], sr)
+    return score_audio(y_orig, syn, [e[0] for e in events], sr, ref=ref)
 
 
 # ------------------------------------------------------------ aprendizaje global
@@ -200,12 +218,16 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=14, on_stage=lambda 
     rejilla y digitacion. Si bpm es None prueba tambien x1/2 y x2 del tempo estimado.
     """
     history = []
+    ref = None                       # rasgos del original: se calculan en el primer intento y se reutilizan
 
     def run(params):
+        nonlocal ref
         res = pipeline.build_result(bass, raw, y, sr, bpm=params["bpm"], clean=params["clean"],
                                     min_amp=params["min_amp"], legato_ratio=params["legato_ratio"],
                                     min_len=params["min_len"])
-        total, parts = score_result(res, y, sr)
+        if ref is None:
+            ref = reference_features(y, sr)
+        total, parts = score_result(res, y, sr, ref=ref)
         history.append({"params": dict(params), "score": total, "parts": parts})
         log.info("Auto-mejora intento %d: %s -> %.4f", len(history), params, total)
         return res, total, parts
