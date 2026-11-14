@@ -219,12 +219,13 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=14, on_stage=lambda 
     """
     history = []
     ref = None                       # rasgos del original: se calculan en el primer intento y se reutilizan
+    beat_cache = {}                  # beat_track por bpm inicial: mismo audio en todos los intentos
 
     def run(params):
         nonlocal ref
         res = pipeline.build_result(bass, raw, y, sr, bpm=params["bpm"], clean=params["clean"],
                                     min_amp=params["min_amp"], legato_ratio=params["legato_ratio"],
-                                    min_len=params["min_len"])
+                                    min_len=params["min_len"], beat_cache=beat_cache)
         if ref is None:
             ref = reference_features(y, sr)
         total, parts = score_result(res, y, sr, ref=ref)

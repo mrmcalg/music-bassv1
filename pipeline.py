@@ -370,17 +370,25 @@ def audit_notes(y, sr, notes, level="normal"):
 
 
 # ---------------------------------------------------------------- 3. ritmo
-def quantize(wav: Path, notes, bpm=None, y=None, sr=None):
+def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None):
     """Asigna cada nota a una rejilla de semicorcheas.
 
     Devuelve (bpm, {slot: nota}, t0, step): t0 es el instante (s) del hueco 0 y
     step la duración (s) de una semicorchea, así que el hueco n suena en t0 + n*step.
+    beat_cache: dict opcional {bpm inicial: (tempo, beats)} para no repetir beat_track
+    sobre el MISMO audio (lo usa la auto-mejora, que llama aqui una vez por intento).
     """
     import librosa
 
     if y is None:
         y, sr = load_mono(wav)
-    tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=bpm or 120.0, units="time")
+    start_bpm = bpm or 120.0
+    if beat_cache is not None and start_bpm in beat_cache:
+        tempo, beats = beat_cache[start_bpm]
+    else:
+        tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=start_bpm, units="time")
+        if beat_cache is not None:
+            beat_cache[start_bpm] = (tempo, beats)
     est = float(bpm) if bpm else float(np.atleast_1d(tempo)[0])
     if not est > 0:  # beat_track puede devolver 0 en audio casi sin golpes
         est = 120.0
@@ -618,7 +626,7 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
 
 
 def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legato_ratio=None,
-                 min_len=0.0, on_stage=lambda _t: None, t_start=None):
+                 min_len=0.0, on_stage=lambda _t: None, t_start=None, beat_cache=None):
     """Todo lo que va despues de Basic Pitch. Es barato: el bucle de auto-mejora lo repite
     con otros parametros sin volver a detectar notas."""
     def stage(name):
@@ -642,7 +650,7 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
         raise RuntimeError("No se detectaron notas en el stem de bajo.")
 
     stage("Ajustando al ritmo")
-    est, slots, extras, t0_grid, step = quantize(bass, notes, bpm, y=y, sr=sr)
+    est, slots, extras, t0_grid, step = quantize(bass, notes, bpm, y=y, sr=sr, beat_cache=beat_cache)
     log.info("BPM usado: %.2f, notas en rejilla: %d, hueco 0 en %.3f s, semicorchea %.4f s",
              est, len(slots), t0_grid, step)
 
