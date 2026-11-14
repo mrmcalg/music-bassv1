@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tablatura de bajo desde un mp3</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fog: #dde3e6;
+    --panel: #f6f8f9;
+    --field: #ffffff;
+    --line: #aab6bc;
+    --ink: #1b2a33;
+    --muted: #55656e;
+    --teal: #0e6b6b;
+    --teal-dark: #0a5252;
+    --note: #0e6b6b;
+    --measure: rgba(14, 107, 107, .12);
+    --play: #c2410c;
+    --amber: #8a5a00;
+    --error: #a4262c;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fog: #10171b;
+      --panel: #192329;
+      --field: #0f171b;
+      --line: #3a4a53;
+      --ink: #e6ecef;
+      --muted: #9db0ba;
+      --teal: #13807f;
+      --teal-dark: #0f6b6a;
+      --note: #6fd3cb;
+      --measure: rgba(111, 211, 203, .14);
+      --play: #ffb066;
+      --amber: #e8a93a;
+      --error: #ff8f94;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fog); color: var(--ink);
+    font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin: 0 0 12px; font-weight: 700; letter-spacing: -0.01em; }
+  .lede { max-width: 62ch; color: var(--muted); margin: 0 0 32px; }
+  form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; background: var(--panel); padding: 20px; border-radius: 6px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+  input[type=file], input[type=number], select {
+    font: inherit; font-size: 1rem; color: var(--ink); padding: 8px; background: var(--field);
+    border: 1px solid var(--line); border-radius: 4px;
+  }
+  input[type=number] { width: 120px; }
+  input[type=number].sm { width: 74px; padding: 6px 8px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1rem; padding: 10px 18px; border: 0; border-radius: 4px;
+    background: var(--teal); color: #fff; cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--teal-dark); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.secondary { background: transparent; color: var(--note); border: 2px solid var(--note); }
+  button.secondary:hover:not(:disabled) { background: var(--measure); color: var(--note); }
+  button.sm { padding: 6px 12px; font-size: .95rem; }
+  :focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  label.check { flex-direction: row; align-items: flex-start; gap: 10px; flex-basis: 100%; color: var(--ink); font-size: 1rem; }
+  label.check input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--teal); }
+  label.check small { display: block; color: var(--muted); font-size: .85rem; }
+  label.inline { flex-direction: row; align-items: center; gap: 8px; }
+  label.inline input { width: 18px; height: 18px; accent-color: var(--teal); }
+  #status { margin: 20px 0 0; min-height: 1.6em; }
+  #status.error { color: var(--error); white-space: pre-wrap; font-family: var(--mono); font-size: .85rem; }
+  #result { margin-top: 32px; display: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .bar p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .player { background: var(--panel); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 14px; }
+  .prow { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .prow.opts { align-items: flex-end; }
+  #play { min-width: 150px; }
+  #seek { flex: 1; min-width: 160px; accent-color: var(--teal); }
+  .time { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+  .grp { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--muted); }
+  .grp .row { display: flex; align-items: center; gap: 8px; }
+
+  .tab-wrap { background: var(--panel); border-radius: 6px; padding: 12px 16px; overflow-x: auto; }
+  svg.tab { display: block; width: 100%; height: auto; cursor: crosshair; }
+  svg.tab text { font-family: var(--mono); user-select: none; }
+  svg.tab .st { stroke: var(--ink); }
+  svg.tab .sl { fill: var(--ink); font-size: 12px; font-weight: 700; }
+  svg.tab .mn { fill: var(--muted); font-size: 10px; }
+  svg.tab .hit { fill: transparent; cursor: pointer; }
+  svg.tab .gh { fill: var(--teal); fill-opacity: .25; stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 3 2; pointer-events: none; }
+  svg.tab .gh.bad { fill: var(--error); fill-opacity: .2; stroke: var(--error); }
+  svg.tab .gt { fill: var(--ink); font-size: 12px; font-weight: 700; pointer-events: none; }
+  svg.tab .nb { fill: var(--panel); }
+  svg.tab .nt { fill: var(--note); font-size: 12px; font-weight: 700; }
+  svg.tab .ar { fill: var(--amber); font: 700 10px var(--mono); }
+  svg.tab .x2 { fill: var(--note); font: 700 11px var(--mono); opacity: .95; }
+  svg.tab .jp { fill: none; stroke: var(--amber); stroke-width: 1.8; }
+  svg.tab .ovm { fill: var(--measure); pointer-events: none; }
+  svg.tab .ovp { stroke: var(--play); stroke-width: 3; pointer-events: none; }
+  svg.tab .ovn { fill: var(--teal); pointer-events: none; }
+  svg.tab .ovt { fill: #fff; font-size: 12px; font-weight: 700; pointer-events: none; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; margin-top: 14px; }
+  .tools input[type=range] { width: 220px; accent-color: var(--teal); }
+  .wave { background: var(--panel); border-radius: 6px; padding: 10px 16px 12px; margin-bottom: 12px; }
+  .wave-head { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; margin-bottom: 6px; }
+  .wave-head span { color: var(--muted); font-size: .88rem; }
+  #wave { width: 100%; height: 110px; display: block; border-radius: 4px; background: var(--field); cursor: pointer; touch-action: manipulation; }
+  .vb { background: var(--panel); border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; }
+  .vb-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-bottom: 6px; }
+  .vb-read { color: var(--muted); font-size: .92rem; min-height: 1.3em; }
+  .vb-read b { color: var(--ink); }
+  .vb-read .ok { color: var(--teal); font-weight: 700; }
+  .vb-read .bad { color: var(--amber); font-weight: 700; }
+  .vb-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .vb-svg .fret { stroke: var(--line); stroke-width: 1; }
+  .vb-svg .nut { stroke: var(--ink); stroke-width: 4; }
+  .vb-svg .str { stroke: var(--ink); opacity: .7; }
+  .vb-svg .inl { fill: var(--line); opacity: .5; }
+  .vb-svg .num { fill: var(--muted); font: 11px var(--mono); text-anchor: middle; }
+  .vb-svg .sn { fill: var(--ink); font: 700 13px var(--mono); text-anchor: middle; }
+  .vb-svg .hit { fill: transparent; cursor: pointer; }
+  .vb-svg .hit:hover { fill: var(--measure); }
+  .vb-svg .cur { fill: var(--teal); }
+  .vb-svg .cur.dim { fill: none; stroke: var(--teal); stroke-width: 2; }
+  .vb-svg .prev { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 3 3; }
+  .vb-svg .next { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 3; }
+  .vb-svg .you { fill: var(--play); }
+  .vb-svg .cl { fill: #fff; font: 700 11px var(--mono); text-anchor: middle; pointer-events: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .9rem; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+  .hint { color: var(--muted); font-size: .9rem; max-width: 74ch; }
+
+  .menu { position: absolute; z-index: 20; min-width: 220px; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 28px rgba(0,0,0,.3);
+    padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .menu .mt { font-size: .78rem; color: var(--muted); padding: 4px 10px; }
+  .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
+  .menu button, .menu button:hover:not(:disabled) { text-align: left; font-weight: 400; font-size: .95rem; padding: 7px 10px; border-radius: 4px; color: var(--ink); background: transparent; }
+  .menu button:hover:not(:disabled) { background: var(--measure); }
+  .menu button[aria-current="true"] { font-weight: 700; color: var(--note); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Del mp3 a la tablatura de bajo</h1>
+  <p class="ver" id="ver" style="font-size:.82rem;color:var(--muted);margin:2px 0 0">Versión de la página: <span id="pv">__PAGE_VERSION__</span></p>
+  <p class="lede">Todo se procesa en tu computadora. El archivo no sale de ella.</p>
+
+  <form id="form">
+    <label>Archivo mp3
+      <input type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a" required>
+    </label>
+    <label>BPM (opcional)
+      <input type="number" id="bpm" min="40" max="240" step="0.1" placeholder="auto">
+    </label>
+    <label>Limpieza del audio
+      <select id="clean">
+        <option value="suave">Suave</option>
+        <option value="normal" selected>Normal</option>
+        <option value="agresiva">Agresiva</option>
+        <option value="ninguna">Ninguna</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="bassonly" checked>
+      <span>Este archivo ya es solo el bajo<small>Se omite Demucs: es más rápido. Desmárcalo si subes la canción completa.</small></span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="autoimp">
+      <span>Auto-mejora<small>Prueba varios ajustes (tempo, limpieza…) y se queda con el que más se parece al bajo original. Más lento: hasta 14 intentos extra, sin repetir la detección de notas.</small></span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="consensus">
+      <span>Consenso a varias velocidades<small>Transcribe el bajo a 1×, 0.8× y 0.5× y conserva solo las notas en las que coinciden al menos 2. Más fiable en pasajes rápidos; la detección de notas tarda unas 3 veces más.</small></span>
+    </label>
+    <button type="submit" id="go">Generar tablatura</button>
+  </form>
+  <p id="status" role="status"></p>
+
+  <section id="result">
+    <div class="bar">
+      <p id="meta"></p>
+      <button type="button" class="secondary" id="saveProject" style="display:none">Guardar proyecto</button>
+      <button type="button" class="secondary" id="pdf">Descargar PDF</button>
+    </div>
+
+    <div class="player" role="group" aria-label="Reproductor">
+      <div class="prow">
+        <button type="button" id="play">▶ Reproducir</button>
+        <span class="time" id="tcur">0:00</span>
+        <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Posición en el audio">
+        <span class="time" id="tdur">0:00</span>
+      </div>
+      <div class="prow opts">
+        <label>Escuchar
+          <select id="src">
+            <option value="orig">Original</option>
+            <option value="synth">Tablatura (sintetizada)</option>
+            <option value="both">Ambos a la vez</option>
+          </select>
+        </label>
+        <label>Velocidad
+          <select id="rate">
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+          </select>
+        </label>
+        <div class="grp">Repetir compases
+          <div class="row">
+            <input type="number" class="sm" id="loopA" min="1" value="1" aria-label="Compás inicial">
+            <span>a</span>
+            <input type="number" class="sm" id="loopB" min="1" value="4" aria-label="Compás final">
+            <label class="inline"><input type="checkbox" id="loopOn"> activar</label>
+          </div>
+        </div>
+        <label>Ajuste de sincronía (ms)
+          <input type="number" class="sm" id="nudge" value="0" step="10" min="-500" max="500">
+        </label>
+        <label class="inline"><input type="checkbox" id="follow" checked> Seguir con la vista</label>
+      </div>
+    </div>
+    <audio id="audio" preload="auto"></audio>
+
+    <p id="audit" style="color:var(--muted);font-size:.9rem;margin:0 0 12px"></p>
+
+    <div class="wave" id="wavewrap">
+      <div class="wave-head"><b>Pista de audio</b><span id="wavemsg">Onda del audio con las notas detectadas encima. La barra roja es el momento actual; haz clic para saltar.</span></div>
+      <canvas id="wave" aria-label="Onda del audio con las notas detectadas"></canvas>
+    </div>
+
+    <div class="vb" id="vbwrap">
+      <div class="vb-head"><b>Bajo virtual</b><span class="vb-read" id="vbread">Reproduce o haz clic en un traste para oír esa nota.</span></div>
+      <svg class="vb-svg" id="vb" viewBox="0 0 960 150" aria-label="Mástil de bajo virtual"></svg>
+    </div>
+
+    <div class="tab-wrap"><svg class="tab" id="tab" aria-label="Tablatura de bajo"></svg></div>
+
+    <ul class="legend" aria-label="Leyenda">
+      <li><i style="background: var(--teal)"></i>nota que suena ahora</li>
+      <li><i style="background: var(--note); opacity: .55"></i>en la pista de audio: nota detectada (bloque con su nombre)</li>
+      <li><i style="border: 2px dashed var(--amber)"></i>en el bajo virtual: nota anterior</li>
+      <li><i style="border: 2px dashed var(--muted)"></i>en el bajo virtual: nota siguiente</li>
+      <li><i style="background: var(--play)"></i>en el bajo virtual: lo que tocaste tú</li>
+      <li><i style="background: var(--play); width: 4px"></i>posición en el compás</li>
+      <li><i style="border: 2px solid var(--amber)"></i>salto de 4 o más trastes respecto a la nota anterior</li>
+      <li><b style="color: var(--amber); font: 700 12px var(--mono)">h</b> / <b style="color: var(--amber); font: 700 12px var(--mono)">p</b> ligado: hammer-on o pull-off (no se vuelve a pulsar)</li>
+      <li><i style="background: var(--note); opacity: .95"></i>dos cifras en la misma columna: se tocan a la vez</li>
+    </ul>
+
+    <div class="tools">
+      <label>Prioridad de quedarse en una posición: <b id="moveval">1.0</b>
+        <input type="range" id="move" min="0.2" max="3" step="0.1" value="1">
+      </label>
+      <button type="button" class="secondary" id="refret">Recalcular digitación</button>
+      <div class="grp">Alinear compases (1 paso = una semicorchea)
+        <div class="row">
+          <button type="button" class="secondary sm" id="shL4" aria-label="Mover las notas 4 pasos a la izquierda" title="Notas 4 pasos a la izquierda">◀◀</button>
+          <button type="button" class="secondary sm" id="shL1" aria-label="Mover las notas 1 paso a la izquierda" title="Notas 1 paso a la izquierda">◀</button>
+          <button type="button" class="secondary sm" id="shR1" aria-label="Mover las notas 1 paso a la derecha" title="Notas 1 paso a la derecha">▶</button>
+          <button type="button" class="secondary sm" id="shR4" aria-label="Mover las notas 4 pasos a la derecha" title="Notas 4 pasos a la derecha">▶▶</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">Es una propuesta generada del audio, no la digitación del bajista: el audio solo dice qué nota suena,
+      no en qué cuerda se tocó. Haz clic en el número de un compás para saltar a él. Haz clic sobre una nota para ver
+      sus posiciones alternativas, cambiarla o borrarla, o sobre un punto vacío de una cuerda para añadir una nota.
+      Las líneas de arriba a abajo son G, D, A, E. Recalcular la digitación reemplaza las posiciones elegidas a mano.</p>
+  </section>
+</main>
+
+<script src="tabcore.js"></script>
+<script>
+const { SLOTS, STRING_ROWS, THICKNESS, OPEN, NAMES, MAXF, JUMP, GAP, TOP, MEASURE_W, LEFT, BOTTOM_PAD, ROW_H,
+        perRow, origin, cellX } = TabCore;   // geometría compartida con mixer.html (static/tabcore.js)
+
+let data = null;                 // {bpm, measures, times, t0, step, note_count}
+let events = [];                 // notas ordenadas por tiempo, para resaltar y sintetizar
+let dirty = false;               // hay posiciones editadas a mano
+let objUrl = null;               // URL local del archivo subido
+let title = "Tablatura de bajo";
+let ov = null;                   // elementos del cursor sobre el SVG
+
+const $ = (id) => document.getElementById(id);
+const audio = $("audio");
+const statusEl = $("status");
+
+/* ---------- copia offline (tablatura-offline.html, se abre con doble clic, sin servidor) ----------
+   El servidor la genera con window.BASSTAB_OFFLINE = {project, audio, wave, pdf, ...}. El audio se
+   enlaza con ruta relativa al mp3 original de la carpeta. Los cambios se guardan en este navegador
+   (localStorage) y se descarga un project.json para copiarlo a la carpeta. */
+const OFF = window.BASSTAB_OFFLINE || null;
+const OFF_KEY = OFF ? "basstab-offline:" + OFF.project.id : "";
+function offlineEdits() {           // cambios guardados offline sobre ESTA version del project.json
+  try {
+    const s = JSON.parse(localStorage.getItem(OFF_KEY) || "null");
+    return s && s.base === OFF.project.saved ? s : null;
+  } catch (e) { return null; }
+}
+if (OFF) {
+  $("form").style.display = "none";
+  document.querySelector(".lede").textContent = "Copia offline: funciona sin M03. Transcribir y recalcular la digitación necesitan M03 encendido (arrancar.bat).";
+}
+
+function setStatus(msg, isError = false) {
+  statusEl.textContent = msg;
+  statusEl.className = isError ? "error" : "";
+}
+
+/* ---------- subir y transcribir ---------- */
+$("form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = $("file").files[0];
+  if (!f) return;
+  title = "Bajo - " + f.name.replace(/\.[^.]+$/, "");
+  if (objUrl) URL.revokeObjectURL(objUrl);
+  objUrl = URL.createObjectURL(f);
+  const body = new FormData();
+  body.append("file", f);
+  if ($("bpm").value) body.append("bpm", $("bpm").value);
+  body.append("bass_only", $("bassonly").checked ? "true" : "false");
+  body.append("clean", $("clean").value);
+  body.append("auto_improve", $("autoimp").checked ? "true" : "false");
+  body.append("consensus", $("consensus").checked ? "true" : "false");
+  $("go").disabled = true;
+  audio.pause();
+  $("result").style.display = "none";
+  setStatus("Subiendo archivo al servidor local…");
+  try {
+    const r = await fetch("/api/transcribe", { method: "POST", body });
+    if (!r.ok) throw new Error("El servidor rechazó el archivo (" + r.status + ").");
+    const { job_id } = await r.json();
+    await poll(job_id);
+  } catch (e) {
+    setStatus(e.message, true);
+  } finally {
+    $("go").disabled = false;
+  }
+});
+
+async function poll(id) {
+  for (;;) {
+    const r = await fetch("/api/jobs/" + id);
+    const job = await r.json();
+    if (job.status === "running") {
+      setStatus(job.stage + "… (puede tardar varios minutos en CPU)");
+      await new Promise((res) => setTimeout(res, 1500));
+    } else if (job.status === "done") {
+      data = job.result;
+      setStatus("");
+      show();
+      return;
+    } else {
+      throw new Error(job.error || "Error desconocido.");
+    }
+  }
+}
+
+/* ---------- abrir / guardar un proyecto (?project=<id>, lo genera el flujo n8n) ---------- */
+let projectId = null;
+
+async function loadProject(id) {
+  if (OFF) {
+    // sin fetch no hay espera: se cede un turno para que el resto del script (tnow, draw…) ya exista
+    await new Promise((res) => setTimeout(res, 0));
+    const ed = offlineEdits();
+    projectId = OFF.project.id;
+    title = (ed ? ed.title : OFF.project.title) || title;
+    data = ed ? ed.result : OFF.project.result;
+    objUrl = OFF.audio;
+    $("saveProject").style.display = "";
+    setStatus(ed ? "Abierto con los cambios que guardaste en este navegador." : "");
+    show();
+    return;
+  }
+  setStatus("Cargando proyecto…");
+  try {
+    for (;;) {                      // el flujo puede abrir la pagina mientras aun se transcribe
+      const r = await fetch("/api/projects/" + encodeURIComponent(id));
+      if (!r.ok) throw new Error("Proyecto no encontrado (" + r.status + ").");
+      const p = await r.json();
+      if (p.status === "running") {
+        setStatus((p.stage || "Procesando") + "…");
+        await new Promise((res) => setTimeout(res, 2000));
+        continue;
+      }
+      if (p.status !== "done") throw new Error(p.error || "Error desconocido.");
+      projectId = id;
+      title = p.title || title;
+      objUrl = "/api/projects/" + encodeURIComponent(id) + "/audio";
+      data = p.result;
+      $("saveProject").style.display = "";
+      setStatus("");
+      show();
+      return;
+    }
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+$("saveProject").addEventListener("click", async () => {
+  if (!projectId || !data) return;
+  if (OFF) { offlineSave(); return; }
+  const r = await fetch("/api/projects/" + encodeURIComponent(projectId), {
+    method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, result: data }),
+  });
+  setStatus(r.ok ? "Proyecto guardado." : "No se pudo guardar (" + r.status + ").", !r.ok);
+});
+
+function offlineSave() {
+  const saved = Date.now() / 1000;
+  let kept = true;
+  try { localStorage.setItem(OFF_KEY, JSON.stringify({ base: OFF.project.saved, saved, title, result: data })); }
+  catch (e) { kept = false; }
+  const proj = { ...OFF.project, title, result: data, saved };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(proj)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "project.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus((kept ? "Guardado en este navegador. " : "Este navegador no permitió guardar aquí. ") +
+    "Se descargó project.json: cópialo a la carpeta del proyecto (reemplaza el anterior) para que M03 y los HTML lo usen.");
+}
+
+const _pid = OFF ? OFF.project.id : new URLSearchParams(location.search).get("project");
+if (_pid) loadProject(_pid);
+
+function show() {
+  const n = data.measures.length;
+  dirty = false;
+  $("result").style.display = "block";
+  audio.src = objUrl;
+  $("loopA").max = n; $("loopB").max = n;
+  $("loopA").value = 1; $("loopB").value = Math.min(4, n);
+  $("loopOn").checked = false;
+  $("seek").value = 0;
+  applySource();
+  buildEvents();
+  draw();
+  resetSynthPointer();
+  waveLoad();
+  update();
+}
+
+/* ---------- geometría y dibujo ---------- */
+function updateMeta(jumps) {
+  const notes = data.measures.reduce((a, ms) => a + ms.filter(Boolean).length, 0);
+  $("meta").textContent = "Aprox. " + data.bpm + " BPM · " + data.measures.length + " compases · " +
+    notes + " notas · " + jumps + (jumps === 1 ? " salto" : " saltos") + " de " + JUMP + "+ trastes";
+  const nh = (data.arts || []).reduce((t, ms) => t + ms.filter((x) => x === "h").length, 0);
+  const np = (data.arts || []).reduce((t, ms) => t + ms.filter((x) => x === "p").length, 0);
+  const nx = (data.extras || []).reduce((t, ms) => t + ms.filter(Boolean).length, 0);
+  const extra = [];
+  if (nh) extra.push(nh + " hammer-on");
+  if (np) extra.push(np + " pull-off");
+  if (nx) extra.push(nx + (nx === 1 ? " doble cuerda" : " dobles cuerdas"));
+  if (extra.length) $("meta").textContent += " · " + extra.join(" · ");
+  const si = data.selfimprove;
+  if (si) {
+    const p = si.parts || {};
+    $("meta").textContent += " · Parecido al bajo original: " + Math.round(si.score * 100) + "%" +
+      (si.mejora > 0 ? " (auto-mejora +" + Math.round(si.mejora * 100) + " pts en " + si.intentos + " intentos)" : "") +
+      " [ritmo " + Math.round((p.onset_f1 || 0) * 100) + "%, notas " + Math.round((p.chroma || 0) * 100) +
+      "%, octava " + Math.round((p.cqt || 0) * 100) + "%]";
+  }
+  const cs = data.consenso;
+  if (cs) $("meta").textContent += " · Consenso (" + cs.corridas + " velocidades): " + cs.aceptadas + " de " + cs.candidatas + " notas con ≥2 votos";
+  const a = data.audit, el = $("audit");
+  if (!a) { el.textContent = ""; return; }
+  const quitadas = a.fuera_de_rango + a.armonico + a.duplicadas + a.flojas;
+  if (!quitadas && !a.octava) {
+    el.textContent = "Auditoría contra el audio: ninguna nota corregida ni descartada de " + a.entraron + ".";
+    return;
+  }
+  const partes = [];
+  if (a.octava) partes.push(a.octava + " de octava");
+  if (a.fuera_de_rango) partes.push(a.fuera_de_rango + " fuera del alcance del bajo");
+  if (a.armonico) partes.push(a.armonico + " armónicos de otra nota");
+  if (a.duplicadas) partes.push(a.duplicadas + " repetidas");
+  if (a.flojas) partes.push(a.flojas + " demasiado flojas (posible fuga de otro instrumento)");
+  el.textContent = "Auditoría contra el audio: de " + a.entraron + " notas candidatas se corrigieron o descartaron " +
+    partes.join(", ") + ". Si falta algo que sí tocabas, prueba con limpieza Suave o Ninguna.";
+}
+
+function draw() {
+  const r = TabCore.renderTab($("tab"), data);
+  ov = r.ov;
+  updateMeta(r.jumps);
+}
+
+window.addEventListener("resize", () => {
+  if (data && String(perRow()) !== $("tab").dataset.pr) { draw(); update(); }
+});
+
+/* ---------- tiempos y eventos ---------- */
+const nudgeS = () => { const v = parseFloat($("nudge").value); return (Number.isFinite(v) ? v : 0) / 1000; };
+const tnow = () => audio.currentTime + nudgeS();             // tiempo en la línea de tiempo del stem
+const slotTime = (m, k) => TabCore.slotTime(data, m, k);
+
+function buildEvents() { events = TabCore.buildEvents(data); }
+const posAtTime = (t) => TabCore.posAtTime(data, events, t);
+const timeAtPos = (p) => TabCore.timeAtPos(data, events, p);     // inversa de posAtTime
+const measureAudioTime = (mi) => timeAtPos((mi - 1) * SLOTS) - nudgeS();   // mi es 1-based
+const lastEventAtOrBefore = (t) => TabCore.lastEventAtOrBefore(events, t);
+
+/* ---------- cursor y nota activa ---------- */
+const fmt = (t) => Number.isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+let dragging = false, lastRow = -1;
+
+function updateTransport() {
+  $("tcur").textContent = fmt(audio.currentTime);
+  const d = audio.duration;
+  $("tdur").textContent = fmt(d);
+  if (Number.isFinite(d) && d > 0) {
+    $("seek").max = d;
+    if (!dragging) $("seek").value = audio.currentTime;
+  }
+}
+
+function update() {
+  if (!data || !ov) return;
+  updateTransport();
+  const t = tnow();
+  drawWave();
+  const c = TabCore.updateCursor(ov, data, events, t);
+  if (!c) { vbUpdate(-1, false); return; }
+  vbUpdate(c.i, c.active);
+  const row = c.row;
+  if (row !== lastRow) {
+    lastRow = row;
+    if ($("follow").checked && !audio.paused) keepInView();
+  }
+}
+
+function keepInView() {
+  const r = ov.p.getBoundingClientRect();
+  if (r.top < 90 || r.bottom > window.innerHeight - 90) {
+    window.scrollBy({ top: r.top - window.innerHeight * 0.35, behavior: "smooth" });
+  }
+}
+
+/* ---------- reproducción ---------- */
+let raf = 0, timer = 0;
+
+function frame() {
+  update();
+  raf = audio.paused ? 0 : requestAnimationFrame(frame);
+}
+
+function loopBounds() {
+  const n = data.measures.length;
+  const a = Math.min(n, Math.max(1, parseInt($("loopA").value, 10) || 1));
+  const b = Math.min(n, Math.max(a, parseInt($("loopB").value, 10) || a));
+  return [a, b];
+}
+
+function checkLoop() {
+  if (!data || !$("loopOn").checked || audio.paused) return;
+  const [a, b] = loopBounds();
+  if (audio.currentTime >= measureAudioTime(b + 1)) audio.currentTime = Math.max(0, measureAudioTime(a));
+}
+
+async function togglePlay() {
+  if (!data) return;
+  try {
+    if (audio.paused) { await ensureCtx(); await audio.play(); } else { audio.pause(); }
+  } catch (e) {
+    setStatus("El navegador no pudo reproducir este archivo (" + (e && e.message ? e.message : e) +
+      "). La tablatura sí se generó.", true);
+  }
+}
+
+audio.addEventListener("play", () => {
+  $("play").textContent = "⏸ Pausar";
+  resetSynthPointer();
+  if (!timer) timer = setInterval(tick, 25);
+  if (!raf) raf = requestAnimationFrame(frame);
+});
+audio.addEventListener("pause", () => {
+  $("play").textContent = "▶ Reproducir";
+  clearInterval(timer); timer = 0;
+  stopVoices();
+  update();
+});
+audio.addEventListener("ended", () => {
+  if (data && $("loopOn").checked) { audio.currentTime = Math.max(0, measureAudioTime(loopBounds()[0])); audio.play().catch(() => {}); }
+});
+audio.addEventListener("seeked", () => { stopVoices(); resetSynthPointer(); update(); });
+audio.addEventListener("durationchange", updateTransport);
+audio.addEventListener("loadedmetadata", updateTransport);
+audio.addEventListener("error", () => {
+  if (data) setStatus("El navegador no puede reproducir este formato de audio. La tablatura sí se generó.", true);
+});
+
+$("play").addEventListener("click", togglePlay);
+$("seek").addEventListener("input", () => { dragging = true; audio.currentTime = +$("seek").value; });
+$("seek").addEventListener("change", () => { dragging = false; });
+$("rate").addEventListener("change", () => {
+  audio.playbackRate = +$("rate").value;
+  audio.preservesPitch = true; audio.mozPreservesPitch = true; audio.webkitPreservesPitch = true;
+});
+$("nudge").addEventListener("change", () => { resetSynthPointer(); update(); });
+for (const id of ["loopA", "loopB"]) {
+  $(id).addEventListener("change", () => {
+    if (!data) return;
+    const [a, b] = loopBounds();
+    $("loopA").value = a; $("loopB").value = b;
+  });
+}
+$("loopOn").addEventListener("change", () => {
+  if (data && $("loopOn").checked && !audio.paused) {
+    const [a, b] = loopBounds();
+    const t = audio.currentTime;
+    if (t < measureAudioTime(a) || t >= measureAudioTime(b + 1)) audio.currentTime = Math.max(0, measureAudioTime(a));
+  }
+});
+$("src").addEventListener("change", async () => {
+  applySource();
+  if ($("src").value !== "orig") await ensureCtx();
+  resetSynthPointer();
+});
+function applySource() { audio.muted = $("src").value === "synth"; }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+  const tag = e.target && e.target.tagName;
+  if (e.code === "Space" && data && !["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(tag)) {
+    e.preventDefault(); togglePlay();
+  }
+});
+
+function seekToMeasure(mi) {
+  if (!data) return;
+  audio.currentTime = Math.max(0, measureAudioTime(mi));
+  update();
+}
+
+/* ---------- sintetizador de la tablatura (para comparar de oído) ---------- */
+let ctx = null, master = null, sIdx = 0, synth = null;
+
+async function ensureCtx() {
+  try {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+      synth = TabCore.makeSynth(ctx, master);
+    }
+    if (ctx.state === "suspended") await ctx.resume();
+  } catch (e) { ctx = null; synth = null; }
+}
+
+function resetSynthPointer() {
+  const t = tnow();
+  let lo = 0, hi = events.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (events[mid].t < t - 0.02) lo = mid + 1; else hi = mid;
+  }
+  sIdx = lo;
+}
+
+function stopVoices() { if (synth) synth.stop(); }
+
+function playNote(ev, when, rate) { synth.playNote(data, ev, when, rate); }
+function playFreq(freq, when, dur) { synth.playFreq(freq, when, dur); }
+
+function tick() {
+  checkLoop();
+  if (!data || !ctx || audio.paused || $("src").value === "orig") return;
+  const now = tnow(), rate = audio.playbackRate || 1;
+  while (sIdx < events.length && events[sIdx].t <= now + 0.15) {
+    const ev = events[sIdx++];
+    if (ev.t < now - 0.05) continue;            // ya pasó (por un salto en el audio)
+    playNote(ev, ctx.currentTime + Math.max(0, (ev.t - now) / rate), rate);
+  }
+}
+
+/* ---------- pista de audio ---------- */
+const WAVE = { span: 8, head: 0.25, pps: 100, peaks: null, max: 1, token: 0 };
+
+async function waveLoad() {
+  const my = ++WAVE.token;
+  WAVE.peaks = null;
+  $("wavemsg").textContent = "Leyendo la onda del audio…";
+  try {
+    if (OFF) {                     // desde file:// no se puede leer el audio: la onda viene precalculada
+      if (!OFF.wave) throw new Error("sin onda");
+      const bin = atob(OFF.wave), peaks = new Float32Array(bin.length);
+      for (let i = 0; i < bin.length; i++) peaks[i] = bin.charCodeAt(i) / 255;
+      WAVE.pps = OFF.pps || WAVE.pps; WAVE.peaks = peaks; WAVE.max = 1;
+      $("wavemsg").textContent = "Onda del audio con las notas detectadas encima. La barra roja es el momento actual; haz clic para saltar.";
+      drawWave();
+      return;
+    }
+    const buf = await (await fetch(objUrl)).arrayBuffer();
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const dec = await new OAC(1, 1, 22050).decodeAudioData(buf);
+    if (my !== WAVE.token) return;
+    const n = Math.ceil(dec.duration * WAVE.pps), peaks = new Float32Array(n), per = dec.sampleRate / WAVE.pps;
+    for (let c = 0; c < dec.numberOfChannels; c++) {
+      const d = dec.getChannelData(c);
+      for (let i = 0; i < n; i++) {
+        let mx = 0; const a = Math.floor(i * per), b = Math.min(d.length, Math.floor((i + 1) * per));
+        for (let j = a; j < b; j++) { const v = Math.abs(d[j]); if (v > mx) mx = v; }
+        if (mx > peaks[i]) peaks[i] = mx;
+      }
+    }
+    let m = 0; for (let i = 0; i < n; i++) if (peaks[i] > m) m = peaks[i];
+    WAVE.peaks = peaks; WAVE.max = m || 1;
+    $("wavemsg").textContent = "Onda del audio con las notas detectadas encima. La barra roja es el momento actual; haz clic para saltar.";
+  } catch (e) {
+    $("wavemsg").textContent = "No se pudo leer la onda de este archivo en el navegador; las notas se muestran igual.";
+  }
+  drawWave();
+}
+
+function drawWave() {
+  const cv = $("wave"); if (!cv || !data) return;
+  const dpr = window.devicePixelRatio || 1, W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+  if (!W || !H) return;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext("2d"), cs = getComputedStyle(document.documentElement);
+  const col = (n) => cs.getPropertyValue(n).trim() || "#888";
+  g.clearRect(0, 0, W, H);
+  const a = audio.currentTime || 0, t0 = a - WAVE.span * WAVE.head, px = W / WAVE.span;      // t0 = audio al borde izquierdo
+  const xOf = (t) => (t - t0) * px, mid = H * 0.42, amp = H * 0.36;
+  // onda
+  if (WAVE.peaks) {
+    g.fillStyle = col("--muted"); g.globalAlpha = 0.55;
+    for (let x = 0; x < W; x++) {
+      const ta = t0 + x / px, tb = t0 + (x + 1) / px;
+      let i0 = Math.floor(ta * WAVE.pps), i1 = Math.max(i0, Math.ceil(tb * WAVE.pps) - 1), mx = 0;
+      for (let i = Math.max(0, i0); i <= Math.min(WAVE.peaks.length - 1, i1); i++) if (WAVE.peaks[i] > mx) mx = WAVE.peaks[i];
+      const h = (mx / WAVE.max) * amp;
+      if (h > 0) g.fillRect(x, mid - h, 1, h * 2);
+    }
+    g.globalAlpha = 1;
+  }
+  g.strokeStyle = col("--line"); g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+  // notas detectadas (están en la línea de tiempo del stem: se desplazan por el ajuste de sincronía)
+  const nz = nudgeS(), by = H * 0.80, bh = H * 0.16, lo = t0 + nz, hi = t0 + WAVE.span + nz;
+  g.font = `700 ${Math.round(11 * dpr)}px ${col("--mono")}`; g.textAlign = "center"; g.textBaseline = "middle";
+  for (const ev of events) {
+    if (ev.e < lo || ev.t > hi) continue;
+    const n = data.measures[ev.m][ev.k], x1 = xOf(ev.t - nz), x2 = Math.max(x1 + 3, xOf(ev.e - nz));
+    const on = tnow() >= ev.t && tnow() < ev.e;
+    g.globalAlpha = on ? 1 : 0.55; g.fillStyle = col("--note");
+    g.fillRect(x1, by, x2 - x1, bh);
+    g.globalAlpha = 1;
+    if (x2 - x1 > 22 * dpr) { g.fillStyle = col("--panel"); g.fillText(noteName(OPEN[n[0]] + n[1]).replace(/\d/, ""), (x1 + x2) / 2, by + bh / 2 + 1); }
+  }
+  // barra de posición
+  const hx = xOf(a);
+  g.fillStyle = col("--play"); g.fillRect(hx - 1.5 * dpr, 0, 3 * dpr, H);
+}
+
+(function waveEvents() {
+  const cv = $("wave");
+  cv.addEventListener("click", (e) => {
+    if (!data) return;
+    const r = cv.getBoundingClientRect();
+    const t = audio.currentTime - WAVE.span * WAVE.head + ((e.clientX - r.left) / r.width) * WAVE.span;
+    audio.currentTime = Math.max(0, Math.min(audio.duration || t, t));
+    resetSynthPointer(); update();
+  });
+  window.addEventListener("resize", () => drawWave());
+})();
+
+/* ---------- bajo virtual ---------- */
+const VB = { x0: 44, fw: 44, top: 30, gap: 26, nf: 20 };
+const PC = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const noteName = (midi) => PC[midi % 12] + (Math.floor(midi / 12) - 1);
+const vbX = (f) => f === 0 ? VB.x0 - 16 : VB.x0 + (f - 0.5) * VB.fw;
+const vbY = (s) => VB.top + (3 - s) * VB.gap;          // G arriba, E abajo (como en la tablatura)
+let vbRef = null, vbShape = {}, vbYou = null, vbLastI = -2;
+
+function vbBuild() {
+  const svg = $("vb"), NS = "http://www.w3.org/2000/svg";
+  const add = (tag, attrs, parent = svg) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    parent.appendChild(el); return el;
+  };
+  svg.textContent = "";
+  const yTop = VB.top, yBot = VB.top + 3 * VB.gap;
+  for (const f of [3, 5, 7, 9, 12, 15, 17, 19]) {
+    if (f === 12) { add("circle", { class: "inl", cx: vbX(f), cy: (yTop + yBot) / 2 - VB.gap, r: 5 }); add("circle", { class: "inl", cx: vbX(f), cy: (yTop + yBot) / 2 + VB.gap, r: 5 }); }
+    else add("circle", { class: "inl", cx: vbX(f), cy: (yTop + yBot) / 2, r: 5 });
+  }
+  add("line", { class: "nut", x1: VB.x0, x2: VB.x0, y1: yTop - 8, y2: yBot + 8 });
+  for (let f = 1; f <= VB.nf; f++) add("line", { class: "fret", x1: VB.x0 + f * VB.fw, x2: VB.x0 + f * VB.fw, y1: yTop - 8, y2: yBot + 8 });
+  for (let s = 0; s < 4; s++) {
+    add("line", { class: "str", x1: VB.x0, x2: VB.x0 + VB.nf * VB.fw, y1: vbY(s), y2: vbY(s), "stroke-width": 1 + (3 - s) * 0.5 + 0.5 });
+    add("text", { class: "sn", x: 6, y: vbY(s) + 4.5 }).textContent = NAMES[s];
+  }
+  for (let f = 0; f <= VB.nf; f++) add("text", { class: "num", x: vbX(f), y: yBot + 30 }).textContent = f;
+  const layer = add("g", {});
+  const mk = (cls) => add("circle", { class: cls, r: 11, cx: -50, cy: -50 }, layer);
+  vbShape = { prev: mk("prev"), next: mk("next"), cur: mk("cur"), you: mk("you") };
+  vbShape.curT = add("text", { class: "cl", x: -50, y: -50 }, layer);
+  vbShape.youT = add("text", { class: "cl", x: -50, y: -50 }, layer);
+  for (let s = 0; s < 4; s++) for (let f = 0; f <= VB.nf; f++) {
+    const w = f === 0 ? 34 : VB.fw;
+    const r = add("rect", { class: "hit", x: vbX(f) - w / 2, y: vbY(s) - VB.gap / 2, width: w, height: VB.gap });
+    r.addEventListener("click", () => vbClick(s, f));
+  }
+}
+
+function vbPlace(shape, n, text) {
+  if (!n) { shape.setAttribute("cx", -50); shape.setAttribute("cy", -50); if (text) text.setAttribute("x", -50); return; }
+  shape.setAttribute("cx", vbX(n[1])); shape.setAttribute("cy", vbY(n[0]));
+  if (text) { text.setAttribute("x", vbX(n[1])); text.setAttribute("y", vbY(n[0]) + 4); }
+}
+
+function vbUpdate(i, active) {
+  if (!vbShape.cur) return;
+  const note = (j) => (j >= 0 && j < events.length) ? data.measures[events[j].m][events[j].k] : null;
+  const cur = i >= 0 ? note(i) : null;
+  vbRef = cur ? { s: cur[0], f: cur[1], midi: OPEN[cur[0]] + cur[1] } : null;
+  vbPlace(vbShape.prev, note(i - 1));
+  vbPlace(vbShape.next, note(i + 1));
+  vbPlace(vbShape.cur, cur, vbShape.curT);
+  vbShape.cur.setAttribute("class", "cur" + (active ? "" : " dim"));
+  vbShape.curT.textContent = cur ? (active ? noteName(vbRef.midi).replace(/\d/, "") : "") : "";
+  if (i !== vbLastI) {                      // cambió la nota de referencia: se retira tu marca y el texto vuelve a ser en vivo
+    vbLastI = i; vbYou = null; vbPlace(vbShape.you, null, vbShape.youT);
+  }
+  if (vbYou) return;
+  $("vbread").innerHTML = cur
+    ? (active ? "Suena" : "Última nota") + ": <b>" + noteName(vbRef.midi) + "</b> · cuerda " + NAMES[vbRef.s] + ", traste " + vbRef.f + " · " + (440 * Math.pow(2, (vbRef.midi - 69) / 12)).toFixed(1) + " Hz"
+    : "Reproduce o haz clic en un traste para oír esa nota.";
+}
+
+async function vbClick(s, f) {
+  const midi = OPEN[s] + f, freq = 440 * Math.pow(2, (midi - 69) / 12);
+  await ensureCtx();
+  if (ctx) playFreq(freq, ctx.currentTime, 0.9);
+  vbYou = { s, f, midi, audited: true };
+  vbPlace(vbShape.you, [s, f], vbShape.youT);
+  vbShape.youT.textContent = noteName(midi).replace(/\d/, "");
+  let cmp = "";
+  if (vbRef) {
+    const d = midi - vbRef.midi;
+    if (d === 0) cmp = ` · <span class="ok">coincide con la tab (${noteName(vbRef.midi)}, cuerda ${NAMES[vbRef.s]} traste ${vbRef.f})</span>`;
+    else if (d % 12 === 0) cmp = ` · <span class="bad">misma nota, ${Math.abs(d / 12)} octava(s) ${d > 0 ? "más aguda" : "más grave"} que la tab (${noteName(vbRef.midi)})</span>`;
+    else cmp = ` · <span class="bad">difiere ${d > 0 ? "+" : ""}${d} semitonos de la tab (${noteName(vbRef.midi)})</span>`;
+  } else cmp = " · aún no hay nota de la tab para comparar (reproduce o salta a un compás)";
+  $("vbread").innerHTML = `Tocaste <b>${noteName(midi)}</b> · cuerda ${NAMES[s]}, traste ${f} · ${freq.toFixed(1)} Hz` + cmp;
+}
+
+/* ---------- edición ---------- */
+function svgPoint(ev) {
+  const svg = $("tab"), r = svg.getBoundingClientRect();
+  const [vx, vy, vw, vh] = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+  return { x: vx + (ev.clientX - r.left) * vw / r.width, y: vy + (ev.clientY - r.top) * vh / r.height };
+}
+
+function edited() {
+  dirty = true;
+  buildEvents();
+  resetSynthPointer();
+  draw();
+  update();
+}
+
+function setNote(m, k, s, f) {
+  const old = data.measures[m][k];
+  const samePitch = old && OPEN[old[0]] + old[1] === OPEN[s] + f;
+  data.measures[m][k] = [s, f];
+  if (!samePitch && data.times) data.times[m][k] = null;   // nota nueva o distinta: sin tiempo real, se usa la rejilla
+  if (!samePitch) clearMarks(m, k);                       // el ligado y la doble cuerda ya no valen
+  edited();
+}
+
+function clearMarks(m, k) {
+  if (data.extras && data.extras[m]) data.extras[m][k] = null;
+  if (data.arts && data.arts[m]) data.arts[m][k] = null;
+}
+
+function clearNote(m, k) {
+  data.measures[m][k] = null;
+  if (data.times) data.times[m][k] = null;
+  clearMarks(m, k);
+  edited();
+}
+
+function askFret(s, current) {
+  const answer = window.prompt("Traste (0 a " + MAXF + ") en la cuerda " + NAMES[s] + ":", current === null ? "" : current);
+  if (answer === null || answer.trim() === "") return null;
+  const f = parseInt(answer, 10);
+  return Number.isNaN(f) || f < 0 || f > MAXF ? null : f;
+}
+
+/* arrastrar una nota (manito): misma cuerda = cambia de tiempo; otra cuerda = mismo traste */
+let drag = null, suppressClick = false;
+function cellAt(p) {                          // {m, k, s} bajo un punto del SVG, o null
+  const pr = perRow();
+  const col = Math.floor((p.x - LEFT) / MEASURE_W);
+  const m = Math.floor(p.y / ROW_H) * pr + col;
+  if (col < 0 || col >= pr || m < 0 || m >= data.measures.length) return null;
+  const o = origin(m);
+  if (p.y < o.y0 - 4) return null;
+  const k = Math.min(SLOTS - 1, Math.max(0, Math.floor((p.x - o.x0) / (MEASURE_W / SLOTS))));
+  const row = Math.round((p.y - o.y0) / GAP);
+  if (row < 0 || row >= STRING_ROWS) return null;
+  return { m, k, s: 3 - row };
+}
+function noteUnder(ev) {
+  if (!data) return null;
+  const c = cellAt(svgPoint(ev));
+  const n = c && data.measures[c.m][c.k];
+  return n && n[0] === c.s ? c : null;
+}
+function ghost(c, f, ok) {
+  const svg = $("tab"), old = svg.querySelector("#gh");
+  if (old) old.remove();
+  if (!c) return;
+  const o = origin(c.m), x = cellX(o, c.k), y = o.y0 + (3 - c.s) * GAP, w = String(f).length * 7 + 3;
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.id = "gh";
+  g.innerHTML = `<rect class="gh${ok ? "" : " bad"}" x="${x - w / 2 - 2}" y="${y - 9}" width="${w + 4}" height="18" rx="4"/><text class="gt" x="${x}" y="${y + 4}" text-anchor="middle">${f}</text>`;
+  svg.appendChild(g);
+}
+function moveNote(src, dst) {
+  const [, f] = data.measures[src.m][src.k];
+  const sameString = src.s === dst.s;
+  const ex = sameString && data.extras && data.extras[src.m] ? data.extras[src.m][src.k] : null;
+  data.measures[src.m][src.k] = null;
+  if (data.times && data.times[src.m]) data.times[src.m][src.k] = null;
+  clearMarks(src.m, src.k);
+  data.measures[dst.m][dst.k] = [dst.s, f];       // mismo traste
+  if (data.times && data.times[dst.m]) data.times[dst.m][dst.k] = null;   // sin tiempo real: se usa la rejilla
+  clearMarks(dst.m, dst.k);
+  if (ex) {
+    if (!data.extras[dst.m]) data.extras[dst.m] = new Array(SLOTS).fill(null);
+    data.extras[dst.m][dst.k] = ex;
+  }
+  edited();
+}
+$("tab").addEventListener("pointermove", (ev) => {
+  if (!data) return;
+  const svg = $("tab");
+  if (!drag) { svg.style.cursor = ev.pointerType !== "touch" && noteUnder(ev) ? "grab" : ""; return; }
+  if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 5) return;
+  drag.moved = true;
+  svg.style.cursor = "grabbing";
+  closeMenu();
+  const c = cellAt(svgPoint(ev));
+  const free = c && (!data.measures[c.m][c.k] || (c.m === drag.src.m && c.k === drag.src.k));
+  drag.dst = c && free ? c : null;
+  ghost(c, drag.f, !!drag.dst);
+});
+$("tab").addEventListener("pointerdown", (ev) => {
+  if (!data || ev.button !== 0 || ev.pointerType === "touch") return;
+  const c = noteUnder(ev);
+  if (!c) return;
+  drag = { src: c, dst: null, f: data.measures[c.m][c.k][1], x: ev.clientX, y: ev.clientY, moved: false };
+  $("tab").setPointerCapture(ev.pointerId);
+});
+function endDrag(commit) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  ghost(null);
+  $("tab").style.cursor = "";
+  if (!d.moved) return;                         // fue un clic normal
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 0);
+  if (commit && d.dst && (d.dst.m !== d.src.m || d.dst.k !== d.src.k || d.dst.s !== d.src.s)) moveNote(d.src, d.dst);
+}
+$("tab").addEventListener("pointerup", () => endDrag(true));
+$("tab").addEventListener("pointercancel", () => endDrag(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drag) endDrag(false); });
+
+$("tab").addEventListener("click", (ev) => {
+  if (!data || suppressClick) return;
+  closeMenu();
+  const pr = perRow(), p = svgPoint(ev);
+  const row = Math.floor(p.y / ROW_H);
+  const col = Math.floor((p.x - LEFT) / MEASURE_W);
+  const m = row * pr + col;
+  if (col < 0 || col >= pr || m < 0 || m >= data.measures.length) return;
+  const o = origin(m);
+  if (p.y < o.y0 - 4) { seekToMeasure(m + 1); return; }        // clic sobre el número del compás
+  const k = Math.min(SLOTS - 1, Math.max(0, Math.floor((p.x - o.x0) / (MEASURE_W / SLOTS))));
+  const stringRow = Math.round((p.y - o.y0) / GAP);
+  if (stringRow < 0 || stringRow >= STRING_ROWS) return;
+  const s = 3 - stringRow;
+  const current = data.measures[m][k];
+  if (current && current[0] === s) { openMenu(ev, m, k); return; }
+  const f = askFret(s, null);
+  if (f !== null) setNote(m, k, s, f);
+});
+
+/* menú de posiciones alternativas */
+let menu = null;
+function closeMenu() { if (menu) { menu.remove(); menu = null; } }
+
+function openMenu(ev, m, k) {
+  const [s, f] = data.measures[m][k];
+  const midi = OPEN[s] + f;
+  menu = document.createElement("div");
+  menu.className = "menu";
+  menu.setAttribute("role", "menu");
+  const add = (label, fn, current) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "menuitem");
+    if (current) b.setAttribute("aria-current", "true");
+    b.textContent = label;
+    b.addEventListener("click", () => { closeMenu(); fn(); });
+    menu.appendChild(b);
+  };
+  const head = document.createElement("div");
+  head.className = "mt"; head.textContent = "Misma nota en otra posición";
+  menu.appendChild(head);
+  const alts = [];
+  for (let si = 0; si < STRING_ROWS; si++) {
+    const fr = midi - OPEN[si];
+    if (fr >= 0 && fr <= MAXF) alts.push([si, fr]);
+  }
+  alts.sort((a, b) => a[1] - b[1]);
+  for (const [si, fr] of alts) {
+    add("Cuerda " + NAMES[si] + " · traste " + fr + (si === s ? " (actual)" : ""), () => setNote(m, k, si, fr), si === s);
+  }
+  menu.appendChild(document.createElement("hr"));
+  add("Cambiar a otra nota…", () => {
+    const nf = askFret(s, f);
+    if (nf !== null) setNote(m, k, s, nf);
+  });
+  add("Borrar nota", () => clearNote(m, k));
+  document.body.appendChild(menu);
+  const w = menu.offsetWidth || 240;
+  menu.style.left = Math.max(8, Math.min(ev.pageX, window.scrollX + window.innerWidth - w - 8)) + "px";
+  menu.style.top = ev.pageY + "px";
+  const first = menu.querySelector("button");
+  if (first) first.focus();
+}
+
+document.addEventListener("click", (e) => {
+  if (menu && !menu.contains(e.target) && !(e.target.closest && e.target.closest("#tab"))) closeMenu();
+});
+
+/* ---------- recalcular digitación ---------- */
+$("move").addEventListener("input", () => { $("moveval").textContent = (+$("move").value).toFixed(1); });
+$("refret").addEventListener("click", async () => {
+  if (!data) return;
+  if (OFF) { setStatus("Recalcular la digitación necesita M03 encendido (arrancar.bat). Lo demás funciona sin él.", true); return; }
+  if (dirty && !window.confirm("Se reemplazarán las posiciones que elegiste a mano. ¿Continuar?")) return;
+  try {
+    const r = await fetch("/api/refret", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ measures: data.measures, extras: data.extras || null, move: +$("move").value }),
+    });
+    if (!r.ok) throw new Error("El servidor respondió " + r.status + ".");
+    const res = await r.json();
+    data.measures = res.measures;
+    if (res.extras) data.extras = res.extras;
+    dirty = false;
+    buildEvents(); resetSynthPointer(); draw(); update();
+    setStatus("");
+  } catch (e) {
+    setStatus("No se pudo recalcular la digitación: " + e.message, true);
+  }
+});
+
+/* ---------- alinear compases ---------- */
+// Mueve las notas n pasos (semicorcheas) respecto a las barras de compás. n > 0: a la derecha.
+// Los tiempos reales de cada nota no cambian; solo cambia en qué hueco y compás se dibujan.
+function shiftGrid(n) {
+  if (!data) return;
+  let arr = data.measures.flat();
+  let tms = data.times ? data.times.flat() : arr.map(() => null);
+  let exs = data.extras ? data.extras.flat() : arr.map(() => null);
+  let ars = data.arts ? data.arts.flat() : arr.map(() => null);
+  let t0 = data.t0;
+  const blank = (len) => Array(len).fill(null);
+  if (n < 0 && arr.slice(0, -n).some(Boolean)) {          // no hay hueco libre al inicio: se antepone un compás vacío
+    arr = blank(SLOTS).concat(arr); tms = blank(SLOTS).concat(tms);
+    exs = blank(SLOTS).concat(exs); ars = blank(SLOTS).concat(ars); t0 -= SLOTS * data.step;
+  }
+  if (n > 0) {
+    arr = blank(n).concat(arr); tms = blank(n).concat(tms);
+    exs = blank(n).concat(exs); ars = blank(n).concat(ars);
+  } else {
+    arr = arr.slice(-n); tms = tms.slice(-n); exs = exs.slice(-n); ars = ars.slice(-n);
+  }
+  t0 -= n * data.step;
+  while (arr.length % SLOTS) { arr.push(null); tms.push(null); exs.push(null); ars.push(null); }
+  const chunk = (a) => Array.from({ length: a.length / SLOTS }, (_, i) => a.slice(i * SLOTS, (i + 1) * SLOTS));
+  let ms = chunk(arr), ts = chunk(tms), xs = chunk(exs), as_ = chunk(ars);
+  while (ms.length > 1 && ms[0].every((x) => !x)) { ms.shift(); ts.shift(); xs.shift(); as_.shift(); t0 += SLOTS * data.step; }
+  while (ms.length > 1 && ms[ms.length - 1].every((x) => !x)) { ms.pop(); ts.pop(); xs.pop(); as_.pop(); }
+  data.measures = ms; data.times = ts; data.extras = xs; data.arts = as_; data.t0 = t0;
+  $("loopA").max = ms.length; $("loopB").max = ms.length;
+  edited();
+}
+for (const [id, n] of [["shL4", -4], ["shL1", -1], ["shR1", 1], ["shR4", 4]]) {
+  $(id).addEventListener("click", () => shiftGrid(n));
+}
+
+/* ---------- PDF ---------- */
+$("pdf").addEventListener("click", async () => {
+  if (OFF) {                       // PDF generado por M03 junto a este HTML
+    if (!OFF.pdf) { setStatus("Este proyecto no tiene PDF guardado. Ábrelo una vez con M03 encendido.", true); return; }
+    if (offlineEdits() || dirty) setStatus("El PDF es el de la última vez que M03 guardó el proyecto: no incluye los cambios hechos offline.");
+    const a = document.createElement("a");
+    a.href = OFF.pdf; a.download = decodeURIComponent(OFF.pdf); a.click();
+    return;
+  }
+  const r = await fetch("/api/pdf", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, bpm: data.bpm, measures: data.measures,
+                           extras: data.extras || null, arts: data.arts || null }),
+  });
+  if (!r.ok) { setStatus("No se pudo generar el PDF.", true); return; }
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement("a");
+  a.href = url; a.download = (title.replace(/[\/:*?"<>|]/g, "").trim() || "tablatura-bajo") + ".pdf"; a.click();
+  URL.revokeObjectURL(url);
+});
+vbBuild();
+const PAGE_VERSION = "__PAGE_VERSION__";   // lo sustituye el servidor al servir la página
+if (OFF) $("ver").textContent = "Copia offline generada el " + OFF.generated + " (página " + PAGE_VERSION + ").";
+else fetch("/api/version").then((r) => r.json()).then((v) => {
+  const el = $("ver"), same = !v.page || v.page === PAGE_VERSION;
+  el.textContent = "Versión de la página: " + PAGE_VERSION + " · servidor: " + v.version + " (página en disco: " + (v.page || "?") + ")" +
+    (same ? "" : " — ¡NO COINCIDEN! El navegador tiene una página antigua: recarga con Ctrl+F5. (Con Docker: docker compose up --build.)");
+  if (!same) el.style.color = "var(--error)";
+}).catch(() => { $("ver").textContent += " · servidor sin /api/version (versión antigua)"; });
+</script>
+</body>
+</html>

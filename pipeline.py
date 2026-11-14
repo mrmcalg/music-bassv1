@@ -1,0 +1,737 @@
+"""Pipeline local: mp3 -> stem de bajo -> notas -> rejilla rítmica -> cuerda/traste -> PDF.
+
+Todo corre en la máquina del usuario. Los modelos (Demucs, Basic Pitch) se
+descargan o se leen de disco; el audio nunca se envía a ningún servicio.
+"""
+import io
+import logging
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+log = logging.getLogger("basstab")
+
+# Bajo de 4 cuerdas, afinación estándar. Índice 0 = cuerda más grave.
+OPEN_MIDI = [28, 33, 38, 43]  # E1, A1, D2, G2
+STRING_NAMES = ["E", "A", "D", "G"]
+MAX_FRET = 20
+SLOTS = 16  # semicorcheas por compás (4/4)
+
+
+# ---------------------------------------------------------------- 1. stems
+def separate_bass(src: Path, workdir: Path) -> Path:
+    """Aísla el bajo con Demucs. Requiere ffmpeg para leer mp3."""
+    ffmpeg = shutil.which("ffmpeg")
+    log.info("ffmpeg en PATH: %s", ffmpeg)
+    if src.suffix.lower() == ".mp3" and not ffmpeg:
+        raise RuntimeError(
+            "ffmpeg no está en el PATH. Instálalo y reabre la terminal (ver README)."
+        )
+    cmd = [sys.executable, "-m", "demucs", "--two-stems=bass", "-o", str(workdir), str(src)]
+    log.info("Ejecutando: %s", " ".join(cmd))
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    log.info("Demucs código de salida: %s", proc.returncode)
+    if proc.stdout:
+        log.info("Demucs stdout:\n%s", proc.stdout)
+    if proc.stderr:
+        log.info("Demucs stderr:\n%s", proc.stderr)
+    if proc.returncode != 0:
+        tail = (proc.stderr or "")[-600:]
+        raise RuntimeError(f"Demucs falló (código {proc.returncode}). Final de su salida:\n{tail}")
+    found = list(workdir.rglob("bass.wav"))
+    log.info("bass.wav encontrados: %s", found)
+    if not found:
+        raise RuntimeError("Demucs terminó pero no generó bass.wav.")
+    return found[0]
+
+
+def prepare_isolated_bass(src: Path, workdir: Path) -> Path:
+    """El usuario ya subió solo el bajo: se convierte a WAV mono 22050 Hz con ffmpeg.
+
+    Así Basic Pitch y librosa leen un WAV y no dependen de decodificar mp3.
+    """
+    ffmpeg = shutil.which("ffmpeg")
+    log.info("ffmpeg en PATH: %s", ffmpeg)
+    if not ffmpeg:
+        if src.suffix.lower() == ".wav":
+            log.info("Sin ffmpeg; el archivo ya es WAV, se usa tal cual.")
+            return src
+        raise RuntimeError(
+            "ffmpeg no está en el PATH y el archivo no es WAV. Instálalo o sube un WAV."
+        )
+    out = workdir / "bass_isolated.wav"
+    cmd = [ffmpeg, "-y", "-i", str(src), "-ac", "1", "-ar", "22050", str(out)]
+    log.info("Ejecutando: %s", " ".join(cmd))
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    log.info("ffmpeg código de salida: %s", proc.returncode)
+    if proc.returncode != 0:
+        log.info("ffmpeg stderr:\n%s", proc.stderr)
+        raise RuntimeError(f"ffmpeg no pudo leer el archivo (código {proc.returncode}):\n{(proc.stderr or '')[-400:]}")
+    return out
+
+
+# ---------------------------------------------------------------- 2. notas
+def detect_notes(wav: Path):
+    """Devuelve [(inicio_s, fin_s, midi, amplitud)] usando Basic Pitch."""
+    from basic_pitch.inference import predict
+
+    _, _, events = predict(
+        str(wav),
+        minimum_frequency=35.0,   # un poco por debajo de E1 (41.2 Hz)
+        maximum_frequency=400.0,  # bajo grave y medio; ignora armónicos altos
+        minimum_note_length=60,   # ms
+    )
+    log.info("Basic Pitch devolvió %d eventos de nota", len(events))
+    if events:
+        log.info("Primer evento (crudo): %r", events[0])
+    return [(float(s), float(e), int(p), float(a)) for s, e, p, a, *_ in events]
+
+
+# ------------------------------------------- 2a. consenso a varias velocidades
+CONSENSUS_SPEEDS = (1.0, 0.8, 0.5)   # 1.0 = audio original; <1 = mas lento, mismo tono
+CONSENSUS_TOL = 0.08                 # s: dos notas son "la misma" si el ataque difiere menos que esto
+CONSENSUS_MIN_VOTES = 2              # corridas que deben coincidir en altura y ataque
+
+
+def slow_down(bass: Path, workdir: Path, speed: float):
+    """Copia del bajo a otra velocidad SIN cambiar el tono (ffmpeg atempo). None si falla."""
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return None
+    out = workdir / f"bass_x{speed}.wav"
+    cmd = [ffmpeg, "-y", "-i", str(bass), "-filter:a", f"atempo={speed}", "-ac", "1", "-ar", "22050", str(out)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        log.info("ffmpeg atempo %.2f falló:\n%s", speed, (proc.stderr or "")[-300:])
+        return None
+    return out
+
+
+def consensus_notes(runs, min_votes=CONSENSUS_MIN_VOTES, tol=CONSENSUS_TOL):
+    """runs: lista de listas [(inicio, fin, midi, amp)] ya en el tiempo del audio original.
+
+    Una nota se conserva si al menos min_votes corridas distintas la tienen con la misma
+    altura y el ataque a menos de tol segundos. Devuelve (notas, estadisticas).
+    """
+    cands = sorted(((n[0], n[1], n[2], n[3], r) for r, notes in enumerate(runs) for n in notes),
+                   key=lambda n: n[0])
+    clusters = []                          # cada uno: notas de la misma altura y ataque cercano
+    for n in cands:
+        for c in reversed(clusters[-60:]):
+            if c[0][2] == n[2] and abs(n[0] - c[0][0]) <= tol and all(x[4] != n[4] for x in c):
+                c.append(n)
+                break
+        else:
+            clusters.append([n])
+    out, kept = [], 0
+    for c in clusters:
+        if len({x[4] for x in c}) < min_votes:
+            continue
+        kept += 1
+        starts = sorted(x[0] for x in c)
+        ends = sorted(x[1] for x in c)
+        mid = len(c) // 2
+        out.append((starts[mid], max(ends[mid], starts[mid]), c[0][2], float(np.mean([x[3] for x in c]))))
+    out.sort(key=lambda n: n[0])
+    stats = {"corridas": len(runs), "candidatas": len(clusters), "aceptadas": kept,
+             "descartadas": len(clusters) - kept}
+    log.info("Consenso: %d corridas, %d candidatas, %d aceptadas, %d descartadas",
+             stats["corridas"], stats["candidatas"], stats["aceptadas"], stats["descartadas"])
+    return out, stats
+
+
+def detect_consensus(bass: Path, workdir: Path, on_stage=lambda _t: None):
+    """Basic Pitch a varias velocidades + votacion. Devuelve (notas, estadisticas)."""
+    runs = []
+    for speed in CONSENSUS_SPEEDS:
+        on_stage(f"Consenso: detectando notas a {speed:g}x")
+        wav = bass if speed == 1.0 else slow_down(bass, workdir, speed)
+        if wav is None:
+            log.info("Consenso: se omite la velocidad %.2f (no se pudo generar)", speed)
+            continue
+        notes = detect_notes(wav)
+        runs.append([(a * speed, b * speed, p, amp) for a, b, p, amp in notes])  # al tiempo original
+    if len(runs) < 2:
+        log.info("Consenso: menos de 2 corridas, se usa solo la detección normal")
+        return (runs[0] if runs else []), {"corridas": len(runs), "candidatas": 0, "aceptadas": 0, "descartadas": 0}
+    on_stage("Consenso: votando notas")
+    return consensus_notes(runs)
+
+
+SIMUL_MIN_REL = 0.5     # la segunda voz debe sonar al menos a la mitad que la primera
+LEGATO_RATIO = 1.3       # por debajo de esto no hay pulsacion nueva: ligado
+LEGATO_GAP = 0.12        # hueco maximo (s) entre dos notas ligadas
+
+
+def to_voices(notes, min_amp=0.25, merge_window=0.04, max_voces=2):
+    """El bajo es casi monofonico, pero admite dobles cuerdas puntuales.
+
+    Agrupa por instante de ataque y de cada grupo conserva hasta max_voces:
+    descarta alturas repetidas, armonicos de la otra voz y notas demasiado
+    flojas para ser una doble cuerda de verdad.
+    """
+    notes = sorted((n for n in notes if n[3] >= min_amp), key=lambda n: n[0])
+    grupos = []
+    for n in notes:
+        if grupos and n[0] - grupos[-1][0][0] < merge_window:
+            grupos[-1].append(n)
+        else:
+            grupos.append([n])
+
+    out, previo = [], []
+    for g in grupos:
+        g = sorted(g, key=lambda n: -n[3])                 # manda la mas fuerte
+        elegidas = [g[0]]
+        for c in g[1:]:
+            if len(elegidas) >= max_voces:
+                break
+            if any(c[2] == e[2] for e in elegidas):
+                continue
+            if any(abs(c[2] - e[2]) in (12, 19, 24) for e in elegidas):
+                continue                                   # armonico de la otra voz
+            if c[3] < SIMUL_MIN_REL * elegidas[0][3]:
+                continue
+            elegidas.append(c)
+        elegidas.sort(key=lambda n: n[2])                  # grave primero
+        inicio = elegidas[0][0]
+        for i in previo:                                   # recorta lo que siga sonando
+            if out[i][1] > inicio:
+                a, b, pm, am = out[i]
+                out[i] = (a, inicio, pm, am)
+        previo = list(range(len(out), len(out) + len(elegidas)))
+        out.extend(elegidas)
+    return out
+
+
+def to_monophonic(notes, min_amp=0.25, merge_window=0.04):
+    """Compatibilidad: una sola voz."""
+    return to_voices(notes, min_amp, merge_window, max_voces=1)
+
+
+def _rms(y, sr, t0, t1) -> float:
+    a, b = max(0, int(t0 * sr)), min(len(y), int(t1 * sr))
+    return float(np.sqrt(np.mean(y[a:b] ** 2))) if b - a >= 32 else 0.0
+
+
+def attack_ratio(y, sr, start) -> float:
+    """Cuanto crece el contenido agudo al empezar la nota.
+
+    Se mide sobre la diferencia de la senal, que realza los agudos: el golpe
+    del dedo o la pua mete un transitorio brillante que un ligado no tiene.
+    Medido en la banda completa la diferencia era minima (1.29 frente a 0.86);
+    en agudos se separa mucho mas (1.61 y 9.54 frente a 0.98).
+    """
+    agudos = np.diff(np.asarray(y, dtype=float))
+    antes = _rms(agudos, sr, start - 0.035, start - 0.005)
+    despues = _rms(agudos, sr, start + 0.002, start + 0.027)
+    return float("inf") if antes <= 1e-6 else despues / antes
+
+
+# ------------------------------------------------- 2b. auditoria contra el audio
+BASS_MIN_MIDI = OPEN_MIDI[0]            # E1 = 28, cuerda al aire mas grave
+BASS_MAX_MIDI = OPEN_MIDI[-1] + 20      # G2 + traste 20 = 63
+
+# oct   : cuanta mas energia debe haber una octava abajo para bajar la nota
+# flojas: umbral de volumen respecto a la nota tipica (mediana) para descartar
+# arm   : por debajo de este volumen relativo, una nota que coincide con el
+#         armonico de otra simultanea se considera eso, un armonico
+AUDIT_LEVELS = {
+    "suave":    {"oct": 2.5, "flojas": 0.10, "arm": 1.0},
+    "normal":   {"oct": 1.5, "flojas": 0.25, "arm": 0.7},
+    "agresiva": {"oct": 1.1, "flojas": 0.45, "arm": 0.5},
+}
+
+
+def load_mono(wav: Path):
+    """Carga el audio una sola vez: lo usan la auditoría y el ritmo."""
+    import librosa
+
+    return librosa.load(str(wav), sr=22050, mono=True)
+
+
+def midi_to_hz(midi) -> float:
+    return 440.0 * 2.0 ** ((midi - 69) / 12.0)
+
+
+def _segment(y, sr, start, end):
+    a = max(0, int(start * sr))
+    b = min(len(y), max(int(end * sr), a + 512))
+    seg = y[a:b][: int(0.4 * sr)]
+    return seg if seg.size >= 256 else None
+
+
+def _spectrum(seg, sr):
+    """Espectro con relleno de ceros: mejora la resolucion en graves."""
+    n = 1
+    while n < seg.size * 4:
+        n *= 2
+    mag = np.abs(np.fft.rfft(seg * np.hanning(seg.size), n))
+    return np.fft.rfftfreq(n, 1.0 / sr), mag
+
+
+def _band(freqs, mag, f) -> float:
+    """Pico del espectro alrededor de f (+-3 %, con un minimo de 3 bandas)."""
+    if f <= 0:
+        return 0.0
+    half = max(f * 0.03, 3.0 * (freqs[1] - freqs[0]))
+    sel = (freqs >= f - half) & (freqs <= f + half)
+    return float(np.max(mag[sel])) if sel.any() else 0.0
+
+
+def audit_notes(y, sr, notes, level="normal"):
+    """Contrasta cada nota candidata con el audio real.
+
+    Corrige octavas, descarta lo que cae fuera del alcance del bajo, los
+    armonicos de otra nota y las notas mucho mas flojas que el resto (tipico
+    de la fuga de otro instrumento). Devuelve (notas, estadisticas).
+    """
+    cfg = AUDIT_LEVELS.get(level, AUDIT_LEVELS["normal"])
+    stats = {"entraron": len(notes), "octava": 0, "fuera_de_rango": 0,
+             "armonico": 0, "duplicadas": 0, "flojas": 0}
+    cand = []
+    for start, end, midi, amp in notes:
+        seg = _segment(y, sr, start, end)
+        if seg is None:
+            cand.append({"s": start, "e": end, "m": midi, "a": amp, "ener": None})
+            continue
+        freqs, mag = _spectrum(seg, sr)
+        # suelo de ruido: sin esto, dos valores casi nulos disparaban la
+        # correccion de octava por puro ruido numerico
+        banda = (freqs >= 40) & (freqs <= 400)
+        piso = 0.05 * float(np.max(mag[banda])) if banda.any() else 0.0
+        m = midi
+        for _ in range(2):                                   # 1. error de octava
+            if m - 12 < BASS_MIN_MIDI:
+                break
+            f = midi_to_hz(m)
+            abajo = _band(freqs, mag, f / 2.0)
+            if abajo > piso and abajo > cfg["oct"] * _band(freqs, mag, f):
+                m -= 12
+                stats["octava"] += 1
+            else:
+                break
+        if m > BASS_MAX_MIDI and m - 12 >= BASS_MIN_MIDI:    # 2. alcance del bajo
+            m -= 12
+            stats["octava"] += 1
+        if not BASS_MIN_MIDI <= m <= BASS_MAX_MIDI:
+            stats["fuera_de_rango"] += 1
+            continue
+        # energia DE ESTA nota: pico en su fundamental, normalizado por la duracion
+        # del trozo (el volumen del trozo no sirve: dos notas solapadas lo comparten)
+        cand.append({"s": start, "e": end, "m": m, "a": amp,
+                     "ener": _band(freqs, mag, midi_to_hz(m)) / seg.size})
+
+    for c in cand:                                           # 3. armonico de otra
+        if c["ener"] is None:
+            continue
+        for o in cand:
+            if o is c or o["ener"] is None or o.get("fuera"):
+                continue
+            if o["e"] <= c["s"] or o["s"] >= c["e"]:         # no suenan a la vez
+                continue
+            if c["m"] - o["m"] in (12, 19, 24) and c["ener"] < cfg["arm"] * o["ener"]:
+                c["fuera"] = "armonico"
+                stats["armonico"] += 1
+                break
+
+    for c in cand:                                           # 3b. duplicadas
+        if c["ener"] is None or c.get("fuera"):
+            continue
+        for o in cand:
+            if o is c or o["ener"] is None or o.get("fuera"):
+                continue
+            if o["m"] != c["m"] or o["e"] <= c["s"] or o["s"] >= c["e"]:
+                continue
+            # misma nota sonando a la vez: suele ser un armonico ya corregido
+            if (c["ener"], c["s"]) < (o["ener"], o["s"]):
+                c["fuera"] = "duplicada"
+                stats["duplicadas"] += 1
+                break
+
+    vivos = [c for c in cand if not c.get("fuera") and c["ener"] is not None]
+    if vivos:                                                # 4. notas muy flojas
+        tipico = float(np.median([c["ener"] for c in vivos]))
+        for c in vivos:
+            if c["ener"] < cfg["flojas"] * tipico:
+                c["fuera"] = "floja"
+                stats["flojas"] += 1
+
+    out = [(c["s"], c["e"], c["m"], c["a"]) for c in cand if not c.get("fuera")]
+    stats["salieron"] = len(out)
+    log.info("Auditoria (%s): %d -> %d notas | octavas corregidas: %d, fuera de rango: %d, "
+             "armonicos: %d, duplicadas: %d, flojas: %d", level, stats["entraron"], stats["salieron"],
+             stats["octava"], stats["fuera_de_rango"], stats["armonico"], stats["duplicadas"],
+             stats["flojas"])
+    return out, stats
+
+
+# ---------------------------------------------------------------- 3. ritmo
+def quantize(wav: Path, notes, bpm=None, y=None, sr=None):
+    """Asigna cada nota a una rejilla de semicorcheas.
+
+    Devuelve (bpm, {slot: nota}, t0, step): t0 es el instante (s) del hueco 0 y
+    step la duración (s) de una semicorchea, así que el hueco n suena en t0 + n*step.
+    """
+    import librosa
+
+    if y is None:
+        y, sr = load_mono(wav)
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=bpm or 120.0, units="time")
+    est = float(bpm) if bpm else float(np.atleast_1d(tempo)[0])
+    if not est > 0:  # beat_track puede devolver 0 en audio casi sin golpes
+        est = 120.0
+    first = float(beats[0]) if len(beats) else notes[0][0]
+    step = 60.0 / est / 4.0
+
+    raw, extra = {}, {}
+    for s, _e, p, a in notes:
+        k = int(round((s - first) / step))
+        if k not in raw:
+            raw[k] = (s, _e, p, a)
+            continue
+        fuerte, floja = (raw[k], (s, _e, p, a)) if raw[k][3] >= a else ((s, _e, p, a), raw[k])
+        raw[k] = fuerte
+        if floja[2] == fuerte[2] or floja[3] < SIMUL_MIN_REL * fuerte[3]:
+            continue                                        # no es una doble cuerda creible
+        if abs(floja[2] - fuerte[2]) in (12, 19, 24):
+            continue                                        # armonico
+        if k not in extra or floja[3] > extra[k][3]:
+            extra[k] = floja
+    if not raw:
+        return est, {}, {}, first, step
+    offset = min(raw)  # el compás 1 empieza en la primera nota; la página permite alinear las barras a mano
+    t0 = first + offset * step
+    return (est, {k - offset: v for k, v in raw.items()},
+            {k - offset: v for k, v in extra.items() if k in raw}, t0, step)
+
+
+# ---------------------------------------------------------------- 4. trastes
+def _candidates(pitch):
+    while pitch < OPEN_MIDI[0]:
+        pitch += 12
+    while pitch > OPEN_MIDI[-1] + MAX_FRET:
+        pitch -= 12
+    return [(s, pitch - o) for s, o in enumerate(OPEN_MIDI) if 0 <= pitch - o <= MAX_FRET]
+
+
+def _transition(a, b, move=1.0):
+    """Costo de pasar de la posición a a la b.
+
+    move multiplica el costo de desplazar la mano por el mástil; a partir de 3
+    trastes de distancia el costo crece más rápido (la mano ya no alcanza sin mover).
+    """
+    (s0, f0), (s1, f1) = a, b
+    string_jump = 0.3 * abs(s1 - s0)
+    if f0 > 0 and f1 > 0:
+        d = abs(f1 - f0)
+        return move * (d + 0.5 * max(0, d - 3)) + string_jump
+    return 0.5 + string_jump  # cuerda al aire: la mano no se desplaza
+
+
+LEGATO_PENALTY = 50.0    # un ligado se toca en la misma cuerda: cambiarla sale carisimo
+
+
+def assign_frets(pitches, move=1.0, legato=None):
+    """Viterbi: elige cuerda/traste minimizando movimiento de mano y posiciones altas.
+
+    legato[i] = True obliga (en la practica) a que la nota i caiga en la misma
+    cuerda que la i-1: el audio dice que no se volvio a pulsar, y eso solo
+    ocurre ligando sobre la misma cuerda.
+    """
+    if not pitches:
+        return []
+    layers = [_candidates(p) for p in pitches]
+    cost = [[0.1 * f for _s, f in layers[0]]]
+    back = []
+    for i in range(1, len(layers)):
+        row, ptr = [], []
+        liga = bool(legato and i < len(legato) and legato[i])
+        for cand in layers[i]:
+            best_c, best_j = min(
+                (cost[-1][j] + _transition(prev, cand, move)
+                 + (LEGATO_PENALTY if liga and prev[0] != cand[0] else 0.0), j)
+                for j, prev in enumerate(layers[i - 1])
+            )
+            row.append(best_c + 0.1 * cand[1])
+            ptr.append(best_j)
+        cost.append(row)
+        back.append(ptr)
+    j = min(range(len(cost[-1])), key=cost[-1].__getitem__)
+    path = [j]
+    for ptr in reversed(back):
+        j = ptr[j]
+        path.append(j)
+    path.reverse()
+    return [layers[i][k] for i, k in enumerate(path)]
+
+
+def refret(measures, move=1.0, extras=None):
+    """Recalcula cuerda/traste de una tablatura ya hecha, conservando cada altura.
+
+    La altura sale de OPEN_MIDI[cuerda] + traste, así que no hace falta el audio.
+    """
+    order = [(m, k) for m, ms in enumerate(measures) for k, n in enumerate(ms) if n]
+    pitches = []
+    for m, k in order:
+        s, f = measures[m][k]
+        if not 0 <= s < len(OPEN_MIDI) or f < 0:
+            raise ValueError(f"Nota inválida en compás {m + 1}, hueco {k}: {[s, f]}")
+        pitches.append(OPEN_MIDI[s] + f)
+    fretted = assign_frets(pitches, move)
+    out = [[None] * len(ms) for ms in measures]
+    for (m, k), (s, f) in zip(order, fretted):
+        out[m][k] = [s, f]
+    if extras is None:
+        return out, None
+    # la segunda voz se recoloca: la principal puede haber cambiado de cuerda
+    out_ex = [[None] * len(ms) for ms in measures]
+    for m, fila in enumerate(extras):
+        for k, ex in enumerate(fila or []):
+            if not ex or not out[m][k]:
+                continue
+            if not 0 <= ex[0] < len(OPEN_MIDI) or ex[1] < 0:
+                raise ValueError(f"Segunda nota inválida en compás {m + 1}, hueco {k}: {ex}")
+            pos = place_extra(OPEN_MIDI[ex[0]] + ex[1], *out[m][k])
+            if pos:
+                out_ex[m][k] = [pos[0], pos[1]]
+    return out, out_ex
+
+
+def legato_flags(y, sr, slots, ratio=None):
+    """Para cada nota (en orden), si empezo SIN pulsacion nueva y pegada a la anterior."""
+    ratio = LEGATO_RATIO if ratio is None else ratio
+    orden = sorted(slots)
+    flags = [False] * len(orden)
+    for i in range(1, len(orden)):
+        prev, cur = slots[orden[i - 1]], slots[orden[i]]
+        if cur[2] == prev[2]:
+            continue                                   # misma altura: no es ligado
+        if cur[0] - prev[1] > LEGATO_GAP:
+            continue
+        flags[i] = attack_ratio(y, sr, cur[0]) < ratio
+    return flags
+
+
+def build_measures(slots, legato=None):
+    """{slot: nota} -> lista de compases; cada compás son 16 huecos: None o [cuerda, traste]."""
+    if not slots:
+        return []
+    ordered = sorted(slots)
+    fretted = assign_frets([slots[k][2] for k in ordered], legato=legato)
+    n_measures = ordered[-1] // SLOTS + 1
+    measures = [[None] * SLOTS for _ in range(n_measures)]
+    for k, (s, f) in zip(ordered, fretted):
+        measures[k // SLOTS][k % SLOTS] = [s, f]
+    return measures
+
+
+def place_extra(pitch, s_main, f_main):
+    """Cuerda/traste para la segunda voz: otra cuerda, lo mas cerca posible de la mano."""
+    opciones = [c for c in _candidates(pitch) if c[0] != s_main]
+    if not opciones:
+        return None
+    return min(opciones, key=lambda c: abs(c[1] - f_main) + 0.1 * c[1])
+
+
+def build_extras(extras, measures):
+    """Segunda nota de cada hueco, con la misma forma que measures."""
+    out = [[None] * SLOTS for _ in measures]
+    for k, (_s, _e, p, _a) in extras.items():
+        mi, ki = k // SLOTS, k % SLOTS
+        if mi >= len(measures) or not measures[mi][ki]:
+            continue
+        pos = place_extra(p, *measures[mi][ki])
+        if pos:
+            out[mi][ki] = [pos[0], pos[1]]
+    return out
+
+
+def build_arts(slots, measures, legato):
+    """Marca 'h' (hammer-on) o 'p' (pull-off) a partir de las banderas de ligado."""
+    out = [[None] * SLOTS for _ in measures]
+    orden = sorted(slots)
+    for i in range(1, len(orden)):
+        if not legato[i]:
+            continue
+        prev, cur = orden[i - 1], orden[i]
+        mp, kp, mc, kc = prev // SLOTS, prev % SLOTS, cur // SLOTS, cur % SLOTS
+        if mc >= len(measures) or mp >= len(measures):
+            continue
+        a, b = measures[mp][kp], measures[mc][kc]
+        if not a or not b or a[0] != b[0] or a[1] == b[1]:
+            continue                                   # no cuadro en la misma cuerda
+        if b[1] > a[1] and b[1] > 0:
+            out[mc][kc] = "h"
+        elif b[1] < a[1] and a[1] > 0:
+            out[mc][kc] = "p"
+    return out
+
+
+def build_times(slots, n_measures):
+    """Inicio y fin reales (s) de cada nota, con la misma forma que measures; None si no hay nota."""
+    times = [[None] * SLOTS for _ in range(n_measures)]
+    for k, (start, end, _p, _a) in slots.items():
+        times[k // SLOTS][k % SLOTS] = [round(start, 3), round(max(end, start), 3)]
+    return times
+
+
+def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, already_bass=False,
+               clean="normal", auto_improve=False, title="", consensus=False):
+    def stage(name):
+        log.info("=== Etapa: %s", name)
+        on_stage(name)
+
+    t0 = time.time()
+    log.info("Archivo de entrada: %s (%d bytes), BPM manual: %s", src, src.stat().st_size, bpm)
+
+    log.info("Modo: %s", "bajo ya aislado (se omite Demucs)" if already_bass else "mezcla completa (se separa con Demucs)")
+    if already_bass:
+        stage("Preparando el audio del bajo")
+        bass = prepare_isolated_bass(src, workdir)
+        log.info("Audio preparado: %s en %.1f s", bass, time.time() - t0)
+    else:
+        stage("Separando el bajo de la mezcla")
+        bass = separate_bass(src, workdir)
+        log.info("Separación lista en %.1f s", time.time() - t0)
+
+    stage("Detectando notas")
+    cstats = None
+    if consensus:
+        raw, cstats = detect_consensus(bass, workdir, on_stage=on_stage)
+        if not raw:
+            raise RuntimeError("No se detectaron notas en el stem de bajo.")
+    else:
+        raw = detect_notes(bass)
+    y, sr = load_mono(bass)
+    if auto_improve:
+        import selfimprove  # import tardio: selfimprove importa este modulo
+        result, _info = selfimprove.improve(bass, raw, y, sr, bpm=bpm, title=title, on_stage=on_stage)
+    else:
+        result = build_result(bass, raw, y, sr, bpm=bpm, clean=clean, on_stage=on_stage, t_start=t0)
+    if cstats:
+        result["consenso"] = cstats
+    return result
+
+
+def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legato_ratio=None,
+                 min_len=0.0, on_stage=lambda _t: None, t_start=None):
+    """Todo lo que va despues de Basic Pitch. Es barato: el bucle de auto-mejora lo repite
+    con otros parametros sin volver a detectar notas."""
+    def stage(name):
+        log.info("=== Etapa: %s", name)
+        on_stage(name)
+
+    t0 = t_start or time.time()
+    if min_len:
+        raw = [n for n in raw if n[1] - n[0] >= min_len]
+    if clean == "ninguna":
+        audit = {"entraron": len(raw), "salieron": len(raw), "octava": 0,
+                 "fuera_de_rango": 0, "armonico": 0, "duplicadas": 0, "flojas": 0}
+        log.info("Auditoría desactivada por el usuario.")
+    else:
+        stage("Contrastando las notas con el audio")
+        raw, audit = audit_notes(y, sr, raw, clean)
+
+    notes = to_voices(raw, min_amp=min_amp)
+    log.info("Notas tras el filtro de voces: %d (de %d)", len(notes), len(raw))
+    if not notes:
+        raise RuntimeError("No se detectaron notas en el stem de bajo.")
+
+    stage("Ajustando al ritmo")
+    est, slots, extras, t0_grid, step = quantize(bass, notes, bpm, y=y, sr=sr)
+    log.info("BPM usado: %.2f, notas en rejilla: %d, hueco 0 en %.3f s, semicorchea %.4f s",
+             est, len(slots), t0_grid, step)
+
+    stage("Asignando cuerdas y trastes")
+    legato = legato_flags(y, sr, slots, legato_ratio)
+    measures = build_measures(slots, legato)
+    extra_pos = build_extras(extras, measures)
+    arts = build_arts(slots, measures, legato)
+    n_h = sum(a == "h" for ms in arts for a in ms)
+    n_p = sum(a == "p" for ms in arts for a in ms)
+    log.info("Compases generados: %d | dobles cuerdas: %d | hammer-on: %d, pull-off: %d | "
+             "tiempo total: %.1f s", len(measures), len(extras), n_h, n_p, time.time() - t0)
+    return {
+        "bpm": round(est, 1),
+        "measures": measures,
+        "note_count": len(slots),
+        "t0": round(t0_grid, 4),      # instante del hueco 0 (s)
+        "step": round(step, 5),       # duración de una semicorchea (s)
+        "times": build_times(slots, len(measures)),
+        "extras": extra_pos,
+        "arts": arts,
+        "audit": audit,
+    }
+
+
+# ---------------------------------------------------------------- 5. PDF
+def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=None) -> bytes:
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfgen import canvas
+
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+    W, H = A4
+    margin, per_row, gap = 40, 4, 9
+    x0 = margin + 18
+    mw = (W - x0 - margin) / per_row
+    sys_h = 3 * gap + 36
+
+    c.setTitle(title)
+    c.setFont("Helvetica-Bold", 14)
+    c.drawString(margin, H - margin, title[:80])
+    c.setFont("Helvetica", 9)
+    sub = "4/4 - E A D G" + (f" - aprox. {bpm:.0f} BPM" if bpm else "")
+    c.drawString(margin, H - margin - 14, sub)
+    c.drawString(margin, H - margin - 26,
+                 "Generada automáticamente: revisar antes de tocar. "
+                 "h = hammer-on, p = pull-off; dos cifras en la misma columna suenan a la vez.")
+    y = H - margin - 60
+
+    for r in range(0, len(measures), per_row):
+        if y < margin + sys_h:
+            c.showPage()
+            y = H - margin - 10
+        row = measures[r : r + per_row]
+        width = mw * len(row)
+        c.setFont("Helvetica-Bold", 9)
+        for i, name in enumerate(reversed(STRING_NAMES)):  # G arriba, E abajo
+            c.drawString(margin + 4, y - i * gap - 3, name)
+        c.setLineWidth(0.5)
+        for i in range(4):
+            c.line(x0, y - i * gap, x0 + width, y - i * gap)
+        for m, slots in enumerate(row):
+            mi = r + m
+            ex_row = extras[mi] if extras and mi < len(extras) else None
+            ar_row = arts[mi] if arts and mi < len(arts) else None
+            bx = x0 + m * mw
+            c.line(bx, y, bx, y - 3 * gap)
+            c.setFont("Helvetica", 7)
+            c.drawString(bx + 2, y + 5, str(r + m + 1))
+            for k, note in enumerate(slots):
+                if not note:
+                    continue
+                tx = bx + (k + 0.5) * mw / SLOTS
+                pares = [note]
+                if ex_row and ex_row[k]:
+                    pares.append(ex_row[k])
+                for s, f in pares:
+                    ty = y - (3 - s) * gap
+                    label = str(f)
+                    c.setFillColorRGB(1, 1, 1)
+                    c.rect(tx - 3.2 * len(label), ty - 4, 6.4 * len(label), 8, stroke=0, fill=1)
+                    c.setFillColorRGB(0, 0, 0)
+                    c.setFont("Helvetica-Bold", 8)
+                    c.drawCentredString(tx, ty - 2.8, label)
+                if ar_row and ar_row[k]:                      # h / p antes de la nota
+                    c.setFont("Helvetica-Bold", 6)
+                    c.drawRightString(tx - 3.2 * len(str(note[1])) - 1,
+                                      y - (3 - note[0]) * gap + 2.5, ar_row[k])
+        c.line(x0 + width, y, x0 + width, y - 3 * gap)
+        y -= sys_h
+    c.save()
+    return buf.getvalue()

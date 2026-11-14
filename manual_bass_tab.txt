@@ -1,0 +1,711 @@
+================================================================================
+MANUAL: DEL MP3 A LA TABLATURA DE BAJO (LOCAL, CON DOCKER)
+Fecha de redacción: 3 de octubre de 2026
+================================================================================
+
+Convención de este manual (se separan hechos de inferencias):
+
+  [HECHO]        Texto o valor tomado literalmente de un log, un mensaje de
+                 error o del código del proyecto.
+  [INFERENCIA]   Hipótesis razonable que NO está demostrada por los datos
+                 disponibles.
+  [DE MEMORIA]   Dato escrito de memoria, sin verificar contra la versión
+                 actual de la herramienta.
+  [NO PROBADO]   Procedimiento que no se ejecutó de principio a fin.
+
+
+--------------------------------------------------------------------------------
+ÍNDICE
+--------------------------------------------------------------------------------
+  1. Qué hace la aplicación
+  2. Contexto: por qué no hace falta "identificar" la canción
+  3. Cómo funciona (arquitectura y pipeline)
+  4. Por qué se diseñó así
+  5. Qué está verificado y qué no
+  6. Errores que se presentaron y cómo se resolvieron
+  7. Replicarlo desde cero con Docker (paso a paso)
+  8. Uso diario, logs y desinstalación
+  9. Limitaciones y posibles mejoras
+ 10. Nota legal
+ Anexo A. Archivos del proyecto
+ Anexo B. Comandos de referencia
+
+
+================================================================================
+1. QUÉ HACE LA APLICACIÓN
+================================================================================
+
+Recibe un archivo de audio (mp3, y probablemente wav, flac o m4a), aísla el
+bajo, detecta sus notas, las coloca en una rejilla rítmica, decide en qué
+cuerda y traste se tocaría cada una, y muestra una tablatura en el navegador.
+Puedes corregirla con clic y descargarla como PDF.
+
+Todo el procesamiento ocurre en tu computadora. La interfaz es una página HTML
+servida en http://127.0.0.1:8000.
+
+Resultado reportado por el usuario tras probarla con un mp3 real:
+  [HECHO] Texto literal del usuario: "agrandes rasgos si atino con las notas
+  pero hay detalles sumamente que faltan afinar aveces digita notas que no van
+  pero en general va bien" (con sus erratas originales).
+  No se midió ninguna métrica de precisión.
+
+
+================================================================================
+2. CONTEXTO: POR QUÉ NO HACE FALTA "IDENTIFICAR" LA CANCIÓN
+================================================================================
+
+La pregunta original fue cómo funciona Shazam. Lo documentado (paper de
+Avery Wang, 2003, "An Industrial-Strength Audio Search Algorithm"):
+
+  - El audio se convierte en un espectrograma (frecuencia vs. tiempo).
+  - Se seleccionan los picos de mayor energía ("constelación").
+  - Se forman hashes con pares de picos (frecuencia de cada uno y diferencia
+    de tiempo entre ellos).
+  - Esos hashes se buscan en un ÍNDICE PROPIO precalculado de millones de
+    canciones, y se vota por el desfase temporal más consistente.
+
+[HECHO] Es una base de datos propia de Shazam, no YouTube ni un servicio
+externo. YouTube tiene Content ID, pero no está abierto a terceros.
+
+Para generar una tablatura NO se necesita ese paso. La transcripción trabaja
+directamente sobre el audio, así que funciona aunque la canción no exista en
+ninguna base de datos. Por eso este proyecto no identifica canciones.
+
+
+================================================================================
+3. CÓMO FUNCIONA
+================================================================================
+
+3.1 Arquitectura
+----------------
+  Navegador (static/index.html)  <-->  Servidor local (app.py, FastAPI)
+                                              |
+                                              v
+                                   Pipeline (pipeline.py)
+
+  [HECHO] Endpoints de app.py:
+    POST /api/transcribe  Recibe el archivo (campo "file") y un BPM opcional
+                          (campo "bpm"). Devuelve {"job_id": "..."}.
+    GET  /api/jobs/{id}   Devuelve {"status": "running" | "done" | "error",
+                          "stage": "...", "result" o "error"}.
+    POST /api/pdf         Recibe {"title", "bpm", "measures"} y devuelve un
+                          PDF (application/pdf).
+    /                     Sirve la página HTML.
+
+  [HECHO] La transcripción corre en un hilo en segundo plano (threading.Thread).
+  Los trabajos viven en un diccionario en memoria (JOBS): se pierden al
+  reiniciar. La página consulta el estado cada 1500 ms.
+
+  [HECHO] El archivo subido se guarda en una carpeta temporal (prefijo
+  "basstab_") que se borra al terminar el trabajo, haya fallado o no.
+
+3.2 Pipeline (pipeline.py), en orden
+------------------------------------
+  Paso 1. Separar el bajo (Demucs)
+    [HECHO] Ejecuta: python -m demucs --two-stems=bass -o <carpeta> <archivo>
+    y busca el archivo bass.wav resultante.
+    [HECHO] Si el archivo es .mp3 y ffmpeg no está en el PATH, lanza un error
+    explícito antes de llamar a Demucs.
+
+  Paso 2. Detectar notas (Basic Pitch, de Spotify)
+    [HECHO] Parámetros usados: minimum_frequency=35.0 Hz,
+    maximum_frequency=400.0 Hz, minimum_note_length=60 (ms).
+    [HECHO] Cada evento trae: inicio (s), fin (s), nota MIDI, amplitud.
+    [DE MEMORIA] Los nombres de estos parámetros y el formato de los eventos
+    se escribieron de memoria; no se probaron en el entorno de desarrollo.
+    Funcionaron en la máquina del usuario (la transcripción produjo notas).
+
+  Paso 3. Dejar una sola nota a la vez (to_monophonic)
+    [HECHO] Descarta notas con amplitud menor a 0.25. Si dos notas empiezan
+    con menos de 0.04 s de diferencia, conserva la de mayor amplitud. Si una
+    nota se solapa con la siguiente, recorta su final.
+
+  Paso 4. Ajustar al ritmo (quantize, con librosa)
+    [HECHO] Carga el bajo a 22050 Hz, estima el tempo con beat_track
+    (start_bpm = BPM manual o 120). Si el usuario da un BPM, se usa ese para
+    la rejilla; el primer pulso lo sigue marcando el detector.
+    [HECHO] Paso de rejilla = 60 / BPM / 4 (una semicorchea). Cada nota va al
+    hueco round((inicio - primer_pulso) / paso). 16 huecos por compás, 4/4.
+    Si dos notas caen en el mismo hueco, gana la de mayor amplitud.
+
+  Paso 5. Elegir cuerda y traste (Viterbi)
+    [HECHO] Bajo de 4 cuerdas, afinación estándar: E1=28, A1=33, D2=38,
+    G2=43 (números MIDI), trastes 0 a 20.
+    [HECHO] Una nota por debajo de 28 se sube de octava; una por encima de
+    63 (43+20) se baja, hasta que quepa en el mástil.
+    [HECHO] La misma nota suele tener 2 o 3 posiciones posibles. Se elige la
+    secuencia de menor costo total:
+      costo por nota   = 0.1 * traste (prefiere posiciones bajas)
+      si ambas notas consecutivas son con traste > 0:
+          transición   = |traste2 - traste1| + 0.3 * |cuerda2 - cuerda1|
+      si alguna es cuerda al aire (traste 0):
+          transición   = 0.5 + 0.3 * |cuerda2 - cuerda1|
+    [INFERENCIA] Estos pesos son heurísticos; no se calibraron con datos.
+
+  Paso 6. Resultado
+    [HECHO] JSON: {"bpm", "measures", "note_count"}. "measures" es una lista
+    de compases; cada compás son 16 huecos: null, o [cuerda, traste] con
+    cuerda 0 = E (grave) hasta 3 = G.
+
+3.3 Interfaz y PDF
+------------------
+  [HECHO] La página dibuja la tablatura en SVG (G arriba, E abajo, cuerdas
+  más gruesas hacia el grave). Un clic sobre un número lo cambia (se pide
+  traste de 0 a 24; vacío = borrar). Un clic en un punto vacío de una cuerda
+  añade una nota.
+  [HECHO] "Descargar PDF" envía la tablatura (ya corregida) a /api/pdf, que
+  la dibuja con reportlab en A4, 4 compases por fila.
+  [HECHO] El PDF no muestra duraciones, solo la posición de cada nota dentro
+  del compás.
+
+3.4 Registro de errores (logs)
+------------------------------
+  [HECHO] Cada arranque escribe logs.txt (se sobrescribe) con: versión de
+  Python, ejecutable, sistema, ruta de ffmpeg, versión de cada paquete (o
+  "NO INSTALADO"), y por trabajo: comando exacto de Demucs, código de salida,
+  stdout y stderr completos, número de eventos de Basic Pitch, BPM usado,
+  tiempos y el traceback de cualquier excepción.
+  En Docker queda en la carpeta del proyecto: logs\logs.txt.
+
+
+================================================================================
+4. POR QUÉ SE DISEÑÓ ASÍ
+================================================================================
+
+  Subir un mp3 en vez de grabar con micrófono
+    [INFERENCIA] Un archivo evita ruido ambiental y mala calidad de
+    micrófono, así que la entrada es más limpia.
+
+  Python haciendo el trabajo pesado + HTML solo como interfaz (híbrido)
+    [INFERENCIA] Correr Demucs dentro del navegador probablemente sería
+    lento, gastaría mucha memoria y dependería del hardware.
+    [DE MEMORIA] Abrir un HTML con file:// suele bloquear la carga de modelos
+    y workers por restricciones del navegador, por lo que igual haría falta
+    un servidor local.
+    [HECHO] El servidor local sigue siendo local: el audio no sale de tu PC.
+
+  Viterbi para la digitación
+    [HECHO] El audio solo informa la altura de la nota, no en qué cuerda la
+    tocó el bajista; la asignación cuerda/traste no es única. Por eso la
+    tablatura es una PROPUESTA, no la digitación original.
+
+  Edición manual en la página
+    [INFERENCIA] Errores de octava y notas falsas (por ejemplo, el bombo
+    colándose en el stem de bajo) son esperables, así que se dejó corregir.
+
+  Docker
+    Motivo expresado por el usuario: aislar lo que se instala y no tener que
+    estar pendiente de actualizar pip o librerías.
+    [HECHO] La imagen queda congelada: nada se actualiza solo hasta que se
+    reconstruye con --build.
+    [HECHO] Desinstalar equivale a borrar la imagen y el volumen.
+    [DE MEMORIA] Un contenedor comparte el kernel con el anfitrión (en Windows,
+    con la máquina virtual de WSL2). Aísla dependencias, pero no es una
+    frontera de seguridad tan fuerte como una máquina virtual completa. Para
+    esta aplicación (procesa tus propios mp3) no es un problema práctico.
+
+  Puerto publicado solo en 127.0.0.1
+    [HECHO] En docker-compose.yml el puerto es "127.0.0.1:8000:8000". Dentro
+    del contenedor el servidor escucha en 0.0.0.0 (variable BASSTAB_HOST), pero
+    desde fuera solo se llega desde tu propio equipo.
+
+
+================================================================================
+5. QUÉ ESTÁ VERIFICADO Y QUÉ NO
+================================================================================
+
+  Verificado en el entorno de desarrollo (sin modelos de IA):
+    [HECHO] Cuantización con audio sintético a 100 BPM: estimó 99.38 BPM y
+    ubicó 32 notas en 2 compases.
+    [HECHO] En esa prueba, 2 de 32 notas (MIDI 26, por debajo de E1) cambiaron
+    de altura: es el plegado de octava del diseño, no un fallo.
+    [HECHO] Generación de PDF y endpoints /api/pdf y / (HTTP 200).
+    [HECHO] Un fallo provocado (Demucs no instalado) quedó registrado en
+    logs.txt con comando, salida y traceback.
+    [HECHO] El script prep_requirements.py convirtió y limpió un archivo de
+    prueba en UTF-8 y otro en UTF-16, quitando "tensorflow-intel" y "pywin32".
+
+  Verificado por el usuario en su máquina:
+    [HECHO] Instalación de requirements.txt con Python 3.11: el usuario escribió
+    "sin problemas".
+    [HECHO] La aplicación transcribió un mp3 real.
+    [HECHO] Sobre la versión con Docker, el usuario escribió: "si funciona".
+
+  No verificado:
+    [NO PROBADO] El docker build y el pipeline completo con un mp3 real en el
+    entorno de desarrollo (no había Docker ni acceso a los pesos de los
+    modelos). Solo los ejecutó el usuario.
+    [NO PROBADO] Precisión de las notas, tiempos de proceso y tamaño de la
+    imagen de Docker: no se midieron.
+    [HECHO] El contenido de requirements-fijo.txt del usuario no se vio.
+
+
+================================================================================
+6. ERRORES QUE SE PRESENTARON Y CÓMO SE RESOLVIERON
+================================================================================
+
+Consejo de diagnóstico aprendido: en un error largo de pip, las primeras líneas
+del traceback son internas de pip. La causa real está en las ÚLTIMAS líneas y
+en el último "Collecting ..." que aparece antes del error.
+
+--------------------------------------------------------------------------------
+ERROR 1. Falta uvicorn
+--------------------------------------------------------------------------------
+  [HECHO] Mensaje: ModuleNotFoundError: No module named 'uvicorn'
+          Archivo: ...\bass-tab\app.py, línea 9, "import uvicorn".
+  [INFERENCIA] Las dependencias no estaban instaladas en el Python con el que
+  se ejecutó app.py (no se había corrido el pip install o el entorno virtual
+  no estaba activo).
+  Solución: instalar dentro de un entorno virtual con
+  "python -m pip install -r requirements.txt" (usar el mismo python que luego
+  ejecuta app.py), o usar iniciar.bat.
+
+--------------------------------------------------------------------------------
+ERROR 2. PowerShell no deja activar el entorno virtual
+--------------------------------------------------------------------------------
+  [HECHO] Mensaje: "No se puede cargar el archivo ...\.venv\Scripts\
+  Activate.ps1 porque la ejecución de scripts está deshabilitada en este
+  sistema." (CategoryInfo: SecurityError; FullyQualifiedErrorId:
+  UnauthorizedAccess).
+  [INFERENCIA] Es la política de ejecución de PowerShell, no un fallo del
+  proyecto. El .venv sí se había creado.
+  Soluciones (de menor a mayor cambio):
+    a) No activar: usar el Python del entorno directamente,
+         .venv\Scripts\python.exe -m pip install -r requirements.txt
+         .venv\Scripts\python.exe app.py
+    b) Doble clic en iniciar.bat (se ejecuta en cmd, sin esa restricción).
+    c) Permitir scripts solo en esa ventana:
+         Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+       [DE MEMORIA] El cambio vale solo para esa ventana.
+
+--------------------------------------------------------------------------------
+ERROR 3. pip: "Cannot import 'setuptools.build_meta'"
+--------------------------------------------------------------------------------
+  [HECHO] Última línea del traceback:
+          pip._vendor.pyproject_hooks._impl.BackendUnavailable:
+          Cannot import 'setuptools.build_meta'
+  [HECHO] El traceback pasa por sdist.py y _get_build_requires_wheel: pip
+  intentaba COMPILAR un paquete desde su código fuente, no instalar un wheel.
+  [HECHO] Versión de Python del usuario en ese momento: 3.12.10.
+  [INFERENCIA] Algún paquete no tenía wheel para esa versión y la compilación
+  falló. El traceback no nombraba el paquete.
+  Resultado: la solución real vino del error 4.
+
+--------------------------------------------------------------------------------
+ERROR 4. numpy 1.23.5 no compila en Python 3.12 (causa raíz de pip)
+--------------------------------------------------------------------------------
+  [HECHO] Líneas del log:
+          Collecting numpy (from -r requirements.txt (line 4))
+          Using cached numpy-1.23.5.tar.gz (10.7 MB)
+          AttributeError: module 'pkgutil' has no attribute 'ImpImporter'.
+          ERROR: Failed to build 'numpy' when getting requirements to build
+          wheel
+  [HECHO] requirements.txt pedía "numpy" sin versión; pip descargó el código
+  fuente (tar.gz) de la 1.23.5.
+  [INFERENCIA] numpy 1.23.5 no tiene wheel para Python 3.12, así que pip lo
+  compila; pkgutil.ImpImporter fue eliminado en Python 3.12 y el setuptools
+  antiguo del build falla al importarlo.
+  [INFERENCIA] pip eligió una versión tan antigua probablemente porque otra
+  dependencia (el log no la muestra) exige numpy anterior a 1.24.
+  Solución: usar Python 3.11. [HECHO] Con 3.11 el usuario reportó la
+  instalación "sin problemas".
+
+--------------------------------------------------------------------------------
+ERROR 5. py -3.11 no encuentra Python 3.11
+--------------------------------------------------------------------------------
+  [HECHO] Mensaje: "No suitable Python runtime found" al ejecutar
+          py -3.11 -m venv .venv
+  [INFERENCIA] Python 3.11 no estaba instalado.
+  Solución: instalar Python 3.11, cerrar y reabrir PowerShell, comprobar con
+  "py -0".
+  [HECHO] Salida posterior de py -0:
+          -V:3.12 *   Python 3.12 (64-bit)
+          -V:3.11     Python 3.11 (64-bit)
+          -V:Astral/CPython3.14.7   CPython 3.14.7 (64-bit)
+
+--------------------------------------------------------------------------------
+ERROR 6. En la página: "No module named 'pkg_resources'"
+--------------------------------------------------------------------------------
+  [HECHO] Mensaje mostrado en la página tras subir el mp3:
+          No module named 'pkg_resources'
+  [HECHO] No empieza por "Demucs falló", así que no es un fallo del proceso
+  de Demucs.
+  [INFERENCIA] Algún paquete (probablemente una dependencia de basic-pitch)
+  importa pkg_resources, que forma parte de setuptools. [DE MEMORIA] Las
+  versiones recientes de setuptools lo eliminaron.
+  Solución recomendada: instalar un setuptools anterior,
+          .venv\Scripts\python.exe -m pip install "setuptools<81"
+  [DE MEMORIA] El límite "<81" no está verificado; la alternativa sugerida fue
+  "setuptools==70.3.0". El usuario reportó después que la prueba funcionó,
+  pero NO quedó registrado qué versión exacta aplicó.
+
+--------------------------------------------------------------------------------
+ERROR 7. Docker: "no configuration file provided: not found"
+--------------------------------------------------------------------------------
+  [HECHO] Mensaje al ejecutar "docker compose up --build" en
+          ...\bass-tab-local\bass-tab.
+  [INFERENCIA] Esa carpeta era la versión anterior del proyecto, sin
+  docker-compose.yml.
+  Solución: usar la carpeta del zip nuevo, comprobar con "dir" que aparecen
+  Dockerfile y docker-compose.yml, y ejecutar el comando desde ahí.
+  [HECHO] Tras eso el usuario escribió: "si funciona".
+
+  Errores posibles que NO ocurrieron (hipótesis):
+    - "No matching distribution found for X" durante el build, si algún
+      paquete de requirements-fijo.txt no existe para Linux. Se resolvería
+      quitando esa línea.
+    - Imagen muy grande: [DE MEMORIA] PyTorch en Linux puede traer paquetes
+      de CUDA. No se midió.
+
+
+================================================================================
+7. REPLICARLO DESDE CERO CON DOCKER (PASO A PASO)
+================================================================================
+
+Requisitos
+  - Windows 10/11 con Docker Desktop instalado y en ejecución.
+    [DE MEMORIA] Normalmente usa WSL2. Revisa su licencia si lo usarás en una
+    empresa.
+  - Conexión a internet para el primer build y la primera descarga de pesos.
+  - Espacio en disco: varios GB. [DE MEMORIA] No medido.
+
+Paso 1. Obtener el proyecto
+  Descomprime bass-tab-local.zip. Dentro de la carpeta bass-tab verás:
+  Dockerfile, docker-compose.yml, .dockerignore, app.py, pipeline.py,
+  prep_requirements.py, static\index.html, requirements.txt, README.md,
+  iniciar.bat.
+  (requirements.txt e iniciar.bat son para la ruta SIN Docker; Docker no los
+  usa. .dockerignore excluye requirements.txt de la imagen.)
+
+Paso 2. Colocar requirements-fijo.txt junto al Dockerfile
+  [HECHO] El Dockerfile hace COPY de requirements-fijo.txt; sin ese archivo
+  el build falla.
+
+  Opción A (la que se usó): si tienes un .venv funcional con Python 3.11,
+  desde la carpeta bass-tab:
+      .venv\Scripts\python.exe -m pip freeze > requirements-fijo.txt
+  [HECHO] Con ">" en PowerShell el archivo puede quedar en UTF-16.
+  prep_requirements.py lo detecta y lo convierte dentro del build. También
+  quita "tensorflow-intel", "pywin32" y "pypiwin32", que son solo de Windows.
+  [DE MEMORIA] pip freeze omite pip, setuptools y wheel por defecto.
+
+  Opción B [NO PROBADA]: si no tienes ese .venv, copia requirements.txt
+  como requirements-fijo.txt:
+      copy requirements.txt requirements-fijo.txt
+  Esto instala las versiones más recientes de cada paquete, así que se pierde
+  la reproducibilidad y pueden reaparecer conflictos de versiones.
+  Si en la página aparece "No module named 'pkg_resources'", añade al final
+  del archivo la línea:  setuptools<81   [DE MEMORIA, no verificado]
+  Una vez que funcione, congela las versiones del contenedor (ver Anexo B).
+
+Paso 3. Construir y arrancar
+  Abre PowerShell EN la carpeta que contiene docker-compose.yml (comprueba con
+  "dir") y ejecuta:
+      docker compose up --build
+  [HECHO] El Dockerfile parte de python:3.11-slim, instala ffmpeg y
+  libsndfile1 con apt, instala las dependencias de la lista ya limpiada,
+  copia app.py, pipeline.py y static, y arranca con un usuario sin
+  privilegios (no root).
+  El primer build tarda. [INFERENCIA] Mucho, por el tamaño de las
+  dependencias; no se midió.
+
+Paso 4. Usar la aplicación
+  1) Abre http://127.0.0.1:8000
+  2) Elige el mp3 (para la primera prueba, un tema corto o un fragmento de
+     30 a 60 segundos con bajo audible).
+  3) Opcional: escribe el BPM si el detectado sale a la mitad o al doble.
+  4) "Generar tablatura" y espera. La página muestra la etapa actual.
+     [DE MEMORIA] En la primera ejecución Demucs descarga sus pesos (necesita
+     internet esa vez); en CPU una canción completa puede tardar varios
+     minutos.
+  5) Corrige notas con clic y pulsa "Descargar PDF".
+
+Paso 5. Detener y volver a usar
+  Ctrl+C para detener. Otro día: "docker compose up" (sin --build). Los pesos
+  de Demucs quedan en el volumen "torch-cache" y no se vuelven a descargar.
+  Si modificas app.py o pipeline.py, usa de nuevo --build.
+
+
+================================================================================
+8. USO DIARIO, LOGS Y DESINSTALACIÓN
+================================================================================
+
+Logs
+  Si algo falla, abre logs\logs.txt (carpeta del proyecto). Busca desde la
+  línea "=== Etapa:" hasta el final. Ahí están el comando de Demucs, su salida
+  y el traceback.
+
+Desinstalar por completo lo de Docker
+  Desde la carpeta que contiene docker-compose.yml:
+      docker compose down --rmi all -v
+  [DE MEMORIA] Borra contenedor, imagen y volumen de pesos. Después, borra la
+  carpeta del proyecto. NO la borres antes: sin docker-compose.yml y
+  Dockerfile no puedes reconstruir la imagen. Conserva requirements-fijo.txt.
+
+Limpiar restos de la ruta sin Docker (Windows)  [DE MEMORIA, no verificado]
+  - Carpeta .venv del proyecto (contiene todas las librerías Python).
+  - Python 3.11, si lo instalaste solo para esto (Configuración > Aplicaciones).
+    Antes: py -3.11 -m pip cache purge
+  - ffmpeg de Windows, si lo instalaste (winget uninstall Gyan.FFmpeg).
+  - Pesos de Demucs de Windows, probablemente en
+    C:\Users\<usuario>\.cache\torch\hub\checkpoints
+  - Temporales: carpetas pip-build-env-* y basstab_* en %TEMP%.
+
+
+================================================================================
+9. LIMITACIONES Y POSIBLES MEJORAS
+================================================================================
+
+Limitaciones (hechos del código)
+  - Solo bajo de 4 cuerdas, afinación estándar, compás 4/4, rejilla de
+    semicorchea.
+  - No dibuja duraciones.
+  - La digitación es una propuesta, no la que tocó el bajista.
+  - Los trabajos viven en memoria: se pierden al reiniciar.
+
+Limitaciones esperables (inferencias)
+  - Errores de octava y notas falsas por artefactos de la separación de
+    stems, sobre todo con bombo y bajo solapados.
+  - Ghost notes, slides, slap y armónicos probablemente no se transcriben
+    bien.
+
+Mejoras posibles (hipótesis, sin probar)
+  - Subir el umbral de amplitud (hoy 0.25) o la duración mínima de nota (hoy
+    60 ms) para reducir notas falsas.
+  - Filtrar saltos de octava que no encajan con las notas vecinas.
+  - Ajustar los pesos de Viterbi con ejemplos reales.
+  - Soportar 5 cuerdas u otras afinaciones; exportar MusicXML o MIDI.
+  - Mostrar duraciones en el PDF.
+  Para ajustar con criterio hacen falta ejemplos concretos: un compás donde
+  falle y las notas correctas.
+
+
+================================================================================
+10. NOTA LEGAL
+================================================================================
+
+No soy abogado y esto no es asesoría legal.
+  [INFERENCIA] Una herramienta que procesa localmente tu propio audio para
+  estudiar presenta, a priori, menos riesgo que una que aloje o distribuya
+  tablaturas de canciones con derechos de autor.
+  [HECHO] Una canción tiene al menos dos capas de derechos: la composición y
+  la grabación. Que existan muchos videos con tablaturas en YouTube no
+  demuestra que estén autorizados; solo que no se han retirado o se toleran.
+  [DE MEMORIA] Verifica las licencias de las dependencias si piensas
+  distribuir la aplicación (por ejemplo, LilyPond y MuseScore son GPL, aunque
+  este proyecto no los usa).
+  Si el proyecto fuera a distribuirse, consulta a un abogado de propiedad
+  intelectual de tu país.
+
+
+================================================================================
+ANEXO A. ARCHIVOS DEL PROYECTO
+================================================================================
+
+  app.py                Servidor FastAPI, trabajos en segundo plano, logs.
+  pipeline.py           Demucs, Basic Pitch, cuantización, Viterbi, PDF.
+  static/index.html     Interfaz: subir, ver, editar, descargar.
+  prep_requirements.py  Convierte UTF-16 y quita paquetes solo de Windows.
+  Dockerfile            Imagen: python:3.11-slim + ffmpeg + dependencias.
+  docker-compose.yml    Puerto 127.0.0.1:8000, volumen de pesos, carpeta logs.
+  .dockerignore         Excluye .venv, logs, zips, requirements.txt.
+  requirements.txt      Lista SIN versiones (ruta sin Docker).
+  requirements-fijo.txt Versiones fijas (la aporta el usuario; usada por Docker).
+  iniciar.bat           Crea .venv e inicia sin Docker. [HECHO] Usa "python -m
+                        venv", no "py -3.11". [INFERENCIA] Si "python" apunta a
+                        3.12, repetiría el error 4; habría que cambiarlo a
+                        "py -3.11 -m venv .venv".
+  README.md             Instrucciones breves.
+  logs\logs.txt         Se genera al ejecutar con Docker.
+
+  Variables de entorno (Dockerfile): BASSTAB_HOST=0.0.0.0,
+  BASSTAB_LOG=/logs/logs.txt, TORCH_HOME=/cache/torch.
+
+
+================================================================================
+ANEXO B. COMANDOS DE REFERENCIA
+================================================================================
+
+  Ver archivos de la carpeta actual:        dir
+  Construir y arrancar:                     docker compose up --build
+  Arrancar sin reconstruir:                 docker compose up
+  Detener:                                  Ctrl+C
+  Borrar contenedor, imagen y volumen:      docker compose down --rmi all -v
+  Ver versiones de Python instaladas:       py -0
+  Congelar versiones del contenedor [NO PROBADO, de memoria]:
+      docker compose run --rm --entrypoint pip basstab freeze --all |
+          Out-File -Encoding utf8 versiones-docker.txt
+  (Con "Out-File -Encoding utf8" se evita el UTF-16 de ">" en PowerShell.)
+
+
+================================================================================
+ACTUALIZACIÓN (8 de noviembre de 2026): MODO "BAJO YA AISLADO"
+================================================================================
+  [HECHO] Motivo: el usuario aisló el bajo con otra herramienta (StemSplit
+  local, creada en otro chat) y quiere subir ese mp3 directamente.
+  [HECHO] Cambios: la página tiene la casilla "Este archivo ya es solo el
+  bajo", marcada por defecto; /api/transcribe acepta el campo bass_only
+  (por defecto true). Con bass_only=true se omite Demucs y ffmpeg convierte el
+  archivo a WAV mono de 22050 Hz (bass_isolated.wav). Con false se usa Demucs
+  como antes.
+  [HECHO] Probado con un mp3 sintético: bass_only=true no llamó a Demucs,
+  bass_only=false sí, y sin el campo se comportó como true. En esa prueba la
+  detección de notas fue una simulación (basic-pitch no estaba instalado).
+  [NO PROBADO] Resultado con un mp3 de bajo real y con Basic Pitch real.
+  [INFERENCIA] Un bajo mejor aislado probablemente reduzca notas falsas; no se
+  ha medido.
+
+================================================================================
+ACTUALIZACIÓN (8 de noviembre de 2026): REPRODUCCIÓN, RESALTADO Y SALTOS DE MANO
+================================================================================
+  [HECHO] Petición del usuario: oír el audio con la nota resaltada, comparar de
+  oído sin tocar el bajo y facilitar pasajes con saltos (ej. traste 3 -> 7 -> 3).
+  [HECHO] Cambios: el backend devuelve t0, step y times (tiempo real por nota);
+  nuevo endpoint /api/refret (recalcula cuerdas/trastes conservando alturas);
+  la página incorpora reproductor con resaltado, sintetizador (modos Original /
+  Tablatura / Ambos), velocidad 0.5x/0.75x/1x, bucle de compases, ajuste de
+  sincronía en ms, marcas de saltos de 4+ trastes, menú de posiciones alternativas
+  por nota y botones para desplazar la rejilla.
+  [HECHO] Prueba automatizada en Chrome real (puppeteer-core), audio sintético de
+  8 compases a 100 BPM: todas las comprobaciones pasaron (resaltado coincide con
+  la nota que suena, salto al compás, bucle dentro del compás 2, 0.5x avanza la
+  mitad, frecuencias del sintetizador 61.7/110.0/61.7/41.2 Hz = tab, menú de
+  alternativas, marcas de salto, recalcular conserva alturas, PDF 200, sin
+  errores de consola).
+  [NO PROBADO] Con un bajo real, Basic Pitch real ni Demucs (en la prueba la
+  detección fue simulada con pyin). La precisión sobre bajo real no está medida.
+  [NO PROBADO] Cuánto reduce los saltos el deslizador en canciones reales; solo
+  se simularon líneas aleatorias.
+  [LIMITACIÓN] La digitación real del bajista no se deduce del audio. El
+  compás 1 se ancla a la primera nota, no al tiempo fuerte. El sintetizador es
+  una aproximación simple (diente de sierra con filtro).
+  [PASO] Docker: reconstruir con "docker compose up --build".
+
+================================================================================
+ACTUALIZACIÓN (8 de noviembre de 2026): BAJO VIRTUAL PROPIO PARA AUDITAR
+================================================================================
+  [HECHO] Motivo: el usuario propuso comparar con el bajo virtual de Musicca. Esa
+  página no documenta el formato del parámetro "notes" de su URL y desde este
+  entorno no se pudo abrir (net::ERR_TUNNEL_CONNECTION_FAILED); además solo
+  dibuja lo que se le da, por lo que no es una fuente independiente del audio.
+  [HECHO] Se añadió un bajo virtual propio en la página: 4 cuerdas, 20 trastes;
+  muestra nota actual/anterior/siguiente durante la reproducción; al hacer clic
+  en una casilla suena la nota y se compara con la nota de la tab (coincide /
+  otra octava / difiere N semitonos).
+  [HECHO] Prueba en Chrome real (audio sintético): marcadores en la cuerda y
+  traste de la tab (8/8 notas), frecuencia del tono = casilla (98.0 y 110.0 Hz),
+  mensajes de comparación, clic real de ratón, tema oscuro, sin scroll
+  horizontal en 390 px, sin errores de consola.
+  [LIMITACIÓN] Es auditoría manual (el usuario oye y decide). No hay todavía
+  medición automática de frecuencia del audio nota por nota.
+  [PASO] Docker: reconstruir con "docker compose up --build".
+
+================================================================================
+ACTUALIZACIÓN (8 de noviembre de 2026): PISTA DE AUDIO CON ONDA Y BARRA
+================================================================================
+  [HECHO] Petición del usuario (con una captura tipo editor de tablaturas con
+  barra roja): ver el audio del bajo y una barra que marque cuándo suena cada
+  nota.
+  [HECHO] Se añadió una pista con la onda del audio (ventana de 8 s que se
+  desplaza bajo una barra roja fija), bloques de las notas detectadas con su
+  nombre, clic para saltar, y la barra de la tablatura más gruesa (3 px) y
+  visible desde el inicio.
+  [HECHO] Prueba en Chrome real con audio sintético: onda decodificada (2070
+  picos para 20.7 s), barra en el color y posición esperados, bloque activo a
+  opacidad plena, ajuste de +200 ms mueve bloques 34.05 px (esperado 34.05) y
+  no la onda, clic salta a 10.000 s (esperado 10.000), móvil sin scroll
+  horizontal, sin errores de consola.
+  [NO PROBADO] Con un bajo real. [INFERENCIA] Si la barra no aparece en tu
+  equipo, lo más probable es que Docker siga ejecutando una imagen anterior:
+  reconstruir con "docker compose up --build".
+  [LIMITACIÓN] La captura muestra duraciones, silencios y ligaduras; esta app
+  aún no las dibuja (solo posición de cada nota).
+
+================================================================================
+ACTUALIZACIÓN (8 de noviembre de 2026): CÓMO COMPROBAR LA VERSIÓN
+================================================================================
+  [HECHO] Hecho observado: en una captura del usuario la página no mostraba la
+  casilla "Este archivo ya es solo el bajo" ni el reproductor, es decir, era una
+  versión anterior. El usuario indicó después que no había iniciado el .bat.
+  [HECHO] Se añadió bajo el título la línea "Versión de la página: 2026-11-08-c
+  · servidor: 2026-11-08-c" y el endpoint /api/version; si no coinciden aparece
+  un aviso en rojo. En docker-compose.yml la carpeta static se monta en vivo
+  (solo lectura) y la imagen pasó a bass-tab-local:2. El Dockerfile usa
+  requirements-fijo.txt si existe y, si no, requirements.txt.
+  [HECHO] Pruebas en Chrome real: versión visible y coincidente, sin errores de
+  consola; las tres suites e2e pasan.
+  [NO PROBADO] La construcción de la imagen Docker (en este entorno no hay
+  demonio de Docker); solo se validó el compose con "docker compose config".
+  [PASO] Ver README: docker compose down; docker compose up --build.
+
+================================================================================
+ACTUALIZACION (8 nov 2026): AUDITORIA DE NOTAS CONTRA EL AUDIO (entrega 1 de 2)
+================================================================================
+  [HECHO] Peticion: el extractor deja restos de guitarra/voz y la app los toma
+  por bajo; el usuario pidio que la app "se automejore".
+  [HECHO] Postura honesta: sin una referencia de lo correcto no hay aprendizaje
+  posible. Se descarto reentrenar con las propias salidas (degrada). El usuario
+  eligio NO guardar sus correcciones por ahora, asi que no hay fichero de
+  aprendizaje: lo implementado son reglas medidas sobre la propia senal.
+  [HECHO] Nueva funcion pipeline.audit_notes(y, sr, notas, nivel) con numpy:
+  corrige octavas (comparando la energia en f y en f/2), descarta lo que cae
+  fuera del alcance del bajo (MIDI 28 a 63), los armonicos de otra nota
+  simultanea, las notas repetidas y las mucho mas flojas que la mediana.
+  Niveles: suave / normal / agresiva / ninguna (campo "clean" en
+  /api/transcribe, selector en la pagina). Version de la app: 2026-11-08-d.
+  [HECHO] Dos fallos propios encontrados por las pruebas y corregidos:
+  (1) la correccion de octava se disparaba con ruido numerico cuando no habia
+  energia en ninguna de las dos frecuencias: se anadio un suelo del 5 % del
+  pico de la banda 40-400 Hz; (2) un armonico corregido de octava quedaba como
+  nota duplicada: se anadio el descarte de duplicadas.
+  [HECHO] 7 pruebas unitarias con senales sinteticas de verdad conocida: todas
+  pasan (corrige octava, descarta fuera de rango, armonico simultaneo, fuga
+  floja, no toca una linea limpia, conserva una nota aguda si es fuerte, los
+  niveles se diferencian).
+  [HECHO] Prueba de la cadena completa inyectando notas falsas conocidas: de 4
+  notas de guitarra inyectadas, 3 se borraron y 1 quedo convertida en una nota
+  fantasma dos octavas por debajo; el error de octava inyectado se corrigio al
+  valor correcto. Las 3 suites de navegador siguen pasando.
+  [NO PROBADO] Con Basic Pitch real ni con un bajo real. Las notas inyectadas
+  no llevan energia real en el audio, asi que la regla de octava se comporta
+  distinto a como lo haria con fuga real.
+  [PENDIENTE] Entrega 2: hammer-on, pull-off y notas simultaneas.
+
+================================================================================
+ACTUALIZACION (8 nov 2026): LIGADOS Y DOBLES CUERDAS (entrega 2 de 2)
+================================================================================
+  [HECHO] Hammer-on / pull-off: pipeline.attack_ratio mide cuanto crece el
+  contenido agudo al empezar la nota (sobre np.diff de la senal). Medido en la
+  banda completa la separacion era minima (ligado 0.86 frente a pulsada 1.29);
+  en agudos se separa mucho mas (0.98 frente a 1.61 y 9.54), asi que se
+  cambio la medida a agudos y el umbral quedo en 1.3.
+  [HECHO] legato_flags() marca las notas sin pulsacion nueva y pegadas a la
+  anterior; assign_frets(legato=...) penaliza con 50 el cambio de cuerda en
+  esas notas, porque un ligado solo se puede tocar en la misma cuerda. Esto
+  tambien mejora la digitacion. build_arts() pone 'h' si sube y 'p' si baja.
+  [HECHO] Dobles cuerdas: to_monophonic se sustituyo por to_voices (hasta 2
+  voces por ataque), que descarta alturas repetidas, armonicos (octava, quinta
+  y doble octava) y segundas voces por debajo del 50 % de la principal.
+  quantize devuelve ademas un diccionario de segundas notas y place_extra las
+  coloca en otra cuerda, cerca de la mano. Se dibujan en pantalla y en el PDF,
+  y el sintetizador toca las dos. Version de la app: 2026-11-08-e.
+  [HECHO] 17 pruebas unitarias con senales de verdad conocida: todas pasan.
+  [HECHO] Prueba de punta a punta con un audio generado con 4 ligados reales
+  (fase y envolvente continuas) y una doble cuerda: 4 de 4 ligados acertados,
+  0 falsos positivos entre 9 notas pulsadas, doble cuerda en el hueco correcto
+  y en otra cuerda. PDF HTTP 200. Refret conserva alturas y la segunda voz.
+  Las 3 suites de navegador pasan y el sintetizador crea 2 osciladores en la
+  doble cuerda.
+  [HALLAZGO] En un primer intento el audio de prueba daba 0 de 4 ligados: las
+  notas "ligadas" empezaban de golpe y eso crea un chasquido que no existe en
+  un ligado real. El fallo era del audio de prueba, no del detector. Un
+  segundo intento, con la digitacion libre, daba 3 de 4: la cuarta caia en
+  otra cuerda. De ahi salio la penalizacion de cambio de cuerda.
+  [NO PROBADO] Con Basic Pitch real ni con un bajo real. Basic Pitch es
+  polifonico, asi que las dobles cuerdas dependen de lo que el detecte.
+  [LIMITACION] No se distinguen slides ni bends; un ligado muy suave tras una
+  nota que aun suena fuerte puede pasar por pulsacion y viceversa.
+
+================================================================================
+FIN DEL MANUAL
+================================================================================

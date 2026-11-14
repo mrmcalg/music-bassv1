@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mezclador y tablatura</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fog: #dde3e6; --panel: #f6f8f9; --field: #ffffff; --line: #aab6bc; --ink: #1b2a33; --muted: #55656e;
+    --teal: #0e6b6b; --teal-dark: #0a5252; --note: #0e6b6b; --measure: rgba(14, 107, 107, .12);
+    --play: #c2410c; --amber: #8a5a00; --error: #a4262c;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fog: #10171b; --panel: #192329; --field: #0f171b; --line: #3a4a53; --ink: #e6ecef; --muted: #9db0ba;
+      --teal: #13807f; --teal-dark: #0f6b6a; --note: #6fd3cb; --measure: rgba(111, 211, 203, .14);
+      --play: #ffb066; --amber: #e8a93a; --error: #ff8f94;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fog); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.15; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: .88rem; margin: 0 0 16px; }
+  #status { min-height: 1.4em; color: var(--muted); margin: 0 0 8px; }
+  #status.error { color: var(--error); }
+  button { font: inherit; font-weight: 700; font-size: 1rem; padding: 9px 16px; border: 0; border-radius: 4px; background: var(--teal); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.sm { padding: 4px 10px; font-size: .85rem; background: var(--field); color: var(--ink); border: 1px solid var(--line); }
+  button.sm[aria-pressed="true"] { background: var(--amber); color: #fff; border-color: var(--amber); }
+  button.sm.solo[aria-pressed="true"] { background: var(--play); border-color: var(--play); }
+  .panel { background: var(--panel); border-radius: 6px; padding: 14px 16px; margin: 0 0 14px; }
+  .prow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .time { font: 600 .9rem var(--mono); color: var(--muted); min-width: 4.5em; }
+  #seek { flex: 1 1 240px; accent-color: var(--teal); }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 10px; font-size: .85rem; color: var(--muted); align-items: center; }
+  .opts input[type=number] { width: 78px; font: inherit; padding: 4px 6px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+  .strips { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .strip { background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .strip.off { opacity: .55; }
+  .strip.synth { border-style: dashed; }
+  .strip b { display: block; font-size: .95rem; }
+  .strip small { color: var(--muted); font-size: .75rem; }
+  .strip .row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .strip input[type=range] { flex: 1; accent-color: var(--teal); min-width: 0; }
+  .strip .pct { font: .75rem var(--mono); color: var(--muted); width: 3em; text-align: right; }
+  #diag { font: .78rem var(--mono); color: var(--muted); white-space: pre-wrap; margin: 8px 0 0; }
+  svg.tab { display: block; width: 100%; height: auto; }
+  svg.tab text { font-family: var(--mono); user-select: none; }
+  svg.tab .st { stroke: var(--ink); }
+  svg.tab .sl { fill: var(--ink); font-size: 12px; font-weight: 700; }
+  svg.tab .mn { fill: var(--muted); font-size: 10px; }
+  svg.tab .hit { fill: transparent; cursor: pointer; }
+  svg.tab .nb { fill: var(--panel); }
+  svg.tab .nt { fill: var(--note); font-size: 12px; font-weight: 700; }
+  svg.tab .ar { fill: var(--amber); font: 700 10px var(--mono); }
+  svg.tab .x2 { fill: var(--note); font: 700 11px var(--mono); opacity: .95; }
+  svg.tab .jp { fill: none; stroke: var(--amber); stroke-width: 1.8; }
+  svg.tab .ovm { fill: var(--measure); pointer-events: none; }
+  svg.tab .ovp { stroke: var(--play); stroke-width: 3; pointer-events: none; }
+  svg.tab .ovn { fill: var(--teal); pointer-events: none; }
+  svg.tab .ovt { fill: #fff; font-size: 12px; font-weight: 700; pointer-events: none; }
+  .hint { color: var(--muted); font-size: .82rem; }
+  a { color: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Mezclador y tablatura</h1>
+  <p class="sub" id="sub">Solo lectura: esta página no modifica el proyecto. Para editar la tablatura usa el <a id="editLink" href="/">editor</a>.</p>
+  <p id="status" role="status">Cargando…</p>
+
+  <section id="app" style="display:none">
+    <div class="panel">
+      <div class="prow">
+        <button type="button" id="play" disabled>▶ Reproducir</button>
+        <span class="time" id="tcur">0:00</span>
+        <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Posición">
+        <span class="time" id="tdur">0:00</span>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="follow" checked> Seguir la tablatura</label>
+        <label>Ajuste tab/audio (ms) <input type="number" id="nudge" value="0" step="10"></label>
+        <label>Volumen general <input type="range" id="master" min="0" max="1.5" step="0.01" value="1"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="strips" id="strips"></div>
+      <p id="diag"></p>
+    </div>
+
+    <div class="panel">
+      <svg class="tab" id="tab" role="img" aria-label="Tablatura de bajo"></svg>
+      <p class="hint">Clic en el número de un compás para saltar a él. Barra espaciadora = reproducir / pausar.
+        Las líneas de arriba a abajo son G, D, A, E.</p>
+    </div>
+  </section>
+</main>
+
+<script src="tabcore.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const { SLOTS, ROW_H, LEFT, MEASURE_W } = TabCore;
+const LABELS = { bass: "Bajo", drums: "Batería", vocals: "Voz", other: "Otros instrumentos", guitar: "Guitarra", piano: "Piano" };
+const ORDER = ["bass", "drums", "other", "vocals", "guitar", "piano"];
+
+/* Copia offline (mezclador-offline.html, doble clic, sin servidor): window.BASSTAB_OFFLINE trae los datos
+   y las rutas relativas a los stems originales. Desde file:// el navegador no deja leer el audio con
+   fetch ni pasarlo por Web Audio (sale en silencio), así que cada stem suena en su propio <audio>,
+   sincronizados con el del canal más largo. El volumen de un <audio> llega como máximo al 100 %. */
+const OFF = window.BASSTAB_OFFLINE || null;
+const OFF_KEY = OFF ? "basstab-offline:" + OFF.project.id : "";
+let pid = OFF ? OFF.project.id : new URLSearchParams(location.search).get("project");
+let data = null, events = [], savedStamp = 0, ov = null, lastRow = -1;
+let ctx = null, master = null, synth = null;
+const chans = [];                       // {key, label, buf | media, gain, src, vol, muted, solo, el...}
+let playing = false, startedAt = 0, startPos = 0, duration = 0, sIdx = 0, timer = 0, raf = 0, dragging = false;
+let refMedia = null, lastSync = 0;      // offline: <audio> que hace de reloj
+
+function setStatus(msg, err = false) { $("status").textContent = msg; $("status").className = err ? "error" : ""; }
+const fmt = (t) => Number.isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+const nudgeS = () => { const v = parseFloat($("nudge").value); return (Number.isFinite(v) ? v : 0) / 1000; };
+
+/* ---------- posición: un solo reloj (el del AudioContext; offline, el <audio> más largo) ---------- */
+const pos = () => !playing ? startPos
+  : OFF ? Math.min(duration, refMedia.currentTime)
+  : Math.min(duration, startPos + (ctx.currentTime - startedAt));
+const tabTime = () => pos() + nudgeS();            // tiempo en la línea de tiempo de la tablatura
+
+/* ---------- proyecto (solo GET) ---------- */
+function offlineProject() {                         // con los cambios guardados offline en el editor, si hay
+  const p = { status: "done", ...OFF.project, stems: Object.keys(OFF.stems || {}) };
+  try {
+    const s = JSON.parse(localStorage.getItem(OFF_KEY) || "null");
+    if (s && s.base === OFF.project.saved) { p.result = s.result; p.title = s.title || p.title; p.saved = s.saved; }
+  } catch (e) { /* sin almacenamiento: se usan los datos del HTML */ }
+  return p;
+}
+async function getProject() {
+  if (OFF) return offlineProject();
+  const r = await fetch("/api/projects/" + encodeURIComponent(pid), { cache: "no-store" });
+  if (!r.ok) throw new Error("Proyecto no encontrado (" + r.status + ").");
+  return r.json();
+}
+
+function applyTab(p) {                              // cambia la tablatura SIN tocar el audio
+  data = p.result; savedStamp = p.saved || 0;
+  events = TabCore.buildEvents(data);
+  ov = TabCore.renderTab($("tab"), data).ov;
+  lastRow = -1;
+  resetSynthPointer();
+  updateView();
+}
+
+async function watchEdits() {                       // refleja lo que guardes en el editor, sin cortar la reproducción
+  if (OFF) {                                        // offline: el editor avisa por localStorage
+    window.addEventListener("storage", (e) => {
+      if (e.key !== OFF_KEY) return;
+      const p = offlineProject();
+      if ((p.saved || 0) !== savedStamp) { applyTab(p); setStatus("Tablatura actualizada con tus cambios guardados."); }
+    });
+    return;
+  }
+  try {
+    const p = await getProject();
+    if (p.status === "done" && (p.saved || 0) !== savedStamp) {
+      applyTab(p);
+      setStatus("Tablatura actualizada con tus cambios guardados.");
+      setTimeout(() => { if ($("status").textContent.startsWith("Tablatura actualizada")) setStatus(""); }, 3000);
+    }
+  } catch (e) { /* servidor ocupado: se reintenta */ }
+  setTimeout(watchEdits, 2000);
+}
+
+/* ---------- audio ---------- */
+async function ensureCtx(resume = true) {
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = +$("master").value;
+    master.connect(ctx.destination);
+  }
+  // Sin clic previo el navegador deja el contexto en "suspended" y resume() no resuelve nunca:
+  // la carga de stems se quedaba colgada en "Descargando y decodificando audio…". decodeAudioData
+  // funciona con el contexto suspendido; solo se reanuda al reproducir (gesto del usuario).
+  if (resume && ctx.state === "suspended") await ctx.resume();
+}
+
+function makeStrip(c) {
+  const el = document.createElement("div");
+  el.className = "strip" + (c.synth ? " synth" : "");
+  el.innerHTML = `<b></b><small></small>
+    <div class="row"><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen"><span class="pct"></span></div>
+    <div class="row"><button type="button" class="sm mute" aria-pressed="false">Silenciar</button>${c.synth ? "" : '<button type="button" class="sm solo" aria-pressed="false">Solo</button>'}</div>`;
+  el.querySelector("b").textContent = c.label;
+  el.querySelector("small").textContent = c.note || "";
+  c.el = el;
+  const rng = el.querySelector("input"), pct = el.querySelector(".pct");
+  if (c.media) rng.max = 1;                         // <audio>.volume no pasa de 1
+  rng.value = c.vol; pct.textContent = Math.round(c.vol * 100) + "%";
+  rng.addEventListener("input", () => { c.vol = +rng.value; pct.textContent = Math.round(c.vol * 100) + "%"; applyGains(); });
+  el.querySelector(".mute").addEventListener("click", () => { c.muted = !c.muted; applyGains(); });
+  const solo = el.querySelector(".solo");
+  if (solo) solo.addEventListener("click", () => { c.solo = !c.solo; applyGains(); });
+  $("strips").appendChild(el);
+}
+
+function applyGains() {
+  const anySolo = chans.some((c) => c.solo && !c.synth);
+  for (const c of chans) {
+    const audible = !c.muted && (c.synth || !anySolo || c.solo);
+    if (c.gain) c.gain.gain.value = audible ? c.vol : 0;
+    if (c.media) c.media.volume = audible ? Math.min(1, c.vol * +$("master").value) : 0;
+    c.el.classList.toggle("off", !audible);
+    c.el.querySelector(".mute").setAttribute("aria-pressed", String(c.muted));
+    const s = c.el.querySelector(".solo");
+    if (s) s.setAttribute("aria-pressed", String(c.solo));
+  }
+}
+
+async function loadStemsOffline(p) {
+  const names = (p.stems || []).slice().sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99);
+  const sources = names.map((n) => ({ key: n, label: LABELS[n] || n, url: OFF.stems[n] }));
+  let fallback = false;
+  if (!sources.length) { sources.push({ key: "bass", label: "Bajo (audio del proyecto)", url: OFF.audio }); fallback = true; }
+  $("master").max = 1;
+  await ensureCtx(false);                          // solo para el sintetizador
+  let done = 0;
+  setStatus("Abriendo audio… 0/" + sources.length);
+  const loaded = await Promise.all(sources.map((s) => new Promise((res, rej) => {
+    const m = new Audio();
+    m.preload = "auto";
+    m.addEventListener("loadedmetadata", () => { setStatus("Audio listo " + (++done) + "/" + sources.length); res({ ...s, media: m }); }, { once: true });
+    m.addEventListener("error", () => rej(new Error("No se pudo abrir '" + s.label + "' (" + decodeURIComponent(s.url) +
+      "). Este HTML tiene que estar en la carpeta del proyecto, junto a sus archivos de audio.")), { once: true });
+    m.src = s.url;
+  })));
+  for (const s of loaded) {
+    const c = { key: s.key, label: s.label, media: s.media, vol: 1, muted: false, solo: false, gain: null, src: null };
+    chans.push(c); makeStrip(c);
+  }
+  const sc = { key: "synth", label: "Tablatura (sintetizador)", note: "para contrastar con el bajo real", synth: true, vol: 0.6, muted: true, solo: false, gain: ctx.createGain() };
+  sc.gain.connect(master);
+  synth = TabCore.makeSynth(ctx, sc.gain);
+  chans.push(sc); makeStrip(sc);
+  applyGains();
+  refMedia = loaded.reduce((a, b) => (b.media.duration > a.media.duration ? b : a)).media;
+  duration = refMedia.duration;
+  $("seek").max = duration; $("tdur").textContent = fmt(duration);
+  const lens = loaded.map((s) => s.media.duration), dmax = Math.max(...lens), dmin = Math.min(...lens);
+  let txt = loaded.map((s) => `${s.key.padEnd(8)} ${s.media.duration.toFixed(3)} s`).join("\n");
+  txt += `\nDiferencia de duración entre stems: ${((dmax - dmin) * 1000).toFixed(2)} ms` +
+    "\nCopia offline: cada stem es un reproductor propio, resincronizado si se separa más de 40 ms.";
+  if (fallback) txt += "\nEste proyecto no guardó stems: se reproduce solo el audio del bajo.";
+  $("diag").textContent = txt;
+}
+
+function syncMedia() {                              // offline: corrige la deriva entre los <audio>
+  for (const c of chans) {
+    if (!c.media || c.media === refMedia || c.media.paused) continue;
+    const want = Math.min(refMedia.currentTime, c.media.duration);
+    if (Math.abs(c.media.currentTime - want) > 0.04) c.media.currentTime = want;
+  }
+}
+
+async function loadStems(p) {
+  if (OFF) return loadStemsOffline(p);
+  let names = (p.stems || []).slice().sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99);
+  const sources = names.map((n) => ({ key: n, label: LABELS[n] || n, url: "/api/projects/" + encodeURIComponent(pid) + "/stems/" + encodeURIComponent(n) }));
+  let fallback = false;
+  if (!sources.length) {                           // proyecto sin stems: se usa el audio del bajo del propio proyecto
+    sources.push({ key: "bass", label: "Bajo (audio del proyecto)", url: "/api/projects/" + encodeURIComponent(pid) + "/audio" });
+    fallback = true;
+  }
+  await ensureCtx(false);
+  let done = 0;
+  setStatus("Descargando audio… 0/" + sources.length);
+  const loaded = await Promise.all(sources.map(async (s) => {
+    const r = await fetch(s.url);
+    if (!r.ok) throw new Error("No se pudo bajar '" + s.label + "' (" + r.status + ").");
+    const raw = await r.arrayBuffer();
+    const buf = await ctx.decodeAudioData(raw);
+    setStatus("Audio listo " + (++done) + "/" + sources.length);
+    return { ...s, buf };
+  }));
+  for (const s of loaded) {
+    const c = { key: s.key, label: s.label, buf: s.buf, vol: 1, muted: false, solo: false, gain: ctx.createGain(), src: null };
+    c.gain.connect(master);
+    chans.push(c); makeStrip(c);
+  }
+  // sintetizador de la tablatura: un canal más (silenciado al inicio para que la mezcla original suene tal cual)
+  const sc = { key: "synth", label: "Tablatura (sintetizador)", note: "para contrastar con el bajo real", synth: true, vol: 0.6, muted: true, solo: false, gain: ctx.createGain() };
+  sc.gain.connect(master);
+  synth = TabCore.makeSynth(ctx, sc.gain);
+  chans.push(sc); makeStrip(sc);
+  applyGains();
+  duration = Math.max(...loaded.map((s) => s.buf.duration));
+  $("seek").max = duration; $("tdur").textContent = fmt(duration);
+  reportDrift(loaded, fallback);
+}
+
+function reportDrift(loaded, fallback) {
+  const lens = loaded.map((s) => ({ k: s.key, n: s.buf.length, sr: s.buf.sampleRate, d: s.buf.duration }));
+  const dmax = Math.max(...lens.map((l) => l.d)), dmin = Math.min(...lens.map((l) => l.d));
+  let txt = lens.map((l) => `${l.k.padEnd(8)} ${l.d.toFixed(3)} s  ${l.n} muestras @ ${l.sr} Hz`).join("\n");
+  txt += `\nDiferencia de duración entre stems: ${((dmax - dmin) * 1000).toFixed(2)} ms` +
+    ` (la reproducción usa un solo reloj; esta diferencia solo afecta al final de la pista)`;
+  if (fallback) txt += "\nEste proyecto no guardó stems: se reproduce solo el audio del bajo.";
+  $("diag").textContent = txt;
+}
+
+function startSources(from) {
+  stopSources();
+  if (OFF) {
+    for (const c of chans) {
+      if (!c.media) continue;
+      c.media.currentTime = Math.min(from, c.media.duration);
+      c.media.play().catch((e) => setStatus("No se pudo reproducir '" + c.label + "': " + e.message, true));
+    }
+    startPos = from;
+    return;
+  }
+  const when = ctx.currentTime + 0.06;              // mismo instante para todos: sincronía por construcción
+  for (const c of chans) {
+    if (c.synth || !c.buf) continue;
+    const s = ctx.createBufferSource();
+    s.buffer = c.buf; s.connect(c.gain);
+    if (from < c.buf.duration) s.start(when, from);
+    c.src = s;
+  }
+  startedAt = when; startPos = from;
+}
+function stopSources() {
+  for (const c of chans) {
+    if (c.media) c.media.pause();
+    if (c.src) { try { c.src.stop(); } catch (e) { /* ya terminó */ } c.src = null; }
+  }
+  if (synth) synth.stop();
+}
+
+async function play() {
+  await ensureCtx();
+  if (startPos >= duration - 0.05) startPos = 0;
+  playing = true;
+  startSources(startPos);
+  resetSynthPointer();
+  $("play").textContent = "⏸ Pausar";
+  if (!timer) timer = setInterval(tick, 25);
+  if (!raf) raf = requestAnimationFrame(frame);
+}
+function pause() {
+  if (!playing) return;
+  startPos = pos(); playing = false;
+  stopSources();
+  $("play").textContent = "▶ Reproducir";
+  clearInterval(timer); timer = 0;
+  updateView();
+}
+const toggle = () => (playing ? pause() : play().catch((e) => setStatus("No se pudo reproducir: " + e.message, true)));
+function seek(t) {
+  t = Math.max(0, Math.min(duration, t));
+  if (playing) { startSources(t); resetSynthPointer(); } else { startPos = t; resetSynthPointer(); }
+  updateView();
+}
+
+/* ---------- sintetizador (mismo reloj que el audio) ---------- */
+function resetSynthPointer() {
+  const t = tabTime();
+  let lo = 0, hi = events.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (events[mid].t < t - 0.02) lo = mid + 1; else hi = mid; }
+  sIdx = lo;
+}
+function tick() {
+  if (!playing) return;
+  if (pos() >= duration - (OFF ? 0.02 : 0)) { pause(); startPos = 0; updateView(); return; }
+  if (OFF && performance.now() - lastSync > 250) { lastSync = performance.now(); syncMedia(); }
+  if (!synth || !data) return;
+  const now = tabTime();
+  while (sIdx < events.length && events[sIdx].t <= now + 0.15) {
+    const ev = events[sIdx++];
+    if (ev.t < now - 0.05) continue;
+    synth.playNote(data, ev, ctx.currentTime + Math.max(0, ev.t - now), 1);
+  }
+}
+
+/* ---------- vista ---------- */
+function frame() { updateView(); raf = playing ? requestAnimationFrame(frame) : 0; }
+function updateView() {
+  $("tcur").textContent = fmt(pos());
+  if (!dragging) $("seek").value = pos();
+  if (!data || !ov) return;
+  const c = TabCore.updateCursor(ov, data, events, tabTime());
+  if (c && c.row !== lastRow) {
+    lastRow = c.row;
+    if ($("follow").checked && playing) {
+      const r = ov.p.getBoundingClientRect();
+      if (r.top < 90 || r.bottom > innerHeight - 90) scrollBy({ top: r.top - innerHeight * 0.35, behavior: "smooth" });
+    }
+  }
+}
+
+function svgPoint(ev) {
+  const svg = $("tab"), r = svg.getBoundingClientRect();
+  const [vx, vy, vw, vh] = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+  return { x: vx + (ev.clientX - r.left) * vw / r.width, y: vy + (ev.clientY - r.top) * vh / r.height };
+}
+$("tab").addEventListener("click", (ev) => {        // clic en el número de un compás = saltar
+  if (!data) return;
+  const pr = TabCore.perRow(), p = svgPoint(ev);
+  const col = Math.floor((p.x - LEFT) / MEASURE_W), m = Math.floor(p.y / ROW_H) * pr + col;
+  if (col < 0 || col >= pr || m < 0 || m >= data.measures.length) return;
+  if (p.y < TabCore.origin(m).y0 - 4) seek(TabCore.timeAtPos(data, events, m * SLOTS) - nudgeS());
+});
+window.addEventListener("resize", () => { if (data) { ov = TabCore.renderTab($("tab"), data).ov; lastRow = -1; updateView(); } });
+
+$("play").addEventListener("click", toggle);
+$("seek").addEventListener("input", () => { dragging = true; seek(+$("seek").value); });
+$("seek").addEventListener("change", () => { dragging = false; });
+$("nudge").addEventListener("change", () => { resetSynthPointer(); updateView(); });
+$("master").addEventListener("input", () => { if (master) master.gain.value = +$("master").value; if (OFF) applyGains(); });
+document.addEventListener("keydown", (e) => {
+  const tag = e.target && e.target.tagName;
+  if (e.code === "Space" && !$("play").disabled && !["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(tag)) { e.preventDefault(); toggle(); }
+});
+
+/* ---------- arranque ---------- */
+(async () => {
+  if (!pid) { setStatus("Falta ?project=<carpeta del proyecto> en la dirección.", true); return; }
+  $("editLink").href = OFF ? OFF.editor : "/?project=" + encodeURIComponent(pid);
+  try {
+    let p;
+    for (;;) {                                      // el flujo puede abrir la página mientras M03 aún trabaja
+      p = await getProject();
+      if (p.status === "running") { setStatus((p.stage || "Procesando") + "…"); await new Promise((r) => setTimeout(r, 2000)); continue; }
+      if (p.status !== "done") throw new Error(p.error || "Error desconocido.");
+      break;
+    }
+    document.title = (p.title || "Mezclador") + " · mezclador";
+    $("title").textContent = p.title || "Mezclador y tablatura";
+    $("app").style.display = "";
+    applyTab(p);
+    setStatus("Descargando y decodificando audio…");
+    await loadStems(p);
+    $("play").disabled = false;
+    setStatus("");
+    updateView();
+    watchEdits();
+  } catch (e) { setStatus(e.message, true); }
+})();
+</script>
+</body>
+</html>

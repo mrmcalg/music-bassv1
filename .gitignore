@@ -1,0 +1,11 @@
+# entorno y caches
+.venv/
+__pycache__/
+*.pyc
+# datos locales (no son codigo)
+projects/
+logs.txt
+logs/
+pip_log.txt
+learned_params.json
+*.zip
