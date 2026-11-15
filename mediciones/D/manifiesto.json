@@ -1,0 +1,205 @@
+{
+  "fuente": "C:\\Users\\user\\Desktop\\M03 bass-tab-local\\bass-tab\\Grabacion bajo real\\D.wav",
+  "sr": 22050,
+  "cuerda": "D",
+  "afinacion": "estandar",
+  "parametros_corte": {
+    "top_db": 35.0,
+    "min_hueco": 0.15,
+    "min_dur": 0.3,
+    "ataque_db": 20.0,
+    "min_nivel_db": 25.0,
+    "hasta_s": null
+  },
+  "notas": [
+    {
+      "archivo": "D_t00_D2.wav",
+      "traste": 0,
+      "midi": 38,
+      "inicio_s": 1.4977,
+      "fin_s": 2.7632,
+      "f0_hz": 73.0,
+      "cents": -9.0
+    },
+    {
+      "archivo": "D_t01_D#2.wav",
+      "traste": 1,
+      "midi": 39,
+      "inicio_s": 3.2972,
+      "fin_s": 4.5047,
+      "f0_hz": 77.8,
+      "cents": 1.0
+    },
+    {
+      "archivo": "D_t02_E2.wav",
+      "traste": 2,
+      "midi": 40,
+      "inicio_s": 5.2825,
+      "fin_s": 6.8731,
+      "f0_hz": 82.4,
+      "cents": 1.0
+    },
+    {
+      "archivo": "D_t03_F2.wav",
+      "traste": 3,
+      "midi": 41,
+      "inicio_s": 7.3027,
+      "fin_s": 8.5101,
+      "f0_hz": 87.3,
+      "cents": 1.0
+    },
+    {
+      "archivo": "D_t04_F#2.wav",
+      "traste": 4,
+      "midi": 42,
+      "inicio_s": 9.288,
+      "fin_s": 10.3561,
+      "f0_hz": 93.1,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t05_G2.wav",
+      "traste": 5,
+      "midi": 43,
+      "inicio_s": 11.2617,
+      "fin_s": 12.3066,
+      "f0_hz": 98.0,
+      "cents": 1.0
+    },
+    {
+      "archivo": "D_t06_G#2.wav",
+      "traste": 6,
+      "midi": 44,
+      "inicio_s": 13.2122,
+      "fin_s": 14.2571,
+      "f0_hz": 103.9,
+      "cents": 1.0
+    },
+    {
+      "archivo": "D_t07_A2.wav",
+      "traste": 7,
+      "midi": 45,
+      "inicio_s": 15.3136,
+      "fin_s": 16.3933,
+      "f0_hz": 110.7,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t08_A#2.wav",
+      "traste": 8,
+      "midi": 46,
+      "inicio_s": 17.264,
+      "fin_s": 18.2393,
+      "f0_hz": 117.3,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t09_B2.wav",
+      "traste": 9,
+      "midi": 47,
+      "inicio_s": 19.2029,
+      "fin_s": 20.0504,
+      "f0_hz": 123.5,
+      "cents": 1.0
+    },
+    {
+      "archivo": "D_t10_C3.wav",
+      "traste": 10,
+      "midi": 48,
+      "inicio_s": 21.1534,
+      "fin_s": 22.0706,
+      "f0_hz": 131.6,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t11_C#3.wav",
+      "traste": 11,
+      "midi": 49,
+      "inicio_s": 23.2316,
+      "fin_s": 24.0675,
+      "f0_hz": 139.4,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t12_D3.wav",
+      "traste": 12,
+      "midi": 50,
+      "inicio_s": 25.0659,
+      "fin_s": 25.9367,
+      "f0_hz": 147.7,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t13_D#3.wav",
+      "traste": 13,
+      "midi": 51,
+      "inicio_s": 27.0396,
+      "fin_s": 27.9568,
+      "f0_hz": 156.5,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t14_E3.wav",
+      "traste": 14,
+      "midi": 52,
+      "inicio_s": 29.1643,
+      "fin_s": 30.0234,
+      "f0_hz": 165.8,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t15_F3.wav",
+      "traste": 15,
+      "midi": 53,
+      "inicio_s": 31.5327,
+      "fin_s": 32.3106,
+      "f0_hz": 176.7,
+      "cents": 21.0
+    },
+    {
+      "archivo": "D_t16_F#3.wav",
+      "traste": 16,
+      "midi": 54,
+      "inicio_s": 33.4483,
+      "fin_s": 34.2727,
+      "f0_hz": 186.1,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t17_G3.wav",
+      "traste": 17,
+      "midi": 55,
+      "inicio_s": 35.2247,
+      "fin_s": 36.0374,
+      "f0_hz": 198.3,
+      "cents": 21.0
+    },
+    {
+      "archivo": "D_t18_G#3.wav",
+      "traste": 18,
+      "midi": 56,
+      "inicio_s": 37.2796,
+      "fin_s": 38.0691,
+      "f0_hz": 208.9,
+      "cents": 11.0
+    },
+    {
+      "archivo": "D_t19_A3.wav",
+      "traste": 19,
+      "midi": 57,
+      "inicio_s": 39.3346,
+      "fin_s": 40.1357,
+      "f0_hz": 222.6,
+      "cents": 21.0
+    },
+    {
+      "archivo": "D_t20_A#3.wav",
+      "traste": 20,
+      "midi": 58,
+      "inicio_s": 41.4012,
+      "fin_s": 42.5157,
+      "f0_hz": 235.9,
+      "cents": 21.0
+    }
+  ]
+}
