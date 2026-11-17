@@ -175,3 +175,37 @@ escribe; no se escucharon.
   Si tambien simplifica el ritmo, parte de "faltan" y "sobran" serian errores de la tab.
 - "Fuera de la rejilla" depende de la alineacion de tempo constante (desfase mediano 0-25 ms por tramo).
 - La energia CQT por corchea es una medida simple; no separa fundamental y armonicos.
+
+---
+
+# De donde sale la diferencia de altura: stems y mezcla (2026-11-16, tercera parte)
+
+El usuario indica que la tab es la oficial y esta corregida. Se miro si la diferencia nace en la
+separacion (Demucs) comparando la energia CQT de la nota de la tab y la de la app en cada stem y en
+su suma (la suma de los 4 stems es la mezcla; ver "Deriva entre stems" en `README.md`).
+Energia media por tramo (librosa 22050 Hz, hop 256), misma alineacion:
+
+| tramo | stem | nota tab | nota app |
+|---|---|---|---|
+| c. 7-8, control (tab y app A1) | bajo / otros / bateria / suma | 1.25 / 0.01 / 1.06 / 1.83 | igual |
+| c. 9-10 (tab A1, app D2) | bajo | 0.15 | 2.76 |
+| | otros | 0.01 | 0.01 |
+| | bateria | 1.29 | 2.05 |
+| | suma | 1.35 | 3.15 |
+| c. 25-26 (tab A1, app D2) | bajo | 0.11 | 2.47 |
+| | suma | 1.14 | 3.32 |
+| c. 121-122 (tab D2, app D3) | bajo | 0.09 | 2.33 |
+| | bateria | 1.90 | 1.00 |
+| | suma | 1.90 | 2.65 |
+
+Medido:
+- No es la separacion: el A1 de la tab no esta en ningun stem salvo la bateria, y la bateria da lo
+  mismo en el control (1.06), donde el bajo si toca A1. El stem "otros" no tiene ni A1 ni D2 (0.01).
+  En la mezcla el bajo de c. 9-10 es D2.
+- No es la alineacion: c. 7-8 y c. 13-14 (tambien A1 en la tab) coinciden en altura, y el desfase
+  por tramo es de 0-25 ms. Los compases con D2 estan entre dos tramos que coinciden.
+- No es la medida: en el control el A1 del bajo se ve con 1.25; en c. 9-10 baja a 0.15.
+
+Conclusion: el audio de este proyecto (`stems/bass.mp3`, sacado de "video con letra") tiene D2 donde
+la tab escribe A1, ya en la mezcla. Si la tab es correcta, este audio es otra version (otra toma,
+otro arreglo o una edicion del video) en esos tramos. La app transcribe bien lo que suena.
