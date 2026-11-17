@@ -191,6 +191,7 @@
       <p id="meta"></p>
       <button type="button" class="secondary" id="saveProject" style="display:none">Guardar proyecto</button>
       <button type="button" class="secondary" id="pdf">Descargar PDF</button>
+      <button type="button" class="secondary" id="txt" title="Tab en texto ASCII: barras de compás, líneas de 60 caracteres">Descargar texto</button>
     </div>
 
     <div class="player" role="group" aria-label="Reproductor">
@@ -1114,27 +1115,30 @@ for (const [id, n] of [["shL4", -4], ["shL1", -1], ["shR1", 1], ["shR4", 4]]) {
   $(id).addEventListener("click", () => shiftGrid(n));
 }
 
-/* ---------- PDF ---------- */
-$("pdf").addEventListener("click", async () => {
-  if (OFF) {                       // PDF generado por M03 junto a este HTML
-    if (!OFF.pdf) { setStatus("Este proyecto no tiene PDF guardado. Ábrelo una vez con M03 encendido.", true); return; }
-    if (offlineEdits() || dirty) setStatus("El PDF es el de la última vez que M03 guardó el proyecto: no incluye los cambios hechos offline.");
+/* ---------- PDF y texto ---------- */
+// ext "pdf" o "txt": la misma tab, generada por M03 (/api/pdf o /api/txt) o, offline, la copia guardada.
+async function downloadTab(ext, name) {
+  if (OFF) {                       // archivo generado por M03 junto a este HTML
+    if (!OFF[ext]) { setStatus("Este proyecto no tiene " + name + " guardado. Ábrelo una vez con M03 encendido.", true); return; }
+    if (offlineEdits() || dirty) setStatus("El " + name + " es el de la última vez que M03 guardó el proyecto: no incluye los cambios hechos offline.");
     const a = document.createElement("a");
-    a.href = OFF.pdf; a.download = decodeURIComponent(OFF.pdf); a.click();
+    a.href = OFF[ext]; a.download = decodeURIComponent(OFF[ext]); a.click();
     return;
   }
-  const r = await fetch("/api/pdf", {
+  const r = await fetch("/api/" + ext, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, bpm: data.bpm, measures: data.measures,
                            extras: data.extras || null, arts: data.arts || null }),
   });
-  if (!r.ok) { setStatus("No se pudo generar el PDF.", true); return; }
+  if (!r.ok) { setStatus("No se pudo generar el " + name + ".", true); return; }
   const url = URL.createObjectURL(await r.blob());
   const a = document.createElement("a");
-  a.href = url; a.download = (title.replace(/[\/:*?"<>|]/g, "").trim() || "tablatura-bajo") + ".pdf"; a.click();
+  a.href = url; a.download = (title.replace(/[\/:*?"<>|]/g, "").trim() || "tablatura-bajo") + "." + ext; a.click();
   URL.revokeObjectURL(url);
-});
+}
+$("pdf").addEventListener("click", () => downloadTab("pdf", "PDF"));
+$("txt").addEventListener("click", () => downloadTab("txt", "texto"));
 vbBuild();
 const PAGE_VERSION = "__PAGE_VERSION__";   // lo sustituye el servidor al servir la página
 if (OFF) $("ver").textContent = "Copia offline generada el " + OFF.generated + " (página " + PAGE_VERSION + ").";

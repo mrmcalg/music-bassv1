@@ -307,6 +307,16 @@ def _write_offline(pid: str):
     except Exception as e:
         log.warning("No se pudo generar el PDF offline de %s: %s", pid, e)
         pdf_name = ""
+    txt_name = ""
+    try:
+        r = project["result"]
+        txt_name = (_safe_name(project.get("title")) or "tablatura-bajo") + ".txt"
+        (pdir / txt_name).write_text(pipeline.render_text(r["measures"], project.get("title") or "Tablatura de bajo",
+                                                          r.get("bpm"), r.get("extras"), r.get("arts")),
+                                     encoding="utf-8")
+    except Exception as e:
+        log.warning("No se pudo generar la tab en texto offline de %s: %s", pid, e)
+        txt_name = ""
     off = {
         "project": project,
         "audio": _rel_url(audio_rel) if audio_rel else "",
@@ -314,6 +324,7 @@ def _write_offline(pid: str):
         "wave": _wave_peaks(pdir / audio_rel) if audio_rel else None,
         "pps": WAVE_PPS,
         "pdf": _rel_url(pdf_name) if pdf_name else "",
+        "txt": _rel_url(txt_name) if txt_name else "",
         "editor": OFFLINE_PAGES[0][0],
         "mixer": OFFLINE_PAGES[1][0],
         "generated": time.strftime("%Y-%m-%d %H:%M"),
@@ -588,11 +599,23 @@ def project_pdf(pid: str):
                     headers=_pdf_headers(p.get("title")))
 
 
-def _pdf_headers(title: str) -> dict:
+@app.get("/api/projects/{pid}/txt")
+def project_txt(pid: str):
+    f = _pdir(pid) / "project.json"
+    if not f.exists():
+        raise HTTPException(404, "Proyecto no encontrado.")
+    p = json.loads(f.read_text(encoding="utf-8"))
+    r = p["result"]
+    text = pipeline.render_text(r["measures"], p.get("title") or "Tablatura de bajo", r.get("bpm"),
+                                r.get("extras"), r.get("arts"))
+    return Response(text, media_type="text/plain; charset=utf-8", headers=_pdf_headers(p.get("title"), "txt"))
+
+
+def _pdf_headers(title: str, ext: str = "pdf") -> dict:
     """Content-Disposition con el titulo del proyecto como nombre de archivo (UTF-8)."""
     base = _safe_name(title) or "tablatura-bajo"
     ascii_name = base.encode("ascii", "replace").decode().replace("?", "_")
-    value = "attachment; filename=\"%s.pdf\"; filename*=UTF-8''%s.pdf" % (ascii_name, quote(base))
+    value = "attachment; filename=\"%s.%s\"; filename*=UTF-8''%s.%s" % (ascii_name, ext, quote(base), ext)
     return {"Content-Disposition": value}
 
 
@@ -612,6 +635,13 @@ def make_pdf(req: PdfRequest):
         media_type="application/pdf",
         headers=_pdf_headers(req.title),
     )
+
+
+@app.post("/api/txt")
+def make_txt(req: PdfRequest):
+    """La misma tab que /api/pdf, en texto ASCII (pipeline.render_text)."""
+    text = pipeline.render_text(req.measures, req.title, req.bpm, req.extras, req.arts)
+    return Response(text, media_type="text/plain; charset=utf-8", headers=_pdf_headers(req.title, "txt"))
 
 
 class RefretRequest(BaseModel):

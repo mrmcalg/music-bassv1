@@ -102,6 +102,20 @@ Reglas (`to_voices`, `quantize`, `build_extras`):
 - Contador: "N dobles cuerdas" en la línea de arriba.
 - Al recalcular la digitación (**Recalcular digitación**) las dobles cuerdas se reubican también.
 
+## Tab en texto (botón "Descargar texto")
+Descarga la misma tab que el PDF como texto ASCII (`.txt`), para pegarla en un foro o un editor.
+Formato según `docs/notacion_tab.md` (guía de notación de tab de Ultimate Guitar):
+- Cabecera: título, afinación (E A D G), 4/4, BPM aproximado y leyenda de símbolos.
+- Cuatro líneas G D A E, barras `|` entre compases y el número de compás encima.
+- Cada columna es una semicorchea. Si la columna lleva una cifra de dos dígitos (o `h`/`p`), se ensancha en las 4 cuerdas.
+- Dos notas seguidas en la misma cuerda llevan un `-` entre ellas (si no, `3` y `3` se leerían `33`); `5h7` va junto.
+  Por eso la separación de columnas da el ritmo de forma aproximada, no exacta.
+- Se juntan compases en una línea mientras quepan en 60 caracteres; un compás más ancho va solo en su línea.
+- Igual que el PDF: no da duraciones, solo la posición de cada nota en el compás.
+- API: `POST /api/txt` (mismo cuerpo que `/api/pdf`) y `GET /api/projects/{id}/txt`. La copia offline guarda
+  `<título>.txt` junto al PDF; offline se descarga esa copia (sin los cambios hechos offline).
+- Código: `render_text` en `pipeline.py`; tests en `tests/test_texto.py`.
+
 ## Resumen de lo que muestra la línea de estado
 `Aprox. <BPM> BPM · <compases> compases · <notas> notas · <saltos> saltos de 4+ trastes · <N> hammer-on · <N> pull-off ·
 <N> dobles cuerdas · Parecido al bajo original: <%> …` (esto último solo con auto-mejora, con el desglose

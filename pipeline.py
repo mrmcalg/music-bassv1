@@ -756,3 +756,70 @@ def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=
         y -= sys_h
     c.save()
     return buf.getvalue()
+
+
+# ---------------------------------------------------------------- 6. texto ASCII
+TEXT_WIDTH = 60   # ancho maximo de linea: las tabs en texto mas largas se parten al mostrarlas
+
+
+def _text_measure(slots, ex_row, ar_row):
+    """Un compas -> 4 cadenas (indice = cuerda, 0 = E). Cada hueco es una columna de
+    semicorchea; su ancho es el de la cifra mas larga de esa columna, igual en las 4 cuerdas.
+    Si en la columna siguiente hay otra cifra en la misma cuerda se deja un '-' entre las dos
+    (si no, 3 y 3 se leerian 33); no hace falta si la siguiente empieza por h/p (5h7)."""
+    cols = []
+    for k, note in enumerate(slots):
+        labels = {}
+        if note:
+            labels[note[0]] = ((ar_row[k] or "") if ar_row and k < len(ar_row) else "") + str(note[1])
+        extra = ex_row[k] if ex_row and k < len(ex_row) else None
+        if extra and extra[0] not in labels:
+            labels[extra[0]] = str(extra[1])
+        cols.append(labels)
+    rows = [[] for _ in STRING_NAMES]
+    for k, labels in enumerate(cols):
+        nxt = cols[k + 1] if k + 1 < len(cols) else {}
+        sep = any(s in nxt and nxt[s][0].isdigit() for s in labels)
+        w = max([1] + [len(t) for t in labels.values()]) + (1 if sep else 0)
+        for s in range(len(STRING_NAMES)):
+            rows[s].append(labels.get(s, "").ljust(w, "-"))
+    return ["".join(r) + "|" for r in rows]
+
+
+def render_text(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=None,
+                width=TEXT_WIDTH) -> str:
+    """Tablatura en texto ASCII: cabecera con afinacion, compas, tempo y leyenda; barras de compas
+    y lineas de `width` caracteres como maximo (un compas mas ancho que eso va solo en su linea).
+    Mismos datos que render_pdf. No da duraciones: solo la posicion de cada nota en el compas."""
+    sub = "Afinacion: E A D G (estandar) | 4/4" + (f" | aprox. {bpm:.0f} BPM" if bpm else "")
+    out = [title, sub,
+           "Generada automaticamente: revisar antes de tocar.",
+           "h = hammer-on, p = pull-off.",
+           "Dos cifras en la misma columna suenan a la vez.",
+           "Cada columna es una semicorchea (16 por compas).",
+           "Encima de cada linea, el numero de compas.",
+           ""]
+    blocks = []
+    for mi, slots in enumerate(measures):
+        ex_row = extras[mi] if extras and mi < len(extras) else None
+        ar_row = arts[mi] if arts and mi < len(arts) else None
+        blocks.append((mi + 1, _text_measure(slots, ex_row, ar_row)))
+
+    prefix = 2   # "G|"
+    i = 0
+    while i < len(blocks):
+        line = [blocks[i]]
+        used = prefix + len(blocks[i][1][0])
+        i += 1
+        while i < len(blocks) and used + len(blocks[i][1][0]) <= width:
+            used += len(blocks[i][1][0])
+            line.append(blocks[i])
+            i += 1
+        nums = " " * prefix
+        for num, rows in line:
+            nums += str(num).ljust(len(rows[0]))
+        out.append(nums.rstrip())
+        for s in reversed(range(len(STRING_NAMES))):                  # G arriba, E abajo
+            out.append(STRING_NAMES[s] + "|" + "".join(rows[s] for _, rows in line))
+        out.append("")
+    return "\n".join(out)
