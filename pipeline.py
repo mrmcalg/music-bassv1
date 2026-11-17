@@ -137,6 +137,19 @@ def consensus_notes(runs, min_votes=CONSENSUS_MIN_VOTES, tol=CONSENSUS_TOL):
         mid = len(c) // 2
         out.append((starts[mid], max(ends[mid], starts[mid]), c[0][2], float(np.mean([x[3] for x in c]))))
     out.sort(key=lambda n: n[0])
+    # Inicio y fin salen de medianas de corridas distintas: la cola de una nota puede pisar
+    # unos ms el ataque siguiente de la misma altura, cosa que ninguna corrida suelta hace.
+    # La auditoria lo tomaba por dos notas sonando a la vez y borraba una (regla de duplicadas).
+    # Se recorta solo ese caso: la siguiente es otro ataque (empieza a mas de tol) y la pisa
+    # como mucho tol; los solapes mayores se dejan para la auditoria.
+    ultima = {}
+    for i, (s, e, m, a) in enumerate(out):
+        j = ultima.get(m)
+        if j is not None:
+            ps, pe, pm, pa = out[j]
+            if s - ps > tol and 0 < pe - s <= tol:
+                out[j] = (ps, s, pm, pa)
+        ultima[m] = i
     stats = {"corridas": len(runs), "candidatas": len(clusters), "aceptadas": kept,
              "descartadas": len(clusters) - kept}
     log.info("Consenso: %d corridas, %d candidatas, %d aceptadas, %d descartadas",
