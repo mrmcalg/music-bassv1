@@ -222,3 +222,37 @@ No se puede decir si esas 19 son correctas sin una referencia; si se puede decir
 - Limites: una cancion con referencia; 320 corcheas de la cuerda A; La Pesca solo prueba que no se
   pierden notas, no que las nuevas sean correctas. El cambio de `min_len` de la auto-mejora mezcla dos
   efectos en el flujo real. El puntaje no distingue octavas ni sirve como verdad.
+
+---
+
+# Control: separar el arreglo del cambio de `min_len` (2026-11-16)
+
+Mismas corridas (`corridas.json`), parametros fijos `clean` suave, `bpm` None, `min_amp` 0.25,
+`legato_ratio` 1.3; solo cambian el arreglo y `min_len`. La base con 0.04 reproduce exactamente la
+tab de `project.json` (1085 notas, misma auditoria) y el arreglo con 0.08 fijo reproduce su corrida
+con auto-mejora (1074 notas, misma auditoria).
+
+Fragmentos (320 corcheas):
+
+| arreglo | `min_len` | coinciden | sobran | faltan |
+|---|---|---|---|---|
+| no | 0.04 | 301 | 23 | 19 |
+| no | 0.08 | 300 | 7 | 20 |
+| si | 0.04 | 313 | 29 | 7 |
+| si | 0.08 | 315 | 10 | 5 |
+
+Cancion entera por altura (no mide precision):
+
+| arreglo | `min_len` | como en la tab | otra octava | otra nota | fuera |
+|---|---|---|---|---|---|
+| no | 0.04 | 944 | 1 | 40 | 104 |
+| no | 0.08 | 872 | 1 | 22 | 100 |
+| si | 0.04 | 1022 | 1 | 39 | 109 |
+| si | 0.08 | 947 | 1 | 21 | 105 |
+
+Conclusiones (medido):
+- Los efectos se separan y se suman. El arreglo recupera faltantes (19 -> 7); `min_len` 0.08 quita
+  sobrantes (23 -> 7, los ataques dobles cortos). Ninguno de los dos solo llega a 315-10-5.
+- `min_len` 0.08 sin arreglo pierde 1 coincidente en los fragmentos, pero 72 notas de altura correcta
+  en la cancion entera; con arreglo pierde 75. Esta clasificacion no dice si eran notas reales o dobles.
+- Las G#2 de los slides bajan de 17 a 9 solo por `min_len` 0.08.
