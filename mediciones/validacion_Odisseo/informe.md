@@ -209,3 +209,62 @@ Medido:
 Conclusion: el audio de este proyecto (`stems/bass.mp3`, sacado de "video con letra") tiene D2 donde
 la tab escribe A1, ya en la mezcla. Si la tab es correcta, este audio es otra version (otra toma,
 otro arreglo o una edicion del video) en esos tramos. La app transcribe bien lo que suena.
+
+---
+
+# Rastreo de las 69 sobrantes fuera de la rejilla (2026-11-16, cuarta parte)
+
+Herramienta: `herramientas/rastrear_fuera_rejilla.py` (solo mide). Datos: `fuera_rejilla.json`.
+Rehace `build_result` con los parametros del proyecto y da exactamente la tab de `project.json`.
+En Odisseo toda corchea tiene posicion en la referencia, asi que "fuera de la rejilla" = a 70-117 ms
+de la corchea mas cercana.
+
+## Que son (medido)
+
+Desfase respecto a la corchea: entre 70 y 94 ms, amontonados justo pasada la tolerancia de 70 ms (no
+centrados en la semicorchea, 94 ms). 46 de 69 las dan las tres corridas: nacen en el detector y el
+consenso las acepta con todos los votos. Mas cortas (mediana 0.121 s frente a 0.181) y con menos
+ataque (3.17 frente a 5.94, AUC 0.22) que las notas que coinciden con la tab.
+
+| corchea mas cercana de la tab | sobrantes |
+|---|---|
+| ataque ya emparejado con otra nota de la app (ataque de mas) | 37 |
+| ataque que FALTA en la app, misma altura | 11 |
+| ataque que FALTA en la app, otra altura | 12 |
+| ligadura | 7 |
+| nota muerta X | 2 |
+
+## Las 23 junto a un ataque que falta: la nota real se pierde y queda el segundo ataque
+
+En casi todas el consenso acepta DOS grupos de la misma altura: uno en la corchea (la nota real) y otro
+70-90 ms despues (segundo ataque, como en The Strokes). Donde se pierde el de la corchea:
+
+| etapa | notas |
+|---|---|
+| `min_len` 0.08: la nota de la corchea dura 54-75 ms y se borra | 14 |
+| auditoria | 5 |
+| no hay nota en la corchea en el consenso | 4 |
+
+La nota real dura poco porque Basic Pitch la corta donde empieza el segundo ataque; `min_len` la borra
+y deja el segundo ataque, que esta fuera de tiempo. Cuenta dos veces: una sobrante y una faltante.
+El arreglo del consenso no interviene: las duraciones son las mismas con y sin el.
+
+En toda la cancion hay 148 notas cortas (< 0.08 s) seguidas de otra de la misma altura cuyo inicio
+esta a <= 150 ms; en 147 el hueco entre las dos es de -49 a +12 ms (contiguas). Frente a la tab
+(147 casos):
+
+| caso | notas | efecto de unirlas (inicio de la corta, final de la siguiente) |
+|---|---|---|
+| las dos en el mismo ataque de la tab | 106 | neutro (sigue una nota en ese ataque) |
+| la corta en un ataque, la siguiente fuera | 22 | arregla: recupera el ataque y quita la sobrante |
+| la siguiente en un ataque, la corta fuera | 7 | empeora: mueve la nota fuera de tiempo |
+| dos semicorcheas distintas (c. 105-110) | 9 | neutro en numero: hoy se pierde la primera, se perderia la segunda |
+| ninguna en un ataque | 3 | - |
+
+## Arreglo candidato (NO probado ni integrado)
+
+En `build_result`, al aplicar `min_len`: una nota mas corta que `min_len` seguida, sin hueco (<= 15 ms),
+de otra de la misma altura no se borra: se une con la siguiente (inicio de la corta, final de la
+siguiente). Usa el `min_len` que ya elige la auto-mejora; no anade un umbral de ataque.
+Cuenta esperada en Odisseo, sin medir aun sobre la tab final: +22 arregladas, -7 empeoradas.
+Hay que probarlo en las dos canciones, con el criterio escrito antes de medir.
