@@ -82,3 +82,96 @@ Informativo (no cambia el veredicto):
 - La tab oficial es la verdad. Si simplifica (por ejemplo, escribe dos corcheas donde el bajista liga),
   algunas "reales perdidas" serian correctas; no se escucharon.
 - Las notas muertas X no tienen altura: los pares que las tocan no entran en ninguna clase.
+
+---
+
+# Tab de la app frente a la tab de Odisseo (2026-11-16, segunda parte)
+
+Herramienta: `herramientas/medir_tab_referencia.py` (solo mide). Datos: `tab_vs_referencia.json`.
+Misma alineacion (160 bpm, compas 1 en 0.310 s), tolerancia 70 ms, emparejado uno a uno por orden:
+misma altura, otra octava, nota muerta X, otra nota. Parametros de la auto-mejora del proyecto:
+`clean` normal, `bpm` None, `min_amp` 0.25, `legato_ratio` 1.3, `min_len` 0.08. Rehecho con el
+codigo actual (con arreglo, `min_len` 0.08) da exactamente la tab de `project.json`.
+"Sin arreglo" = copia de `consensus_notes` sin el recorte de cola (`pipeline.py` no se toca).
+
+Referencia: 896 ataques con altura y 128 notas muertas X.
+
+| variante | notas | coinciden | otra octava | otra nota | faltan | sobran | X con nota |
+|---|---|---|---|---|---|---|---|
+| sin arreglo, `min_len` 0.04 | 987 | 450 | 120 | 229 | 97 | 173 | 15 |
+| sin arreglo, `min_len` 0.08 | 900 | 433 | 120 | 213 | 130 | 120 | 14 |
+| con arreglo, `min_len` 0.04 | 1016 | 468 | 119 | 227 | 82 | 182 | 20 |
+| con arreglo, `min_len` 0.08 (app) | 932 | 452 | 119 | 214 | 111 | 128 | 19 |
+
+## La altura de esta tab no es fiable en varios tramos (medido)
+
+Solo 452 de 896 coinciden en altura. Los fallos se repiten por secciones (c. 9-10, 25-26, 41-42,
+73-74, 89-90, 137-138: tab E5 = A1, app D2; c. 121-128: app una octava arriba). La lectura del PDF
+es correcta en esos compases (comprobado a ojo: los 5 estan en la linea de abajo).
+Energia CQT en la corchea de cada desacuerdo, nota de la tab / nota de la app:
+
+| desacuerdo | notas | mediana | < 0.2 | 0.2-1 | >= 1 |
+|---|---|---|---|---|---|
+| otra nota | 219 | 0.10 | 150 | 69 | 0 |
+| app una octava arriba | 110 | 0.14 | 67 | 37 | 6 |
+| app una octava abajo | 18 | 1.74 | 0 | 0 | 18 |
+
+- "Otra nota": en ninguno de los 219 casos suena mas la nota de la tab; en 150 suena menos de la
+  quinta parte. Ejemplo, c. 9-10: D2 2.76, A1 0.15 (D2 no es armonico de A1). En esos tramos el
+  bajista toca otra cosa que lo que escribe la tab.
+- Octava arriba: no se decide con la energia, porque el segundo armonico del bajo suele sonar mas
+  que la fundamental (en c. 7-8, donde coinciden, A1 1.25 y A2 1.50).
+- Octava abajo (c. 47-48, 95): suena mas la nota de la tab: son errores de la app (18).
+- Consecuencia: en esta cancion las columnas de altura no miden la app. Las de ritmo si: "faltan"
+  (ataque de la tab sin ninguna nota de la app a +-70 ms) y "sobran" (nota de la app sin ataque de la
+  tab cerca) no dependen de la altura.
+- La validacion del umbral (primera parte) no se ve afectada en la altura: solo usa pares cuya altura
+  coincide con la tab.
+
+## Ritmo: lo integrado frente a lo que habia (medido)
+
+| | faltan | sobran |
+|---|---|---|
+| arreglo del consenso (con `min_len` 0.04 / 0.08) | 97 -> 82 / 130 -> 111 | 173 -> 182 / 120 -> 128 |
+| `min_len` 0.08 en vez de 0.04 (sin / con arreglo) | 97 -> 130 / 82 -> 111 | 173 -> 120 / 182 -> 128 |
+
+- El arreglo del consenso generaliza: recupera 15-19 ataques y anade 8-9 sobrantes, como en
+  The Strokes (19 -> 7 faltantes en los versos).
+- `min_len` 0.08 cuesta mas aqui: quita 53-54 sobrantes (casi todos ataques dobles: 86 -> 42) pero
+  pierde 29-33 ataques reales. En The Strokes perdia 1 en los versos y 5 en los estribillos.
+  Es un parametro que elige la auto-mejora por cancion, no un valor fijo.
+
+## Donde caen las 128 sobrantes de la app (medido)
+
+| caso | sobrantes |
+|---|---|
+| fuera de la rejilla (> 70 ms de toda corchea o semicorchea de la tab) | 69 |
+| posicion ya ocupada (ataque doble) | 42 |
+| ligadura, otra altura | 14 |
+| silencio | 2 |
+| ligadura, misma altura (nota partida) | 1 |
+
+Faltan 111: 75 corcheas y 36 semicorcheas (c. 105-110, 96 semicorcheas en la tab).
+
+Notas muertas X: la app pone una nota en 19 de las 128. Las 109 restantes no dan nota: la X no es una
+fuente grande de notas falsas (la sospecha previa no se confirma).
+
+## Que falla en las dos canciones (para elegir el siguiente arreglo)
+
+| fallo | The Strokes (estribillos, app) | Odisseo (app) |
+|---|---|---|
+| sobrante fuera de la rejilla | 16 de 54 | 69 de 128 |
+| ataque doble (posicion ya ocupada) | 16 de 54 | 42 de 128 |
+| negra / ligadura partida | 17 de 54 | 1 de 128 |
+| octava abajo de la tab (error de la app) | 1 en toda la cancion | 18 |
+
+Lo comun son las sobrantes fuera de la rejilla y los ataques dobles. No se sabe aun en que etapa nacen
+las de fuera de la rejilla en Odisseo, ni si son notas reales (semicorcheas de adorno) que la tab no
+escribe; no se escucharon.
+
+## Limites
+
+- La tab de Odisseo es de Ultimate Guitar y no coincide con la grabacion en varios tramos (arriba).
+  Si tambien simplifica el ritmo, parte de "faltan" y "sobran" serian errores de la tab.
+- "Fuera de la rejilla" depende de la alineacion de tempo constante (desfase mediano 0-25 ms por tramo).
+- La energia CQT por corchea es una medida simple; no separa fundamental y armonicos.
