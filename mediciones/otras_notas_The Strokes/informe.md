@@ -303,3 +303,53 @@ Conclusiones (medido):
 - Segundo foco: faltantes en la corchea 7, junto a los slides de final de compas (10).
 - No se sabe aun en que etapa nace la negra partida (detector, consenso o auditoria); es el siguiente
   rastreo.
+
+## Rastreo por etapas de los fallos de los estribillos (medido, codigo de `main`)
+
+Herramienta: `herramientas/rastrear_estribillos.py` (solo mide). Rehace `build_result` con el
+pipeline actual y los parametros de la auto-mejora (`clean` suave, `min_len` 0.08), guarda cada
+etapa y comprueba que da la misma tab que `build_result` (1074 notas, misma auditoria; los inicios
+se comparan con 1 ms de margen porque `times` guarda 3 decimales). Datos: `rastreo_estribillos.json`.
+
+### Negras partidas (19)
+
+| origen | negras |
+|---|---|
+| detector: la corrida 1.0x ya da la negra en dos notas | 16 |
+| detector solo en la corrida 0.8x | 1 |
+| ninguna corrida la parte (la crea el consenso) | 2 |
+
+En la corrida 1.0x las dos mitades son contiguas: la primera termina justo donde empieza la segunda.
+Por eso se probo que rasgo las separa de las corcheas repetidas reales (las dos notas son corcheas
+distintas de la tab; versos y estribillos), en la corrida cruda 1.0x:
+
+| rasgo | corcheas reales | negras partidas | separa |
+|---|---|---|---|
+| hueco entre las dos notas | 381 de 397 contiguas (0 ms) | 20 de 20 contiguas | no |
+| amplitud 2a / 1a (mediana) | 0.99 | 0.90 | poco (AUC 0.23) |
+| ataque del audio en la frontera / mediana de la cancion | 5.52 | 1.46 | si (AUC 0.02) |
+
+Ataque = maximo de `librosa.onset.onset_strength` en +-30 ms de la frontera, dividido por la mediana
+de la cancion. Si se fusionaran las dos notas cuando el ataque queda por debajo de un umbral:
+
+| umbral | negras arregladas | corcheas reales perdidas |
+|---|---|---|
+| 1.5 | 10/20 | 1/381 |
+| 1.75 | 12/20 | 2/381 |
+| 2.0 | 16/20 | 3/381 |
+| 2.25 | 16/20 | 12/381 |
+| 3.0 | 20/20 | 55/381 |
+
+Aviso: el umbral sale de los mismos datos en los que se mide. Es el fallo que tuvo la regla del
+tercer armonico (umbral sacado de notas aisladas, falla en el stem). No se integra sin validarlo en
+datos que no se usaron para elegirlo.
+
+### Faltantes de la corchea 7 (10)
+
+| donde se pierde | faltantes |
+|---|---|
+| ninguna corrida da esa nota | 7 |
+| consenso: la ve una sola corrida (1 voto) | 3 |
+
+En ninguno de los 10 casos hay otra nota en la tab final a esa hora. Es la nota de la que sale el
+slide hacia el compas siguiente: Basic Pitch no la da. No hay arreglo propuesto fuera del detector.
