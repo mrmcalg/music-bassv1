@@ -353,3 +353,9 @@ datos que no se usaron para elegirlo.
 
 En ninguno de los 10 casos hay otra nota en la tab final a esa hora. Es la nota de la que sale el
 slide hacia el compas siguiente: Basic Pitch no la da. No hay arreglo propuesto fuera del detector.
+
+### Validacion del umbral en otra cancion (2026-11-16)
+
+El umbral 2.0 se probo sin cambiarlo en Odisseo - NO, con su tab oficial
+(`../validacion_Odisseo/informe.md`). No pasa: pierde 16/316 notas repetidas reales (5.1 %, limite
+fijado 2 %) y arregla 1 de 3 partidas. No se integra.

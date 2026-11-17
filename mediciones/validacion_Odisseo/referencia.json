@@ -1,0 +1,11392 @@
+[
+{
+"compas": 1,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 0.0
+},
+{
+"compas": 1,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 1.0
+},
+{
+"compas": 1,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 2.0
+},
+{
+"compas": 1,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 3.0
+},
+{
+"compas": 1,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 4.0
+},
+{
+"compas": 1,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 5.0
+},
+{
+"compas": 1,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 6.0
+},
+{
+"compas": 1,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 7.0
+},
+{
+"compas": 2,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 8.0
+},
+{
+"compas": 2,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 9.0
+},
+{
+"compas": 2,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 10.0
+},
+{
+"compas": 2,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 11.0
+},
+{
+"compas": 2,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 12.0
+},
+{
+"compas": 2,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 13.0
+},
+{
+"compas": 2,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 14.0
+},
+{
+"compas": 2,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 15.0
+},
+{
+"compas": 3,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 16.0
+},
+{
+"compas": 3,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 17.0
+},
+{
+"compas": 3,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 18.0
+},
+{
+"compas": 3,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 19.0
+},
+{
+"compas": 3,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 20.0
+},
+{
+"compas": 3,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 21.0
+},
+{
+"compas": 3,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 22.0
+},
+{
+"compas": 3,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 23.0
+},
+{
+"compas": 4,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 24.0
+},
+{
+"compas": 4,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 25.0
+},
+{
+"compas": 4,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 26.0
+},
+{
+"compas": 4,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 27.0
+},
+{
+"compas": 4,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 28.0
+},
+{
+"compas": 4,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 29.0
+},
+{
+"compas": 4,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "4",
+"midi": 37,
+"ataque": true,
+"pos": 30.0
+},
+{
+"compas": 4,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 31.0
+},
+{
+"compas": 5,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 32.0
+},
+{
+"compas": 5,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 33.0
+},
+{
+"compas": 5,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 34.0
+},
+{
+"compas": 5,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 35.0
+},
+{
+"compas": 5,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 36.0
+},
+{
+"compas": 5,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 37.0
+},
+{
+"compas": 5,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 38.0
+},
+{
+"compas": 5,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 39.0
+},
+{
+"compas": 6,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 40.0
+},
+{
+"compas": 6,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 41.0
+},
+{
+"compas": 6,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 42.0
+},
+{
+"compas": 6,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 43.0
+},
+{
+"compas": 6,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 44.0
+},
+{
+"compas": 6,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 45.0
+},
+{
+"compas": 6,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 46.0
+},
+{
+"compas": 6,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 47.0
+},
+{
+"compas": 7,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 48.0
+},
+{
+"compas": 7,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 49.0
+},
+{
+"compas": 7,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 50.0
+},
+{
+"compas": 7,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 51.0
+},
+{
+"compas": 7,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 52.0
+},
+{
+"compas": 7,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 53.0
+},
+{
+"compas": 7,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 54.0
+},
+{
+"compas": 7,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 55.0
+},
+{
+"compas": 8,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 56.0
+},
+{
+"compas": 8,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 57.0
+},
+{
+"compas": 8,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 58.0
+},
+{
+"compas": 8,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 59.0
+},
+{
+"compas": 8,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 60.0
+},
+{
+"compas": 8,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 61.0
+},
+{
+"compas": 8,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 62.0
+},
+{
+"compas": 8,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 63.0
+},
+{
+"compas": 9,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 64.0
+},
+{
+"compas": 9,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 65.0
+},
+{
+"compas": 9,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 66.0
+},
+{
+"compas": 9,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 67.0
+},
+{
+"compas": 9,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 68.0
+},
+{
+"compas": 9,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 69.0
+},
+{
+"compas": 9,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 70.0
+},
+{
+"compas": 9,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 71.0
+},
+{
+"compas": 10,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 72.0
+},
+{
+"compas": 10,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 73.0
+},
+{
+"compas": 10,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 74.0
+},
+{
+"compas": 10,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 75.0
+},
+{
+"compas": 10,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 76.0
+},
+{
+"compas": 10,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 77.0
+},
+{
+"compas": 10,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 78.0
+},
+{
+"compas": 10,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 79.0
+},
+{
+"compas": 11,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 80.0
+},
+{
+"compas": 11,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 81.0
+},
+{
+"compas": 11,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 82.0
+},
+{
+"compas": 11,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 83.0
+},
+{
+"compas": 11,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 84.0
+},
+{
+"compas": 11,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 85.0
+},
+{
+"compas": 11,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 86.0
+},
+{
+"compas": 11,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 87.0
+},
+{
+"compas": 12,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 88.0
+},
+{
+"compas": 12,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 89.0
+},
+{
+"compas": 12,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 90.0
+},
+{
+"compas": 12,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 91.0
+},
+{
+"compas": 12,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 92.0
+},
+{
+"compas": 12,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 93.0
+},
+{
+"compas": 12,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 94.0
+},
+{
+"compas": 12,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 95.0
+},
+{
+"compas": 13,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 96.0
+},
+{
+"compas": 13,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 97.0
+},
+{
+"compas": 13,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 98.0
+},
+{
+"compas": 13,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 99.0
+},
+{
+"compas": 13,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 100.0
+},
+{
+"compas": 13,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 101.0
+},
+{
+"compas": 13,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 102.0
+},
+{
+"compas": 13,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 103.0
+},
+{
+"compas": 14,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 104.0
+},
+{
+"compas": 14,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 105.0
+},
+{
+"compas": 14,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 106.0
+},
+{
+"compas": 14,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 107.0
+},
+{
+"compas": 14,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 108.0
+},
+{
+"compas": 14,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 109.0
+},
+{
+"compas": 14,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 110.0
+},
+{
+"compas": 14,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 111.0
+},
+{
+"compas": 15,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 112.0
+},
+{
+"compas": 15,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 113.0
+},
+{
+"compas": 15,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 114.0
+},
+{
+"compas": 15,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 115.0
+},
+{
+"compas": 15,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 116.0
+},
+{
+"compas": 15,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 117.0
+},
+{
+"compas": 15,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 118.0
+},
+{
+"compas": 15,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 119.0
+},
+{
+"compas": 16,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 120.0
+},
+{
+"compas": 16,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 121.0
+},
+{
+"compas": 16,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 122.0
+},
+{
+"compas": 16,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 123.0
+},
+{
+"compas": 16,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 124.0
+},
+{
+"compas": 16,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 125.0
+},
+{
+"compas": 16,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 126.0
+},
+{
+"compas": 16,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 127.0
+},
+{
+"compas": 17,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 128.0
+},
+{
+"compas": 17,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 129.0
+},
+{
+"compas": 17,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 130.0
+},
+{
+"compas": 17,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 131.0
+},
+{
+"compas": 17,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 132.0
+},
+{
+"compas": 17,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 133.0
+},
+{
+"compas": 17,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 134.0
+},
+{
+"compas": 17,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 135.0
+},
+{
+"compas": 18,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 136.0
+},
+{
+"compas": 18,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 137.0
+},
+{
+"compas": 18,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 138.0
+},
+{
+"compas": 18,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 139.0
+},
+{
+"compas": 18,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 140.0
+},
+{
+"compas": 18,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 141.0
+},
+{
+"compas": 18,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 142.0
+},
+{
+"compas": 18,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 143.0
+},
+{
+"compas": 19,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 144.0
+},
+{
+"compas": 19,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 145.0
+},
+{
+"compas": 19,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 146.0
+},
+{
+"compas": 19,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 147.0
+},
+{
+"compas": 19,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 148.0
+},
+{
+"compas": 19,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 149.0
+},
+{
+"compas": 19,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 150.0
+},
+{
+"compas": 19,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 151.0
+},
+{
+"compas": 20,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 152.0
+},
+{
+"compas": 20,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 153.0
+},
+{
+"compas": 20,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 154.0
+},
+{
+"compas": 20,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 155.0
+},
+{
+"compas": 20,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 156.0
+},
+{
+"compas": 20,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 157.0
+},
+{
+"compas": 20,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "4",
+"midi": 37,
+"ataque": true,
+"pos": 158.0
+},
+{
+"compas": 20,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 159.0
+},
+{
+"compas": 21,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 160.0
+},
+{
+"compas": 21,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 161.0
+},
+{
+"compas": 21,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 162.0
+},
+{
+"compas": 21,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 163.0
+},
+{
+"compas": 21,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 164.0
+},
+{
+"compas": 21,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 165.0
+},
+{
+"compas": 21,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 166.0
+},
+{
+"compas": 21,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 167.0
+},
+{
+"compas": 22,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 168.0
+},
+{
+"compas": 22,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 169.0
+},
+{
+"compas": 22,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 170.0
+},
+{
+"compas": 22,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 171.0
+},
+{
+"compas": 22,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 172.0
+},
+{
+"compas": 22,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 173.0
+},
+{
+"compas": 22,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 174.0
+},
+{
+"compas": 22,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 175.0
+},
+{
+"compas": 23,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 176.0
+},
+{
+"compas": 23,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 177.0
+},
+{
+"compas": 23,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 178.0
+},
+{
+"compas": 23,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 179.0
+},
+{
+"compas": 23,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 180.0
+},
+{
+"compas": 23,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 181.0
+},
+{
+"compas": 23,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 182.0
+},
+{
+"compas": 23,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 183.0
+},
+{
+"compas": 24,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 184.0
+},
+{
+"compas": 24,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 185.0
+},
+{
+"compas": 24,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 186.0
+},
+{
+"compas": 24,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 187.0
+},
+{
+"compas": 24,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 188.0
+},
+{
+"compas": 24,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 189.0
+},
+{
+"compas": 24,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 190.0
+},
+{
+"compas": 24,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 191.0
+},
+{
+"compas": 25,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 192.0
+},
+{
+"compas": 25,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 193.0
+},
+{
+"compas": 25,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 194.0
+},
+{
+"compas": 25,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 195.0
+},
+{
+"compas": 25,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 196.0
+},
+{
+"compas": 25,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 197.0
+},
+{
+"compas": 25,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 198.0
+},
+{
+"compas": 25,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 199.0
+},
+{
+"compas": 26,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 200.0
+},
+{
+"compas": 26,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 201.0
+},
+{
+"compas": 26,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 202.0
+},
+{
+"compas": 26,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 203.0
+},
+{
+"compas": 26,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 204.0
+},
+{
+"compas": 26,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 205.0
+},
+{
+"compas": 26,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 206.0
+},
+{
+"compas": 26,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 207.0
+},
+{
+"compas": 27,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 208.0
+},
+{
+"compas": 27,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 209.0
+},
+{
+"compas": 27,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 210.0
+},
+{
+"compas": 27,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 211.0
+},
+{
+"compas": 27,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 212.0
+},
+{
+"compas": 27,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 213.0
+},
+{
+"compas": 27,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 214.0
+},
+{
+"compas": 27,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 215.0
+},
+{
+"compas": 28,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 216.0
+},
+{
+"compas": 28,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 217.0
+},
+{
+"compas": 28,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 218.0
+},
+{
+"compas": 28,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 219.0
+},
+{
+"compas": 28,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 220.0
+},
+{
+"compas": 28,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 221.0
+},
+{
+"compas": 28,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 222.0
+},
+{
+"compas": 28,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 223.0
+},
+{
+"compas": 29,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 224.0
+},
+{
+"compas": 29,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 225.0
+},
+{
+"compas": 29,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 226.0
+},
+{
+"compas": 29,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 227.0
+},
+{
+"compas": 29,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 228.0
+},
+{
+"compas": 29,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 229.0
+},
+{
+"compas": 29,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 230.0
+},
+{
+"compas": 29,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 231.0
+},
+{
+"compas": 30,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 232.0
+},
+{
+"compas": 30,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 233.0
+},
+{
+"compas": 30,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 234.0
+},
+{
+"compas": 30,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 235.0
+},
+{
+"compas": 30,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 236.0
+},
+{
+"compas": 30,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 237.0
+},
+{
+"compas": 30,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 238.0
+},
+{
+"compas": 30,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 239.0
+},
+{
+"compas": 31,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 240.0
+},
+{
+"compas": 31,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 241.0
+},
+{
+"compas": 31,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 242.0
+},
+{
+"compas": 31,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 243.0
+},
+{
+"compas": 31,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 244.0
+},
+{
+"compas": 31,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 245.0
+},
+{
+"compas": 31,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 246.0
+},
+{
+"compas": 31,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 247.0
+},
+{
+"compas": 32,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 248.0
+},
+{
+"compas": 32,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 249.0
+},
+{
+"compas": 32,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 250.0
+},
+{
+"compas": 32,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 251.0
+},
+{
+"compas": 32,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 252.0
+},
+{
+"compas": 32,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 253.0
+},
+{
+"compas": 32,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 254.0
+},
+{
+"compas": 32,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 255.0
+},
+{
+"compas": 33,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 256.0
+},
+{
+"compas": 33,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 257.0
+},
+{
+"compas": 33,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 258.0
+},
+{
+"compas": 33,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 259.0
+},
+{
+"compas": 33,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 260.0
+},
+{
+"compas": 33,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 261.0
+},
+{
+"compas": 33,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 262.0
+},
+{
+"compas": 33,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 263.0
+},
+{
+"compas": 34,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 264.0
+},
+{
+"compas": 34,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 265.0
+},
+{
+"compas": 34,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 266.0
+},
+{
+"compas": 34,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 267.0
+},
+{
+"compas": 34,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 268.0
+},
+{
+"compas": 34,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 269.0
+},
+{
+"compas": 34,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 270.0
+},
+{
+"compas": 34,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 271.0
+},
+{
+"compas": 35,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 272.0
+},
+{
+"compas": 35,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 273.0
+},
+{
+"compas": 35,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 274.0
+},
+{
+"compas": 35,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 275.0
+},
+{
+"compas": 35,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 276.0
+},
+{
+"compas": 35,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 277.0
+},
+{
+"compas": 35,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 278.0
+},
+{
+"compas": 35,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 279.0
+},
+{
+"compas": 36,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 280.0
+},
+{
+"compas": 36,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 281.0
+},
+{
+"compas": 36,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 282.0
+},
+{
+"compas": 36,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 283.0
+},
+{
+"compas": 36,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 284.0
+},
+{
+"compas": 36,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 285.0
+},
+{
+"compas": 36,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "4",
+"midi": 37,
+"ataque": true,
+"pos": 286.0
+},
+{
+"compas": 36,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 287.0
+},
+{
+"compas": 37,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 288.0
+},
+{
+"compas": 37,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 289.0
+},
+{
+"compas": 37,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 290.0
+},
+{
+"compas": 37,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 291.0
+},
+{
+"compas": 37,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 292.0
+},
+{
+"compas": 37,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 293.0
+},
+{
+"compas": 37,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 294.0
+},
+{
+"compas": 37,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 295.0
+},
+{
+"compas": 38,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 296.0
+},
+{
+"compas": 38,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 297.0
+},
+{
+"compas": 38,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 298.0
+},
+{
+"compas": 38,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 299.0
+},
+{
+"compas": 38,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 300.0
+},
+{
+"compas": 38,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 301.0
+},
+{
+"compas": 38,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 302.0
+},
+{
+"compas": 38,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 303.0
+},
+{
+"compas": 39,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 304.0
+},
+{
+"compas": 39,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 305.0
+},
+{
+"compas": 39,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 306.0
+},
+{
+"compas": 39,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 307.0
+},
+{
+"compas": 39,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 308.0
+},
+{
+"compas": 39,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 309.0
+},
+{
+"compas": 39,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 310.0
+},
+{
+"compas": 39,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 311.0
+},
+{
+"compas": 40,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 312.0
+},
+{
+"compas": 40,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 313.0
+},
+{
+"compas": 40,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 314.0
+},
+{
+"compas": 40,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 315.0
+},
+{
+"compas": 40,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 316.0
+},
+{
+"compas": 40,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 317.0
+},
+{
+"compas": 40,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 318.0
+},
+{
+"compas": 40,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 319.0
+},
+{
+"compas": 41,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 320.0
+},
+{
+"compas": 41,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 321.0
+},
+{
+"compas": 41,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 322.0
+},
+{
+"compas": 41,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 323.0
+},
+{
+"compas": 41,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 324.0
+},
+{
+"compas": 41,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 325.0
+},
+{
+"compas": 41,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 326.0
+},
+{
+"compas": 41,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 327.0
+},
+{
+"compas": 42,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 328.0
+},
+{
+"compas": 42,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 329.0
+},
+{
+"compas": 42,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 330.0
+},
+{
+"compas": 42,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 331.0
+},
+{
+"compas": 42,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 332.0
+},
+{
+"compas": 42,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 333.0
+},
+{
+"compas": 42,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 334.0
+},
+{
+"compas": 42,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 335.0
+},
+{
+"compas": 43,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 336.0
+},
+{
+"compas": 43,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 337.0
+},
+{
+"compas": 43,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 338.0
+},
+{
+"compas": 43,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 339.0
+},
+{
+"compas": 43,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 340.0
+},
+{
+"compas": 43,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 341.0
+},
+{
+"compas": 43,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 342.0
+},
+{
+"compas": 43,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 343.0
+},
+{
+"compas": 44,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 344.0
+},
+{
+"compas": 44,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 345.0
+},
+{
+"compas": 44,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 346.0
+},
+{
+"compas": 44,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 347.0
+},
+{
+"compas": 44,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 348.0
+},
+{
+"compas": 44,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 349.0
+},
+{
+"compas": 44,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 350.0
+},
+{
+"compas": 44,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 351.0
+},
+{
+"compas": 45,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 352.0
+},
+{
+"compas": 45,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 353.0
+},
+{
+"compas": 45,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 354.0
+},
+{
+"compas": 45,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 355.0
+},
+{
+"compas": 45,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 356.0
+},
+{
+"compas": 45,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 357.0
+},
+{
+"compas": 45,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 358.0
+},
+{
+"compas": 45,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 359.0
+},
+{
+"compas": 46,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 360.0
+},
+{
+"compas": 46,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 361.0
+},
+{
+"compas": 46,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 362.0
+},
+{
+"compas": 46,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 363.0
+},
+{
+"compas": 46,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 364.0
+},
+{
+"compas": 46,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 365.0
+},
+{
+"compas": 46,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 366.0
+},
+{
+"compas": 46,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 367.0
+},
+{
+"compas": 47,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 368.0
+},
+{
+"compas": 47,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 369.0
+},
+{
+"compas": 47,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 370.0
+},
+{
+"compas": 47,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 371.0
+},
+{
+"compas": 47,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 372.0
+},
+{
+"compas": 47,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 373.0
+},
+{
+"compas": 47,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 374.0
+},
+{
+"compas": 47,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 375.0
+},
+{
+"compas": 48,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 376.0
+},
+{
+"compas": 48,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 377.0
+},
+{
+"compas": 48,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 378.0
+},
+{
+"compas": 48,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 379.0
+},
+{
+"compas": 48,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 380.0
+},
+{
+"compas": 48,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 381.0
+},
+{
+"compas": 48,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 382.0
+},
+{
+"compas": 48,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 383.0
+},
+{
+"compas": 49,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 384.0
+},
+{
+"compas": 49,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 385.0
+},
+{
+"compas": 49,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 386.0
+},
+{
+"compas": 49,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 387.0
+},
+{
+"compas": 49,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 388.0
+},
+{
+"compas": 49,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 389.0
+},
+{
+"compas": 49,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 390.0
+},
+{
+"compas": 49,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 391.0
+},
+{
+"compas": 50,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 392.0
+},
+{
+"compas": 50,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 393.0
+},
+{
+"compas": 50,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 394.0
+},
+{
+"compas": 50,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 395.0
+},
+{
+"compas": 50,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 396.0
+},
+{
+"compas": 50,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 397.0
+},
+{
+"compas": 50,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 398.0
+},
+{
+"compas": 50,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 399.0
+},
+{
+"compas": 51,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 400.0
+},
+{
+"compas": 51,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 401.0
+},
+{
+"compas": 51,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 402.0
+},
+{
+"compas": 51,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 403.0
+},
+{
+"compas": 51,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 404.0
+},
+{
+"compas": 51,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 405.0
+},
+{
+"compas": 51,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 406.0
+},
+{
+"compas": 51,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 407.0
+},
+{
+"compas": 52,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 408.0
+},
+{
+"compas": 52,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 409.0
+},
+{
+"compas": 52,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 410.0
+},
+{
+"compas": 52,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 411.0
+},
+{
+"compas": 52,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 412.0
+},
+{
+"compas": 52,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 413.0
+},
+{
+"compas": 52,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 414.0
+},
+{
+"compas": 52,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 415.0
+},
+{
+"compas": 53,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 416.0
+},
+{
+"compas": 53,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 417.0
+},
+{
+"compas": 53,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 418.0
+},
+{
+"compas": 53,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 419.0
+},
+{
+"compas": 53,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 420.0
+},
+{
+"compas": 53,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 421.0
+},
+{
+"compas": 53,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 422.0
+},
+{
+"compas": 53,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 423.0
+},
+{
+"compas": 54,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 424.0
+},
+{
+"compas": 54,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 425.0
+},
+{
+"compas": 54,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 426.0
+},
+{
+"compas": 54,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 427.0
+},
+{
+"compas": 54,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 428.0
+},
+{
+"compas": 54,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 429.0
+},
+{
+"compas": 54,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 430.0
+},
+{
+"compas": 54,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 431.0
+},
+{
+"compas": 55,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 432.0
+},
+{
+"compas": 55,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 433.0
+},
+{
+"compas": 55,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 434.0
+},
+{
+"compas": 55,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 435.0
+},
+{
+"compas": 55,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 436.0
+},
+{
+"compas": 55,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 437.0
+},
+{
+"compas": 55,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 438.0
+},
+{
+"compas": 55,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 439.0
+},
+{
+"compas": 56,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 440.0
+},
+{
+"compas": 56,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 441.0
+},
+{
+"compas": 56,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 442.0
+},
+{
+"compas": 56,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 443.0
+},
+{
+"compas": 56,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 444.0
+},
+{
+"compas": 56,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 445.0
+},
+{
+"compas": 56,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 446.0
+},
+{
+"compas": 56,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 447.0
+},
+{
+"compas": 57,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 448.0
+},
+{
+"compas": 57,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 449.0
+},
+{
+"compas": 57,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 450.0
+},
+{
+"compas": 57,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 451.0
+},
+{
+"compas": 57,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 452.0
+},
+{
+"compas": 57,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 453.0
+},
+{
+"compas": 57,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 454.0
+},
+{
+"compas": 57,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 455.0
+},
+{
+"compas": 58,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 456.0
+},
+{
+"compas": 58,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 457.0
+},
+{
+"compas": 58,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 458.0
+},
+{
+"compas": 58,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 459.0
+},
+{
+"compas": 58,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 460.0
+},
+{
+"compas": 58,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 461.0
+},
+{
+"compas": 58,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 462.0
+},
+{
+"compas": 58,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 463.0
+},
+{
+"compas": 59,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 464.0
+},
+{
+"compas": 59,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 465.0
+},
+{
+"compas": 59,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 466.0
+},
+{
+"compas": 59,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 467.0
+},
+{
+"compas": 59,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 468.0
+},
+{
+"compas": 59,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 469.0
+},
+{
+"compas": 59,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 470.0
+},
+{
+"compas": 59,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 471.0
+},
+{
+"compas": 60,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 472.0
+},
+{
+"compas": 60,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 473.0
+},
+{
+"compas": 60,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 474.0
+},
+{
+"compas": 60,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 475.0
+},
+{
+"compas": 60,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 476.0
+},
+{
+"compas": 60,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 477.0
+},
+{
+"compas": 60,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 478.0
+},
+{
+"compas": 60,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 479.0
+},
+{
+"compas": 61,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 480.0
+},
+{
+"compas": 61,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 481.0
+},
+{
+"compas": 61,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 482.0
+},
+{
+"compas": 61,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 483.0
+},
+{
+"compas": 61,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 484.0
+},
+{
+"compas": 61,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 485.0
+},
+{
+"compas": 61,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 486.0
+},
+{
+"compas": 61,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 487.0
+},
+{
+"compas": 62,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 488.0
+},
+{
+"compas": 62,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 489.0
+},
+{
+"compas": 62,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 490.0
+},
+{
+"compas": 62,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 491.0
+},
+{
+"compas": 62,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 492.0
+},
+{
+"compas": 62,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 493.0
+},
+{
+"compas": 62,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 494.0
+},
+{
+"compas": 62,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 495.0
+},
+{
+"compas": 63,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 496.0
+},
+{
+"compas": 63,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 497.0
+},
+{
+"compas": 63,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 498.0
+},
+{
+"compas": 63,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 499.0
+},
+{
+"compas": 63,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 500.0
+},
+{
+"compas": 63,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 501.0
+},
+{
+"compas": 63,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 502.0
+},
+{
+"compas": 63,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 503.0
+},
+{
+"compas": 64,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 504.0
+},
+{
+"compas": 64,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 505.0
+},
+{
+"compas": 64,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 506.0
+},
+{
+"compas": 64,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 507.0
+},
+{
+"compas": 64,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 508.0
+},
+{
+"compas": 64,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 509.0
+},
+{
+"compas": 64,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 510.0
+},
+{
+"compas": 64,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 511.0
+},
+{
+"compas": 65,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 512.0
+},
+{
+"compas": 65,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 513.0
+},
+{
+"compas": 65,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 514.0
+},
+{
+"compas": 65,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 515.0
+},
+{
+"compas": 65,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 516.0
+},
+{
+"compas": 65,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 517.0
+},
+{
+"compas": 65,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 518.0
+},
+{
+"compas": 65,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 519.0
+},
+{
+"compas": 66,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 520.0
+},
+{
+"compas": 66,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 521.0
+},
+{
+"compas": 66,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 522.0
+},
+{
+"compas": 66,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 523.0
+},
+{
+"compas": 66,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 524.0
+},
+{
+"compas": 66,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 525.0
+},
+{
+"compas": 66,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 526.0
+},
+{
+"compas": 66,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 527.0
+},
+{
+"compas": 67,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 528.0
+},
+{
+"compas": 67,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 529.0
+},
+{
+"compas": 67,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 530.0
+},
+{
+"compas": 67,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 531.0
+},
+{
+"compas": 67,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 532.0
+},
+{
+"compas": 67,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 533.0
+},
+{
+"compas": 67,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 534.0
+},
+{
+"compas": 67,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 535.0
+},
+{
+"compas": 68,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 536.0
+},
+{
+"compas": 68,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 537.0
+},
+{
+"compas": 68,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 538.0
+},
+{
+"compas": 68,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 539.0
+},
+{
+"compas": 68,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 540.0
+},
+{
+"compas": 68,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 541.0
+},
+{
+"compas": 68,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "4",
+"midi": 37,
+"ataque": true,
+"pos": 542.0
+},
+{
+"compas": 68,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 543.0
+},
+{
+"compas": 69,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 544.0
+},
+{
+"compas": 69,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 545.0
+},
+{
+"compas": 69,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 546.0
+},
+{
+"compas": 69,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 547.0
+},
+{
+"compas": 69,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 548.0
+},
+{
+"compas": 69,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 549.0
+},
+{
+"compas": 69,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 550.0
+},
+{
+"compas": 69,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 551.0
+},
+{
+"compas": 70,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 552.0
+},
+{
+"compas": 70,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 553.0
+},
+{
+"compas": 70,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 554.0
+},
+{
+"compas": 70,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 555.0
+},
+{
+"compas": 70,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 556.0
+},
+{
+"compas": 70,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 557.0
+},
+{
+"compas": 70,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 558.0
+},
+{
+"compas": 70,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 559.0
+},
+{
+"compas": 71,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 560.0
+},
+{
+"compas": 71,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 561.0
+},
+{
+"compas": 71,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 562.0
+},
+{
+"compas": 71,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 563.0
+},
+{
+"compas": 71,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 564.0
+},
+{
+"compas": 71,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 565.0
+},
+{
+"compas": 71,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 566.0
+},
+{
+"compas": 71,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 567.0
+},
+{
+"compas": 72,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 568.0
+},
+{
+"compas": 72,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 569.0
+},
+{
+"compas": 72,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 570.0
+},
+{
+"compas": 72,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 571.0
+},
+{
+"compas": 72,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 572.0
+},
+{
+"compas": 72,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 573.0
+},
+{
+"compas": 72,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 574.0
+},
+{
+"compas": 72,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 575.0
+},
+{
+"compas": 73,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 576.0
+},
+{
+"compas": 73,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 577.0
+},
+{
+"compas": 73,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 578.0
+},
+{
+"compas": 73,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 579.0
+},
+{
+"compas": 73,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 580.0
+},
+{
+"compas": 73,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 581.0
+},
+{
+"compas": 73,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 582.0
+},
+{
+"compas": 73,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 583.0
+},
+{
+"compas": 74,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 584.0
+},
+{
+"compas": 74,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 585.0
+},
+{
+"compas": 74,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 586.0
+},
+{
+"compas": 74,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 587.0
+},
+{
+"compas": 74,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 588.0
+},
+{
+"compas": 74,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 589.0
+},
+{
+"compas": 74,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 590.0
+},
+{
+"compas": 74,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 591.0
+},
+{
+"compas": 75,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 592.0
+},
+{
+"compas": 75,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 593.0
+},
+{
+"compas": 75,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 594.0
+},
+{
+"compas": 75,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 595.0
+},
+{
+"compas": 75,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 596.0
+},
+{
+"compas": 75,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 597.0
+},
+{
+"compas": 75,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 598.0
+},
+{
+"compas": 75,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 599.0
+},
+{
+"compas": 76,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 600.0
+},
+{
+"compas": 76,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 601.0
+},
+{
+"compas": 76,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 602.0
+},
+{
+"compas": 76,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 603.0
+},
+{
+"compas": 76,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 604.0
+},
+{
+"compas": 76,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 605.0
+},
+{
+"compas": 76,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 606.0
+},
+{
+"compas": 76,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 607.0
+},
+{
+"compas": 77,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 608.0
+},
+{
+"compas": 77,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 609.0
+},
+{
+"compas": 77,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 610.0
+},
+{
+"compas": 77,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 611.0
+},
+{
+"compas": 77,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 612.0
+},
+{
+"compas": 77,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 613.0
+},
+{
+"compas": 77,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 614.0
+},
+{
+"compas": 77,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 615.0
+},
+{
+"compas": 78,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 616.0
+},
+{
+"compas": 78,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 617.0
+},
+{
+"compas": 78,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 618.0
+},
+{
+"compas": 78,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 619.0
+},
+{
+"compas": 78,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 620.0
+},
+{
+"compas": 78,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 621.0
+},
+{
+"compas": 78,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 622.0
+},
+{
+"compas": 78,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 623.0
+},
+{
+"compas": 79,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 624.0
+},
+{
+"compas": 79,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 625.0
+},
+{
+"compas": 79,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 626.0
+},
+{
+"compas": 79,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 627.0
+},
+{
+"compas": 79,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 628.0
+},
+{
+"compas": 79,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 629.0
+},
+{
+"compas": 79,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 630.0
+},
+{
+"compas": 79,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 631.0
+},
+{
+"compas": 80,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 632.0
+},
+{
+"compas": 80,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 633.0
+},
+{
+"compas": 80,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 634.0
+},
+{
+"compas": 80,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 635.0
+},
+{
+"compas": 80,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 636.0
+},
+{
+"compas": 80,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 637.0
+},
+{
+"compas": 80,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 638.0
+},
+{
+"compas": 80,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 639.0
+},
+{
+"compas": 81,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 640.0
+},
+{
+"compas": 81,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 641.0
+},
+{
+"compas": 81,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 642.0
+},
+{
+"compas": 81,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 643.0
+},
+{
+"compas": 81,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 644.0
+},
+{
+"compas": 81,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 645.0
+},
+{
+"compas": 81,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 646.0
+},
+{
+"compas": 81,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 647.0
+},
+{
+"compas": 82,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 648.0
+},
+{
+"compas": 82,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 649.0
+},
+{
+"compas": 82,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 650.0
+},
+{
+"compas": 82,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 651.0
+},
+{
+"compas": 82,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 652.0
+},
+{
+"compas": 82,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 653.0
+},
+{
+"compas": 82,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 654.0
+},
+{
+"compas": 82,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 655.0
+},
+{
+"compas": 83,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 656.0
+},
+{
+"compas": 83,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 657.0
+},
+{
+"compas": 83,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 658.0
+},
+{
+"compas": 83,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 659.0
+},
+{
+"compas": 83,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 660.0
+},
+{
+"compas": 83,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 661.0
+},
+{
+"compas": 83,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 662.0
+},
+{
+"compas": 83,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 663.0
+},
+{
+"compas": 84,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 664.0
+},
+{
+"compas": 84,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 665.0
+},
+{
+"compas": 84,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 666.0
+},
+{
+"compas": 84,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 667.0
+},
+{
+"compas": 84,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 668.0
+},
+{
+"compas": 84,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 669.0
+},
+{
+"compas": 84,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "4",
+"midi": 37,
+"ataque": true,
+"pos": 670.0
+},
+{
+"compas": 84,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 671.0
+},
+{
+"compas": 85,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 672.0
+},
+{
+"compas": 85,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 673.0
+},
+{
+"compas": 85,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 674.0
+},
+{
+"compas": 85,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 675.0
+},
+{
+"compas": 85,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 676.0
+},
+{
+"compas": 85,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 677.0
+},
+{
+"compas": 85,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 678.0
+},
+{
+"compas": 85,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 679.0
+},
+{
+"compas": 86,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 680.0
+},
+{
+"compas": 86,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 681.0
+},
+{
+"compas": 86,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 682.0
+},
+{
+"compas": 86,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 683.0
+},
+{
+"compas": 86,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 684.0
+},
+{
+"compas": 86,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 685.0
+},
+{
+"compas": 86,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 686.0
+},
+{
+"compas": 86,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 687.0
+},
+{
+"compas": 87,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 688.0
+},
+{
+"compas": 87,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 689.0
+},
+{
+"compas": 87,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 690.0
+},
+{
+"compas": 87,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 691.0
+},
+{
+"compas": 87,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 692.0
+},
+{
+"compas": 87,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 693.0
+},
+{
+"compas": 87,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 694.0
+},
+{
+"compas": 87,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 695.0
+},
+{
+"compas": 88,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 696.0
+},
+{
+"compas": 88,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 697.0
+},
+{
+"compas": 88,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 698.0
+},
+{
+"compas": 88,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 699.0
+},
+{
+"compas": 88,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 700.0
+},
+{
+"compas": 88,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 701.0
+},
+{
+"compas": 88,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 702.0
+},
+{
+"compas": 88,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 703.0
+},
+{
+"compas": 89,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 704.0
+},
+{
+"compas": 89,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 705.0
+},
+{
+"compas": 89,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 706.0
+},
+{
+"compas": 89,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 707.0
+},
+{
+"compas": 89,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 708.0
+},
+{
+"compas": 89,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 709.0
+},
+{
+"compas": 89,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 710.0
+},
+{
+"compas": 89,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 711.0
+},
+{
+"compas": 90,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 712.0
+},
+{
+"compas": 90,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 713.0
+},
+{
+"compas": 90,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 714.0
+},
+{
+"compas": 90,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 715.0
+},
+{
+"compas": 90,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 716.0
+},
+{
+"compas": 90,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 717.0
+},
+{
+"compas": 90,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 718.0
+},
+{
+"compas": 90,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 719.0
+},
+{
+"compas": 91,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 720.0
+},
+{
+"compas": 91,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 721.0
+},
+{
+"compas": 91,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 722.0
+},
+{
+"compas": 91,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 723.0
+},
+{
+"compas": 91,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 724.0
+},
+{
+"compas": 91,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 725.0
+},
+{
+"compas": 91,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 726.0
+},
+{
+"compas": 91,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 727.0
+},
+{
+"compas": 92,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 728.0
+},
+{
+"compas": 92,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 729.0
+},
+{
+"compas": 92,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 730.0
+},
+{
+"compas": 92,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 731.0
+},
+{
+"compas": 92,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 732.0
+},
+{
+"compas": 92,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 733.0
+},
+{
+"compas": 92,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 734.0
+},
+{
+"compas": 92,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 735.0
+},
+{
+"compas": 93,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 736.0
+},
+{
+"compas": 93,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 737.0
+},
+{
+"compas": 93,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 738.0
+},
+{
+"compas": 93,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 739.0
+},
+{
+"compas": 93,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 740.0
+},
+{
+"compas": 93,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 741.0
+},
+{
+"compas": 93,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 742.0
+},
+{
+"compas": 93,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 743.0
+},
+{
+"compas": 94,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 744.0
+},
+{
+"compas": 94,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 745.0
+},
+{
+"compas": 94,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 746.0
+},
+{
+"compas": 94,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 747.0
+},
+{
+"compas": 94,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 748.0
+},
+{
+"compas": 94,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 749.0
+},
+{
+"compas": 94,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 750.0
+},
+{
+"compas": 94,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 751.0
+},
+{
+"compas": 95,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 752.0
+},
+{
+"compas": 95,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 753.0
+},
+{
+"compas": 95,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 754.0
+},
+{
+"compas": 95,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 755.0
+},
+{
+"compas": 95,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 756.0
+},
+{
+"compas": 95,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 757.0
+},
+{
+"compas": 95,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 758.0
+},
+{
+"compas": 95,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 759.0
+},
+{
+"compas": 96,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 760.0
+},
+{
+"compas": 96,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 761.0
+},
+{
+"compas": 96,
+"j": 2,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 762.0
+},
+{
+"compas": 96,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 763.0
+},
+{
+"compas": 96,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "7",
+"midi": 45,
+"ataque": true,
+"pos": 764.0
+},
+{
+"compas": 96,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 765.0
+},
+{
+"compas": 96,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 766.0
+},
+{
+"compas": 96,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 767.0
+},
+{
+"compas": 97,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "1",
+"midi": 29,
+"ataque": true,
+"pos": 768.0
+},
+{
+"compas": 97,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 769.0
+},
+{
+"compas": 97,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 770.0
+},
+{
+"compas": 97,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 771.0
+},
+{
+"compas": 97,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 772.0
+},
+{
+"compas": 97,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 773.0
+},
+{
+"compas": 97,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 774.0
+},
+{
+"compas": 97,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 775.0
+},
+{
+"compas": 98,
+"j": 0,
+"unidad": 8,
+"ataque": false,
+"pos": 776.0
+},
+{
+"compas": 98,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 777.0
+},
+{
+"compas": 98,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 778.0
+},
+{
+"compas": 98,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 779.0
+},
+{
+"compas": 98,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 780.0
+},
+{
+"compas": 98,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 781.0
+},
+{
+"compas": 98,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 782.0
+},
+{
+"compas": 98,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 783.0
+},
+{
+"compas": 99,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "0",
+"midi": 28,
+"ataque": true,
+"pos": 784.0
+},
+{
+"compas": 99,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 785.0
+},
+{
+"compas": 99,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 786.0
+},
+{
+"compas": 99,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 787.0
+},
+{
+"compas": 99,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 788.0
+},
+{
+"compas": 99,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 789.0
+},
+{
+"compas": 99,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 790.0
+},
+{
+"compas": 99,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 791.0
+},
+{
+"compas": 100,
+"j": 0,
+"unidad": 8,
+"ataque": false,
+"pos": 792.0
+},
+{
+"compas": 100,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 793.0
+},
+{
+"compas": 100,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 794.0
+},
+{
+"compas": 100,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 795.0
+},
+{
+"compas": 100,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 796.0
+},
+{
+"compas": 100,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 797.0
+},
+{
+"compas": 100,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 798.0
+},
+{
+"compas": 100,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 799.0
+},
+{
+"compas": 101,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "1",
+"midi": 29,
+"ataque": true,
+"pos": 800.0
+},
+{
+"compas": 101,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 801.0
+},
+{
+"compas": 101,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 802.0
+},
+{
+"compas": 101,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 803.0
+},
+{
+"compas": 101,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 804.0
+},
+{
+"compas": 101,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 805.0
+},
+{
+"compas": 101,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 806.0
+},
+{
+"compas": 101,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 807.0
+},
+{
+"compas": 102,
+"j": 0,
+"unidad": 8,
+"ataque": false,
+"pos": 808.0
+},
+{
+"compas": 102,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 809.0
+},
+{
+"compas": 102,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 810.0
+},
+{
+"compas": 102,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 811.0
+},
+{
+"compas": 102,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 812.0
+},
+{
+"compas": 102,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 813.0
+},
+{
+"compas": 102,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 814.0
+},
+{
+"compas": 102,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 815.0
+},
+{
+"compas": 103,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "0",
+"midi": 28,
+"ataque": true,
+"pos": 816.0
+},
+{
+"compas": 103,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 817.0
+},
+{
+"compas": 103,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 818.0
+},
+{
+"compas": 103,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 819.0
+},
+{
+"compas": 103,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 820.0
+},
+{
+"compas": 103,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 821.0
+},
+{
+"compas": 103,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 822.0
+},
+{
+"compas": 103,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 823.0
+},
+{
+"compas": 104,
+"j": 0,
+"unidad": 8,
+"ataque": false,
+"pos": 824.0
+},
+{
+"compas": 104,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 825.0
+},
+{
+"compas": 104,
+"j": 2,
+"unidad": 8,
+"ataque": false,
+"pos": 826.0
+},
+{
+"compas": 104,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 827.0
+},
+{
+"compas": 104,
+"j": 4,
+"unidad": 8,
+"ataque": false,
+"pos": 828.0
+},
+{
+"compas": 104,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 829.0
+},
+{
+"compas": 104,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 830.0
+},
+{
+"compas": 104,
+"j": 7,
+"unidad": 8,
+"ataque": false,
+"pos": 831.0
+},
+{
+"compas": 105,
+"j": 0,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 832.0
+},
+{
+"compas": 105,
+"j": 1,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 832.5
+},
+{
+"compas": 105,
+"j": 2,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 833.0
+},
+{
+"compas": 105,
+"j": 3,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 833.5
+},
+{
+"compas": 105,
+"j": 4,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 834.0
+},
+{
+"compas": 105,
+"j": 5,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 834.5
+},
+{
+"compas": 105,
+"j": 6,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 835.0
+},
+{
+"compas": 105,
+"j": 7,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 835.5
+},
+{
+"compas": 105,
+"j": 8,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 836.0
+},
+{
+"compas": 105,
+"j": 9,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 836.5
+},
+{
+"compas": 105,
+"j": 10,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 837.0
+},
+{
+"compas": 105,
+"j": 11,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 837.5
+},
+{
+"compas": 105,
+"j": 12,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 838.0
+},
+{
+"compas": 105,
+"j": 13,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 838.5
+},
+{
+"compas": 105,
+"j": 14,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 839.0
+},
+{
+"compas": 105,
+"j": 15,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 839.5
+},
+{
+"compas": 106,
+"j": 0,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 840.0
+},
+{
+"compas": 106,
+"j": 1,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 840.5
+},
+{
+"compas": 106,
+"j": 2,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 841.0
+},
+{
+"compas": 106,
+"j": 3,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 841.5
+},
+{
+"compas": 106,
+"j": 4,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 842.0
+},
+{
+"compas": 106,
+"j": 5,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 842.5
+},
+{
+"compas": 106,
+"j": 6,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 843.0
+},
+{
+"compas": 106,
+"j": 7,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 843.5
+},
+{
+"compas": 106,
+"j": 8,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 844.0
+},
+{
+"compas": 106,
+"j": 9,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 844.5
+},
+{
+"compas": 106,
+"j": 10,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 845.0
+},
+{
+"compas": 106,
+"j": 11,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 845.5
+},
+{
+"compas": 106,
+"j": 12,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 846.0
+},
+{
+"compas": 106,
+"j": 13,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 846.5
+},
+{
+"compas": 106,
+"j": 14,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 847.0
+},
+{
+"compas": 106,
+"j": 15,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 847.5
+},
+{
+"compas": 107,
+"j": 0,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 848.0
+},
+{
+"compas": 107,
+"j": 1,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 848.5
+},
+{
+"compas": 107,
+"j": 2,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 849.0
+},
+{
+"compas": 107,
+"j": 3,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 849.5
+},
+{
+"compas": 107,
+"j": 4,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 850.0
+},
+{
+"compas": 107,
+"j": 5,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 850.5
+},
+{
+"compas": 107,
+"j": 6,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 851.0
+},
+{
+"compas": 107,
+"j": 7,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 851.5
+},
+{
+"compas": 107,
+"j": 8,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 852.0
+},
+{
+"compas": 107,
+"j": 9,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 852.5
+},
+{
+"compas": 107,
+"j": 10,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 853.0
+},
+{
+"compas": 107,
+"j": 11,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 853.5
+},
+{
+"compas": 107,
+"j": 12,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 854.0
+},
+{
+"compas": 107,
+"j": 13,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 854.5
+},
+{
+"compas": 107,
+"j": 14,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 855.0
+},
+{
+"compas": 107,
+"j": 15,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 855.5
+},
+{
+"compas": 108,
+"j": 0,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 856.0
+},
+{
+"compas": 108,
+"j": 1,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 856.5
+},
+{
+"compas": 108,
+"j": 2,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 857.0
+},
+{
+"compas": 108,
+"j": 3,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 857.5
+},
+{
+"compas": 108,
+"j": 4,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 858.0
+},
+{
+"compas": 108,
+"j": 5,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 858.5
+},
+{
+"compas": 108,
+"j": 6,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 859.0
+},
+{
+"compas": 108,
+"j": 7,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 859.5
+},
+{
+"compas": 108,
+"j": 8,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 860.0
+},
+{
+"compas": 108,
+"j": 9,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 860.5
+},
+{
+"compas": 108,
+"j": 10,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 861.0
+},
+{
+"compas": 108,
+"j": 11,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 861.5
+},
+{
+"compas": 108,
+"j": 12,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 862.0
+},
+{
+"compas": 108,
+"j": 13,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 862.5
+},
+{
+"compas": 108,
+"j": 14,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 863.0
+},
+{
+"compas": 108,
+"j": 15,
+"unidad": 16,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 863.5
+},
+{
+"compas": 109,
+"j": 0,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 864.0
+},
+{
+"compas": 109,
+"j": 1,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 864.5
+},
+{
+"compas": 109,
+"j": 2,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 865.0
+},
+{
+"compas": 109,
+"j": 3,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 865.5
+},
+{
+"compas": 109,
+"j": 4,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 866.0
+},
+{
+"compas": 109,
+"j": 5,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 866.5
+},
+{
+"compas": 109,
+"j": 6,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 867.0
+},
+{
+"compas": 109,
+"j": 7,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 867.5
+},
+{
+"compas": 109,
+"j": 8,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 868.0
+},
+{
+"compas": 109,
+"j": 9,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 868.5
+},
+{
+"compas": 109,
+"j": 10,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 869.0
+},
+{
+"compas": 109,
+"j": 11,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 869.5
+},
+{
+"compas": 109,
+"j": 12,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 870.0
+},
+{
+"compas": 109,
+"j": 13,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 870.5
+},
+{
+"compas": 109,
+"j": 14,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 871.0
+},
+{
+"compas": 109,
+"j": 15,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 871.5
+},
+{
+"compas": 110,
+"j": 0,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 872.0
+},
+{
+"compas": 110,
+"j": 1,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 872.5
+},
+{
+"compas": 110,
+"j": 2,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 873.0
+},
+{
+"compas": 110,
+"j": 3,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 873.5
+},
+{
+"compas": 110,
+"j": 4,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 874.0
+},
+{
+"compas": 110,
+"j": 5,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 874.5
+},
+{
+"compas": 110,
+"j": 6,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 875.0
+},
+{
+"compas": 110,
+"j": 7,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 875.5
+},
+{
+"compas": 110,
+"j": 8,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 876.0
+},
+{
+"compas": 110,
+"j": 9,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 876.5
+},
+{
+"compas": 110,
+"j": 10,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 877.0
+},
+{
+"compas": 110,
+"j": 11,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 877.5
+},
+{
+"compas": 110,
+"j": 12,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 878.0
+},
+{
+"compas": 110,
+"j": 13,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 878.5
+},
+{
+"compas": 110,
+"j": 14,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 879.0
+},
+{
+"compas": 110,
+"j": 15,
+"unidad": 16,
+"cuerda": 1,
+"traste": "8",
+"midi": 41,
+"ataque": true,
+"pos": 879.5
+},
+{
+"compas": 111,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "10",
+"midi": 43,
+"ataque": true,
+"pos": 880.0
+},
+{
+"compas": 111,
+"j": 1,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 881.0
+},
+{
+"compas": 111,
+"j": 2,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 882.0
+},
+{
+"compas": 111,
+"j": 3,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 883.0
+},
+{
+"compas": 111,
+"j": 4,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 884.0
+},
+{
+"compas": 111,
+"j": 5,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 885.0
+},
+{
+"compas": 111,
+"j": 6,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 886.0
+},
+{
+"compas": 111,
+"j": 7,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 887.0
+},
+{
+"compas": 112,
+"j": 0,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 888.0
+},
+{
+"compas": 112,
+"j": 1,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 889.0
+},
+{
+"compas": 112,
+"j": 2,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 890.0
+},
+{
+"compas": 112,
+"j": 3,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 891.0
+},
+{
+"compas": 112,
+"j": 4,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 892.0
+},
+{
+"compas": 112,
+"j": 5,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 893.0
+},
+{
+"compas": 112,
+"j": 6,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 894.0
+},
+{
+"compas": 112,
+"j": 7,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 895.0
+},
+{
+"compas": 113,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 896.0
+},
+{
+"compas": 113,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 897.0
+},
+{
+"compas": 113,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 898.0
+},
+{
+"compas": 113,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 899.0
+},
+{
+"compas": 113,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 900.0
+},
+{
+"compas": 113,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 901.0
+},
+{
+"compas": 113,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 902.0
+},
+{
+"compas": 113,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 903.0
+},
+{
+"compas": 114,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 904.0
+},
+{
+"compas": 114,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 905.0
+},
+{
+"compas": 114,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 906.0
+},
+{
+"compas": 114,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 907.0
+},
+{
+"compas": 114,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 908.0
+},
+{
+"compas": 114,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 909.0
+},
+{
+"compas": 114,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 910.0
+},
+{
+"compas": 114,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 911.0
+},
+{
+"compas": 115,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 912.0
+},
+{
+"compas": 115,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 913.0
+},
+{
+"compas": 115,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 914.0
+},
+{
+"compas": 115,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 915.0
+},
+{
+"compas": 115,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 916.0
+},
+{
+"compas": 115,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 917.0
+},
+{
+"compas": 115,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 918.0
+},
+{
+"compas": 115,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 919.0
+},
+{
+"compas": 116,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 920.0
+},
+{
+"compas": 116,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 921.0
+},
+{
+"compas": 116,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 922.0
+},
+{
+"compas": 116,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 923.0
+},
+{
+"compas": 116,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 924.0
+},
+{
+"compas": 116,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 925.0
+},
+{
+"compas": 116,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 926.0
+},
+{
+"compas": 116,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 927.0
+},
+{
+"compas": 117,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 928.0
+},
+{
+"compas": 117,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 929.0
+},
+{
+"compas": 117,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 930.0
+},
+{
+"compas": 117,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 931.0
+},
+{
+"compas": 117,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 932.0
+},
+{
+"compas": 117,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 933.0
+},
+{
+"compas": 117,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 934.0
+},
+{
+"compas": 117,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 935.0
+},
+{
+"compas": 118,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 936.0
+},
+{
+"compas": 118,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 937.0
+},
+{
+"compas": 118,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 938.0
+},
+{
+"compas": 118,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 939.0
+},
+{
+"compas": 118,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 940.0
+},
+{
+"compas": 118,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 941.0
+},
+{
+"compas": 118,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 942.0
+},
+{
+"compas": 118,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 943.0
+},
+{
+"compas": 119,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 944.0
+},
+{
+"compas": 119,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 945.0
+},
+{
+"compas": 119,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 946.0
+},
+{
+"compas": 119,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 947.0
+},
+{
+"compas": 119,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 948.0
+},
+{
+"compas": 119,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 949.0
+},
+{
+"compas": 119,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 950.0
+},
+{
+"compas": 119,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 951.0
+},
+{
+"compas": 120,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 952.0
+},
+{
+"compas": 120,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 953.0
+},
+{
+"compas": 120,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 954.0
+},
+{
+"compas": 120,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 955.0
+},
+{
+"compas": 120,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 956.0
+},
+{
+"compas": 120,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 957.0
+},
+{
+"compas": 120,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 958.0
+},
+{
+"compas": 120,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 959.0
+},
+{
+"compas": 121,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 960.0
+},
+{
+"compas": 121,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 961.0
+},
+{
+"compas": 121,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 962.0
+},
+{
+"compas": 121,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 963.0
+},
+{
+"compas": 121,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 964.0
+},
+{
+"compas": 121,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 965.0
+},
+{
+"compas": 121,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 966.0
+},
+{
+"compas": 121,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 967.0
+},
+{
+"compas": 122,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 968.0
+},
+{
+"compas": 122,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 969.0
+},
+{
+"compas": 122,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 970.0
+},
+{
+"compas": 122,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 971.0
+},
+{
+"compas": 122,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 972.0
+},
+{
+"compas": 122,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 973.0
+},
+{
+"compas": 122,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 974.0
+},
+{
+"compas": 122,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 975.0
+},
+{
+"compas": 123,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 976.0
+},
+{
+"compas": 123,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 977.0
+},
+{
+"compas": 123,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 978.0
+},
+{
+"compas": 123,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 979.0
+},
+{
+"compas": 123,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 980.0
+},
+{
+"compas": 123,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 981.0
+},
+{
+"compas": 123,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 982.0
+},
+{
+"compas": 123,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 983.0
+},
+{
+"compas": 124,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 984.0
+},
+{
+"compas": 124,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 985.0
+},
+{
+"compas": 124,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 986.0
+},
+{
+"compas": 124,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 987.0
+},
+{
+"compas": 124,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 988.0
+},
+{
+"compas": 124,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 989.0
+},
+{
+"compas": 124,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 990.0
+},
+{
+"compas": 124,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "2",
+"midi": 35,
+"ataque": true,
+"pos": 991.0
+},
+{
+"compas": 125,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 992.0
+},
+{
+"compas": 125,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 993.0
+},
+{
+"compas": 125,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 994.0
+},
+{
+"compas": 125,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 995.0
+},
+{
+"compas": 125,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 996.0
+},
+{
+"compas": 125,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 997.0
+},
+{
+"compas": 125,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 998.0
+},
+{
+"compas": 125,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 999.0
+},
+{
+"compas": 126,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1000.0
+},
+{
+"compas": 126,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1001.0
+},
+{
+"compas": 126,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1002.0
+},
+{
+"compas": 126,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1003.0
+},
+{
+"compas": 126,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1004.0
+},
+{
+"compas": 126,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1005.0
+},
+{
+"compas": 126,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1006.0
+},
+{
+"compas": 126,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1007.0
+},
+{
+"compas": 127,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1008.0
+},
+{
+"compas": 127,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1009.0
+},
+{
+"compas": 127,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1010.0
+},
+{
+"compas": 127,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1011.0
+},
+{
+"compas": 127,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1012.0
+},
+{
+"compas": 127,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1013.0
+},
+{
+"compas": 127,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1014.0
+},
+{
+"compas": 127,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1015.0
+},
+{
+"compas": 128,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1016.0
+},
+{
+"compas": 128,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1017.0
+},
+{
+"compas": 128,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1018.0
+},
+{
+"compas": 128,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1019.0
+},
+{
+"compas": 128,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1020.0
+},
+{
+"compas": 128,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1021.0
+},
+{
+"compas": 128,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1022.0
+},
+{
+"compas": 128,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "7",
+"midi": 40,
+"ataque": true,
+"pos": 1023.0
+},
+{
+"compas": 129,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1024.0
+},
+{
+"compas": 129,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 1025.0
+},
+{
+"compas": 129,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1026.0
+},
+{
+"compas": 129,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1027.0
+},
+{
+"compas": 129,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1028.0
+},
+{
+"compas": 129,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 1029.0
+},
+{
+"compas": 129,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1030.0
+},
+{
+"compas": 129,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1031.0
+},
+{
+"compas": 130,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1032.0
+},
+{
+"compas": 130,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1033.0
+},
+{
+"compas": 130,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1034.0
+},
+{
+"compas": 130,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1035.0
+},
+{
+"compas": 130,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 1036.0
+},
+{
+"compas": 130,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1037.0
+},
+{
+"compas": 130,
+"j": 6,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 1038.0
+},
+{
+"compas": 130,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1039.0
+},
+{
+"compas": 131,
+"j": 0,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1040.0
+},
+{
+"compas": 131,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 1041.0
+},
+{
+"compas": 131,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1042.0
+},
+{
+"compas": 131,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1043.0
+},
+{
+"compas": 131,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1044.0
+},
+{
+"compas": 131,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 1045.0
+},
+{
+"compas": 131,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1046.0
+},
+{
+"compas": 131,
+"j": 7,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1047.0
+},
+{
+"compas": 132,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1048.0
+},
+{
+"compas": 132,
+"j": 1,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1049.0
+},
+{
+"compas": 132,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1050.0
+},
+{
+"compas": 132,
+"j": 3,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 1051.0
+},
+{
+"compas": 132,
+"j": 4,
+"unidad": 8,
+"cuerda": 2,
+"traste": "5",
+"midi": 43,
+"ataque": true,
+"pos": 1052.0
+},
+{
+"compas": 132,
+"j": 5,
+"unidad": 8,
+"cuerda": 2,
+"traste": "3",
+"midi": 41,
+"ataque": true,
+"pos": 1053.0
+},
+{
+"compas": 132,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "4",
+"midi": 37,
+"ataque": true,
+"pos": 1054.0
+},
+{
+"compas": 132,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1055.0
+},
+{
+"compas": 133,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1056.0
+},
+{
+"compas": 133,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 1057.0
+},
+{
+"compas": 133,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1058.0
+},
+{
+"compas": 133,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1059.0
+},
+{
+"compas": 133,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1060.0
+},
+{
+"compas": 133,
+"j": 5,
+"unidad": 8,
+"ataque": false,
+"pos": 1061.0
+},
+{
+"compas": 133,
+"j": 6,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1062.0
+},
+{
+"compas": 133,
+"j": 7,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1063.0
+},
+{
+"compas": 134,
+"j": 0,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1064.0
+},
+{
+"compas": 134,
+"j": 1,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1065.0
+},
+{
+"compas": 134,
+"j": 2,
+"unidad": 8,
+"cuerda": 1,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1066.0
+},
+{
+"compas": 134,
+"j": 3,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1067.0
+},
+{
+"compas": 134,
+"j": 4,
+"unidad": 8,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"ataque": true,
+"pos": 1068.0
+},
+{
+"compas": 134,
+"j": 5,
+"unidad": 8,
+"cuerda": 1,
+"traste": "3",
+"midi": 36,
+"ataque": true,
+"pos": 1069.0
+},
+{
+"compas": 134,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1070.0
+},
+{
+"compas": 134,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1071.0
+},
+{
+"compas": 135,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1072.0
+},
+{
+"compas": 135,
+"j": 1,
+"unidad": 8,
+"ataque": false,
+"pos": 1073.0
+},
+{
+"compas": 135,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1074.0
+},
+{
+"compas": 135,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1075.0
+},
+{
+"compas": 135,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1076.0
+},
+{
+"compas": 135,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1077.0
+},
+{
+"compas": 135,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1078.0
+},
+{
+"compas": 135,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1079.0
+},
+{
+"compas": 136,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1080.0
+},
+{
+"compas": 136,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1081.0
+},
+{
+"compas": 136,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1082.0
+},
+{
+"compas": 136,
+"j": 3,
+"unidad": 8,
+"ataque": false,
+"pos": 1083.0
+},
+{
+"compas": 136,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1084.0
+},
+{
+"compas": 136,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1085.0
+},
+{
+"compas": 136,
+"j": 6,
+"unidad": 8,
+"ataque": false,
+"pos": 1086.0
+},
+{
+"compas": 136,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "X",
+"midi": null,
+"ataque": true,
+"pos": 1087.0
+},
+{
+"compas": 137,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1088.0
+},
+{
+"compas": 137,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1089.0
+},
+{
+"compas": 137,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1090.0
+},
+{
+"compas": 137,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1091.0
+},
+{
+"compas": 137,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1092.0
+},
+{
+"compas": 137,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1093.0
+},
+{
+"compas": 137,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1094.0
+},
+{
+"compas": 137,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1095.0
+},
+{
+"compas": 138,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1096.0
+},
+{
+"compas": 138,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1097.0
+},
+{
+"compas": 138,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1098.0
+},
+{
+"compas": 138,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1099.0
+},
+{
+"compas": 138,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1100.0
+},
+{
+"compas": 138,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1101.0
+},
+{
+"compas": 138,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1102.0
+},
+{
+"compas": 138,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1103.0
+},
+{
+"compas": 139,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1104.0
+},
+{
+"compas": 139,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1105.0
+},
+{
+"compas": 139,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1106.0
+},
+{
+"compas": 139,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1107.0
+},
+{
+"compas": 139,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1108.0
+},
+{
+"compas": 139,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1109.0
+},
+{
+"compas": 139,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1110.0
+},
+{
+"compas": 139,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1111.0
+},
+{
+"compas": 140,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1112.0
+},
+{
+"compas": 140,
+"j": 1,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1113.0
+},
+{
+"compas": 140,
+"j": 2,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1114.0
+},
+{
+"compas": 140,
+"j": 3,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1115.0
+},
+{
+"compas": 140,
+"j": 4,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1116.0
+},
+{
+"compas": 140,
+"j": 5,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1117.0
+},
+{
+"compas": 140,
+"j": 6,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1118.0
+},
+{
+"compas": 140,
+"j": 7,
+"unidad": 8,
+"cuerda": 0,
+"traste": "3",
+"midi": 31,
+"ataque": true,
+"pos": 1119.0
+},
+{
+"compas": 141,
+"j": 0,
+"unidad": 8,
+"cuerda": 0,
+"traste": "5",
+"midi": 33,
+"ataque": true,
+"pos": 1120.0
+},
+{
+"compas": 141,
+"j": 1,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1121.0
+},
+{
+"compas": 141,
+"j": 2,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1122.0
+},
+{
+"compas": 141,
+"j": 3,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1123.0
+},
+{
+"compas": 141,
+"j": 4,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1124.0
+},
+{
+"compas": 141,
+"j": 5,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1125.0
+},
+{
+"compas": 141,
+"j": 6,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1126.0
+},
+{
+"compas": 141,
+"j": 7,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1127.0
+},
+{
+"compas": 142,
+"j": 0,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1128.0
+},
+{
+"compas": 142,
+"j": 1,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1129.0
+},
+{
+"compas": 142,
+"j": 2,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1130.0
+},
+{
+"compas": 142,
+"j": 3,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1131.0
+},
+{
+"compas": 142,
+"j": 4,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1132.0
+},
+{
+"compas": 142,
+"j": 5,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1133.0
+},
+{
+"compas": 142,
+"j": 6,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1134.0
+},
+{
+"compas": 142,
+"j": 7,
+"unidad": 8,
+"silencio": true,
+"ataque": false,
+"pos": 1135.0
+}
+]
