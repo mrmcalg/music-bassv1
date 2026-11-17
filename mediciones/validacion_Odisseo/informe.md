@@ -268,3 +268,42 @@ de otra de la misma altura no se borra: se une con la siguiente (inicio de la co
 siguiente). Usa el `min_len` que ya elige la auto-mejora; no anade un umbral de ataque.
 Cuenta esperada en Odisseo, sin medir aun sobre la tab final: +22 arregladas, -7 empeoradas.
 Hay que probarlo en las dos canciones, con el criterio escrito antes de medir.
+
+---
+
+# Prueba del arreglo "unir nota corta con la siguiente" (2026-11-16, quinta parte)
+
+## Criterio fijado ANTES de medir
+
+Regla probada (en una copia, sin tocar `pipeline.py`): antes del filtro `min_len`, una nota mas corta
+que `min_len` seguida de la siguiente nota de la misma altura con hueco <= 15 ms (o solapada) se une
+con ella: inicio de la corta, final de la siguiente, amplitud mayor. Despues se aplica `min_len` igual
+que hoy. Parametros fijos de cada proyecto (los que eligio la auto-mejora), solo cambia la regla.
+
+- Odisseo (solo ritmo): `faltan` y `sobran` de `herramientas/medir_tab_referencia.py`.
+- The Strokes: versos (320 corcheas) y estribillos (174 notas) con las herramientas de siempre
+  (`medir_otras_notas`, `medir_estribillos`): `faltan` y `sobran`, sumando los dos tramos.
+- Se integra solo si en LAS DOS canciones baja `faltan + sobran` y `faltan` no sube mas de 2.
+- Si no se cumple en una de las dos, no se integra, aunque mejore la otra.
+
+## Resultado (medido)
+
+Herramienta: `herramientas/probar_unir_cortas.py`. Datos: `prueba_unir_cortas.json`. Las bases
+reproducen la app: Odisseo da la tab de `project.json`; The Strokes da 315-10-5 en los versos y
+138 / 39 sobran / 25 faltan en los estribillos, como en su informe.
+
+| cancion | notas unidas | faltan | sobran | faltan + sobran | cumple |
+|---|---|---|---|---|---|
+| Odisseo | 140 | 111 -> 95 | 128 -> 118 | 239 -> 213 | si |
+| The Strokes (versos + estribillos) | 105 | 30 -> 42 | 49 -> 63 | 79 -> 105 | no |
+
+The Strokes por tramo, coinciden-sobran-faltan: versos 315-10-5 -> 305-20-14; estribillos 138-39-25
+-> 134-43-28.
+
+**Criterio: NO SE CUMPLE.** Mejora Odisseo (26 errores menos, 8 sobrantes fuera de la rejilla menos)
+y empeora The Strokes (26 errores mas, 12 faltantes mas). No se integra.
+
+Suposicion, no medida: en The Strokes la nota corta suele ser el segundo ataque (45-90 ms despues de
+la nota buena, ver su informe) y la siguiente de la misma altura es la corchea real que viene despues;
+unirlas deja el inicio del segundo ataque y se come esa corchea. En Odisseo es al reves (la corta es la
+nota real). Con lo medido no hay un rasgo que diga cual de las dos es la buena.

@@ -1,0 +1,79 @@
+{
+ "Odisseo": {
+  "base": {
+   "unidas": 0,
+   "notas": 932,
+   "faltan": 111,
+   "sobran": 128,
+   "sobran_donde": {
+    "ligadura, misma altura (nota partida)": 1,
+    "ligadura, otra altura": 14,
+    "silencio": 2,
+    "posicion ya ocupada (ataque doble)": 42,
+    "fuera de la rejilla": 69,
+    "fuera de la tab": 0
+   },
+   "coinciden_altura": 452
+  },
+  "regla": {
+   "unidas": 140,
+   "notas": 937,
+   "faltan": 95,
+   "sobran": 118,
+   "sobran_donde": {
+    "ligadura, misma altura (nota partida)": 1,
+    "ligadura, otra altura": 14,
+    "silencio": 2,
+    "posicion ya ocupada (ataque doble)": 40,
+    "fuera de la rejilla": 61,
+    "fuera de la tab": 0
+   },
+   "coinciden_altura": 465
+  },
+  "veredicto": {
+   "baja_error": true,
+   "faltan_no_sube_mas_de_2": true,
+   "cumple": true
+  }
+ },
+ "The Strokes": {
+  "base": {
+   "unidas": 0,
+   "notas": 1074,
+   "versos": {
+    "coinciden": 315,
+    "sobran": 10,
+    "faltan": 5
+   },
+   "estribillos": {
+    "coinciden": 138,
+    "sobran": 39,
+    "faltan": 25
+   },
+   "faltan": 30,
+   "sobran": 49
+  },
+  "regla": {
+   "unidas": 105,
+   "notas": 1080,
+   "versos": {
+    "coinciden": 305,
+    "sobran": 20,
+    "faltan": 14
+   },
+   "estribillos": {
+    "coinciden": 134,
+    "sobran": 43,
+    "faltan": 28
+   },
+   "faltan": 42,
+   "sobran": 63
+  },
+  "veredicto": {
+   "baja_error": false,
+   "faltan_no_sube_mas_de_2": false,
+   "cumple": false
+  }
+ },
+ "cumple": false
+}
