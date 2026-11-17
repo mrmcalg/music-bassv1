@@ -256,3 +256,28 @@ Conclusiones (medido):
 - `min_len` 0.08 sin arreglo pierde 1 coincidente en los fragmentos, pero 72 notas de altura correcta
   en la cancion entera; con arreglo pierde 75. Esta clasificacion no dice si eran notas reales o dobles.
 - Las G#2 de los slides bajan de 17 a 9 solo por `min_len` 0.08.
+
+---
+
+# Estribillos de cuerda D (2026-11-16)
+
+Herramienta: `herramientas/medir_estribillos.py` (solo mide). Ritmo leido del PDF: compas impar en las
+corcheas {0,2,3,4,6,7}, compas par en {0,2,3,5,6,7}; alturas en ciclo de 8 compases 5 5 10 10 3 3 8 8
+en cuerda D. Fragmentos c. 58-71 y c. 113-127 (174 notas). Misma alineacion que los versos; el desfase
+mediano sale -19/-20 ms (estribillo 1) y -32/-35 ms (estribillo 2), como en los versos (-34 a -38 ms).
+`project.json` da lo mismo que la base 0.04.
+
+| arreglo | `min_len` | coinciden | otra nota | sobran | faltan |
+|---|---|---|---|---|---|
+| no (app) | 0.04 | 127 | 16 | 54 | 31 |
+| no | 0.08 | 125 | 11 | 37 | 38 |
+| si | 0.04 | 138 | 16 | 58 | 20 |
+| si | 0.08 | 138 | 11 | 39 | 25 |
+
+Conclusiones (medido):
+- El arreglo con `min_len` 0.08 mejora a la app en las cuatro columnas tambien en cuerda D.
+- `min_len` 0.08 tiene un coste: con arreglo pierde 5 notas reales de 174 (faltan 20 -> 25) y quita
+  19 sobrantes (58 -> 39).
+- Los estribillos encajan peor que los versos en todas las variantes (39-58 sobrantes, casi todas de una
+  altura de la tab). Puede ser que el bajo toque notas que la tab no escribe en los huecos de negra;
+  no se ha medido.
