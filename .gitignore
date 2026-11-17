@@ -9,3 +9,8 @@ logs/
 pip_log.txt
 learned_params.json
 *.zip
+# audio: grabaciones originales y wav derivados de las mediciones (se regeneran con herramientas/)
+*.wav
+Grabacion bajo real/
+mediciones/**/cortes/
+mediciones/**/_trabajo_*/

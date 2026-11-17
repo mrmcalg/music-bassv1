@@ -1,0 +1,1411 @@
+{
+ "sobrantes": [
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 27.361,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 27.323",
+    "0.8x 27.361",
+    "0.5x 27.376"
+   ],
+   "vecina_t": 27.428,
+   "corridas_de_la_vecina": [
+    "1.0x 27.428",
+    "0.8x 27.426"
+   ],
+   "corridas_con_las_dos": [
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     27.428,
+     27.323
+    ],
+    "0.8": [
+     27.426,
+     27.361
+    ],
+    "0.5": [
+     27.376
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 29.194,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 29.194",
+    "0.8x 29.192",
+    "0.5x 29.194"
+   ],
+   "vecina_t": 29.285,
+   "corridas_de_la_vecina": [
+    "1.0x 29.275",
+    "0.8x 29.285"
+   ],
+   "corridas_con_las_dos": [
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     29.38,
+     29.275,
+     29.194
+    ],
+    "0.8": [
+     29.378,
+     29.285,
+     29.192
+    ],
+    "0.5": [
+     29.374,
+     29.194
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 34.452,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 34.457",
+    "0.8x 34.452",
+    "0.5x 34.445"
+   ],
+   "vecina_t": 34.527,
+   "corridas_de_la_vecina": [
+    "1.0x 34.527",
+    "0.5x 34.486"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     34.527,
+     34.457
+    ],
+    "0.8": [
+     34.452
+    ],
+    "0.5": [
+     34.486,
+     34.445
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 34.935,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "0.8x 34.935",
+    "0.5x 34.910"
+   ],
+   "vecina_t": 34.852,
+   "corridas_de_la_vecina": [
+    "1.0x 34.829",
+    "0.8x 34.861",
+    "0.5x 34.852"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     35.026,
+     34.829
+    ],
+    "0.8": [
+     35.01,
+     34.935,
+     34.861
+    ],
+    "0.5": [
+     34.986,
+     34.91,
+     34.852
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 35.558,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 35.548",
+    "0.8x 35.558",
+    "0.5x 35.572"
+   ],
+   "vecina_t": 35.642,
+   "corridas_de_la_vecina": [
+    "0.8x 35.642",
+    "0.5x 35.642"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     35.548
+    ],
+    "0.8": [
+     35.642,
+     35.558
+    ],
+    "0.5": [
+     35.741,
+     35.642,
+     35.572
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 37.844,
+   "nota": "F2",
+   "corridas_de_la_sobrante": [
+    "0.8x 37.844",
+    "0.5x 37.786"
+   ],
+   "vecina_t": 37.931,
+   "corridas_de_la_vecina": [
+    "1.0x 37.954",
+    "0.8x 37.928",
+    "0.5x 37.931"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     37.954,
+     37.78
+    ],
+    "0.8": [
+     37.928,
+     37.844
+    ],
+    "0.5": [
+     37.931,
+     37.786,
+     37.751
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 38.971,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "0.8x 38.932",
+    "0.5x 38.971"
+   ],
+   "vecina_t": 39.016,
+   "corridas_de_la_vecina": [
+    "1.0x 39.022",
+    "0.8x 39.016",
+    "0.5x 39.011"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     39.022
+    ],
+    "0.8": [
+     39.016,
+     38.932
+    ],
+    "0.5": [
+     39.011,
+     38.971
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "t": 40.649,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 40.649",
+    "0.8x 40.642",
+    "0.5x 40.649"
+   ],
+   "vecina_t": 40.698,
+   "corridas_de_la_vecina": [
+    "0.8x 40.698",
+    "0.5x 40.684"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     40.649
+    ],
+    "0.8": [
+     40.753,
+     40.698,
+     40.642
+    ],
+    "0.5": [
+     40.684,
+     40.649
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 108.46,
+   "nota": "F2",
+   "corridas_de_la_sobrante": [
+    "1.0x 108.460",
+    "0.8x 108.451",
+    "0.5x 108.478"
+   ],
+   "vecina_t": 108.53,
+   "corridas_de_la_vecina": [
+    "1.0x 108.541",
+    "0.8x 108.526",
+    "0.5x 108.530"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     108.541,
+     108.46
+    ],
+    "0.8": [
+     108.526,
+     108.451
+    ],
+    "0.5": [
+     108.53,
+     108.478
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 110.041,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "0.8x 110.041",
+    "0.5x 110.005"
+   ],
+   "vecina_t": 110.115,
+   "corridas_de_la_vecina": [
+    "1.0x 110.133",
+    "0.8x 110.115",
+    "0.5x 110.093"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     110.133,
+     109.982
+    ],
+    "0.8": [
+     110.115,
+     110.041
+    ],
+    "0.5": [
+     110.203,
+     110.133,
+     110.093,
+     110.005
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 114.919,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 114.919",
+    "0.8x 114.901",
+    "0.5x 114.920"
+   ],
+   "vecina_t": 114.846,
+   "corridas_de_la_vecina": [
+    "1.0x 114.849",
+    "0.8x 114.846",
+    "0.5x 114.838"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     114.919,
+     114.849
+    ],
+    "0.8": [
+     114.901,
+     114.846
+    ],
+    "0.5": [
+     114.92,
+     114.838
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 116.65,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 116.650",
+    "0.8x 116.648",
+    "0.5x 116.651"
+   ],
+   "vecina_t": 116.741,
+   "corridas_de_la_vecina": [
+    "0.8x 116.741",
+    "0.5x 116.721"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     116.65
+    ],
+    "0.8": [
+     116.741,
+     116.648
+    ],
+    "0.5": [
+     116.837,
+     116.721,
+     116.651,
+     116.558
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 117.557,
+   "nota": "F2",
+   "corridas_de_la_sobrante": [
+    "1.0x 117.557",
+    "0.8x 117.559",
+    "0.5x 117.551"
+   ],
+   "vecina_t": 117.606,
+   "corridas_de_la_vecina": [
+    "0.8x 117.606",
+    "0.5x 117.592"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     117.557
+    ],
+    "0.8": [
+     117.606,
+     117.559
+    ],
+    "0.5": [
+     117.592,
+     117.551
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 121.128,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 121.123",
+    "0.8x 121.128",
+    "0.5x 121.152"
+   ],
+   "vecina_t": 121.212,
+   "corridas_de_la_vecina": [
+    "1.0x 121.205",
+    "0.8x 121.212",
+    "0.5x 121.223"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     121.205,
+     121.123,
+     121.041
+    ],
+    "0.8": [
+     121.212,
+     121.128
+    ],
+    "0.5": [
+     121.223,
+     121.152,
+     121.042
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 121.704,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 121.704",
+    "0.5x 121.652"
+   ],
+   "vecina_t": 121.786,
+   "corridas_de_la_vecina": [
+    "1.0x 121.786",
+    "0.8x 121.769",
+    "0.5x 121.786"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     121.786,
+     121.704
+    ],
+    "0.8": [
+     121.769
+    ],
+    "0.5": [
+     121.786,
+     121.652,
+     121.606
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 122.39,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "0.8x 122.383",
+    "0.5x 122.390"
+   ],
+   "vecina_t": 122.458,
+   "corridas_de_la_vecina": [
+    "1.0x 122.471",
+    "0.8x 122.458",
+    "0.5x 122.454"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     122.471
+    ],
+    "0.8": [
+     122.458,
+     122.383
+    ],
+    "0.5": [
+     122.512,
+     122.454,
+     122.39,
+     122.291
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 123.321,
+   "nota": "F2",
+   "corridas_de_la_sobrante": [
+    "1.0x 123.308",
+    "0.8x 123.321",
+    "0.5x 123.337"
+   ],
+   "vecina_t": 123.395,
+   "corridas_de_la_vecina": [
+    "1.0x 123.389",
+    "0.8x 123.396",
+    "0.5x 123.395"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     123.389,
+     123.308
+    ],
+    "0.8": [
+     123.396,
+     123.321
+    ],
+    "0.5": [
+     123.395,
+     123.337
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 124.272,
+   "nota": "F2",
+   "corridas_de_la_sobrante": [
+    "1.0x 124.272",
+    "0.8x 124.270",
+    "0.5x 124.324"
+   ],
+   "vecina_t": 124.381,
+   "corridas_de_la_vecina": [
+    "1.0x 124.353",
+    "0.8x 124.381"
+   ],
+   "corridas_con_las_dos": [
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     124.481,
+     124.353,
+     124.272
+    ],
+    "0.8": [
+     124.474,
+     124.381,
+     124.27
+    ],
+    "0.5": [
+     124.324
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "t": 126.398,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "0.8x 126.398",
+    "0.5x 126.334"
+   ],
+   "vecina_t": 126.472,
+   "corridas_de_la_vecina": [
+    "1.0x 126.479",
+    "0.8x 126.472",
+    "0.5x 126.404"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     126.479,
+     126.305
+    ],
+    "0.8": [
+     126.472,
+     126.398
+    ],
+    "0.5": [
+     126.503,
+     126.404,
+     126.334
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "t": 137.903,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 137.864",
+    "0.8x 137.903",
+    "0.5x 137.922"
+   ],
+   "vecina_t": 137.968,
+   "corridas_de_la_vecina": [
+    "1.0x 137.969",
+    "0.8x 137.968",
+    "0.5x 137.963"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     137.969,
+     137.864
+    ],
+    "0.8": [
+     137.968,
+     137.903
+    ],
+    "0.5": [
+     137.963,
+     137.922
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "t": 138.289,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "0.8x 138.285",
+    "0.5x 138.289"
+   ],
+   "vecina_t": 138.341,
+   "corridas_de_la_vecina": [
+    "1.0x 138.352",
+    "0.8x 138.341",
+    "0.5x 138.323"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     138.352
+    ],
+    "0.8": [
+     138.341,
+     138.285
+    ],
+    "0.5": [
+     138.323,
+     138.289
+    ]
+   },
+   "origen": "solo las corridas lentas dan las dos notas"
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "t": 143.165,
+   "nota": "F2",
+   "corridas_de_la_sobrante": [
+    "1.0x 143.174",
+    "0.8x 143.165",
+    "0.5x 143.151"
+   ],
+   "vecina_t": 143.239,
+   "corridas_de_la_vecina": [
+    "1.0x 143.243",
+    "0.8x 143.239",
+    "0.5x 143.214"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "0.8",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     143.243,
+     143.174
+    ],
+    "0.8": [
+     143.295,
+     143.239,
+     143.165,
+     143.072
+    ],
+    "0.5": [
+     143.214,
+     143.151
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "t": 151.863,
+   "nota": "D2",
+   "corridas_de_la_sobrante": [
+    "1.0x 151.852",
+    "0.8x 151.928",
+    "0.5x 151.863"
+   ],
+   "vecina_t": 151.77,
+   "corridas_de_la_vecina": [
+    "1.0x 151.770",
+    "0.5x 151.759"
+   ],
+   "corridas_con_las_dos": [
+    "0.5",
+    "1.0"
+   ],
+   "notas_por_corrida_en_la_zona": {
+    "1.0": [
+     151.933,
+     151.852,
+     151.77
+    ],
+    "0.8": [
+     151.928,
+     151.733
+    ],
+    "0.5": [
+     151.933,
+     151.863,
+     151.759,
+     151.677
+    ]
+   },
+   "origen": "detector: la corrida 1.0x ya da las dos notas"
+  }
+ ],
+ "faltantes": [
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 18,
+   "corchea": 5,
+   "t_ref": 26.879,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [],
+    "0.8": [],
+    "0.5": []
+   },
+   "perdida_en": "ninguna corrida"
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 20,
+   "corchea": 3,
+   "t_ref": 29.424,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     29.38
+    ],
+    "0.8": [
+     29.378
+    ],
+    "0.5": [
+     29.374
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    29.378,
+    29.589,
+    38,
+    0.597
+   ]
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 21,
+   "corchea": 3,
+   "t_ref": 30.879,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [],
+    "0.8": [],
+    "0.5": [
+     30.827
+    ]
+   },
+   "perdida_en": "consenso",
+   "grupos": [
+    {
+     "miembros": [
+      "0.5x 30.827"
+     ],
+     "votos": 1
+    }
+   ]
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 21,
+   "corchea": 5,
+   "t_ref": 31.242,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [
+     31.227
+    ],
+    "0.8": [
+     31.209
+    ],
+    "0.5": [
+     31.204
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    31.209,
+    31.39,
+    41,
+    0.661
+   ]
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 22,
+   "corchea": 0,
+   "t_ref": 31.788,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [
+     31.749
+    ],
+    "0.8": [
+     31.804,
+     31.747
+    ],
+    "0.5": [
+     31.744
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    31.747,
+    31.948,
+    41,
+    0.671
+   ]
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 23,
+   "corchea": 5,
+   "t_ref": 34.151,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     34.12
+    ],
+    "0.8": [
+     34.099
+    ],
+    "0.5": [
+     34.103
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    34.103,
+    34.3,
+    38,
+    0.656
+   ]
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 24,
+   "corchea": 2,
+   "t_ref": 35.06,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     35.026
+    ],
+    "0.8": [
+     35.01
+    ],
+    "0.5": [
+     35.044
+    ]
+   },
+   "perdida_en": "tab final",
+   "nota_voces": [
+    35.01,
+    "D2",
+    0.661
+   ],
+   "misma_semicorchea": [
+    [
+     34.935,
+     "D2",
+     0.71
+    ]
+   ]
+  },
+  {
+   "frag": "verso 1 (c. 17-28)",
+   "compas": 27,
+   "corchea": 2,
+   "t_ref": 39.424,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     39.417
+    ],
+    "0.8": [
+     39.387
+    ],
+    "0.5": [
+     39.423,
+     39.389
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    39.387,
+    39.573,
+    38,
+    0.646
+   ]
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "compas": 74,
+   "corchea": 3,
+   "t_ref": 107.97,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [],
+    "0.8": [],
+    "0.5": []
+   },
+   "perdida_en": "ninguna corrida"
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "compas": 75,
+   "corchea": 6,
+   "t_ref": 109.97,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     109.982
+    ],
+    "0.8": [
+     109.92
+    ],
+    "0.5": [
+     110.005,
+     109.93
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    109.93,
+    110.041,
+    38,
+    0.711
+   ]
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "compas": 81,
+   "corchea": 1,
+   "t_ref": 117.788,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [
+     117.743
+    ],
+    "0.8": [
+     117.745
+    ],
+    "0.5": [
+     117.818,
+     117.766,
+     117.72
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    117.743,
+    117.94,
+    41,
+    0.623
+   ]
+  },
+  {
+   "frag": "puente 1 (c. 73-88)",
+   "compas": 88,
+   "corchea": 7,
+   "t_ref": 129.06,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [],
+    "0.8": [],
+    "0.5": [
+     129.041
+    ]
+   },
+   "perdida_en": "consenso",
+   "grupos": [
+    {
+     "miembros": [
+      "0.5x 129.041"
+     ],
+     "votos": 1
+    }
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 93,
+   "corchea": 1,
+   "t_ref": 135.242,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [
+     135.193
+    ],
+    "0.8": [
+     135.2
+    ],
+    "0.5": []
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    135.2,
+    135.45,
+    41,
+    0.676
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 96,
+   "corchea": 5,
+   "t_ref": 140.333,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     140.269
+    ],
+    "0.8": [],
+    "0.5": [
+     140.275
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    140.269,
+    140.469,
+    38,
+    0.639
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 100,
+   "corchea": 2,
+   "t_ref": 145.606,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     145.567
+    ],
+    "0.8": [
+     145.553
+    ],
+    "0.5": [
+     145.573
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    145.567,
+    145.729,
+    38,
+    0.719
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 102,
+   "corchea": 0,
+   "t_ref": 148.151,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [
+     148.099
+    ],
+    "0.8": [
+     148.09
+    ],
+    "0.5": [
+     148.094
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    148.094,
+    148.322,
+    41,
+    0.703
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 102,
+   "corchea": 2,
+   "t_ref": 148.515,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [
+     148.471
+    ],
+    "0.8": [
+     148.499
+    ],
+    "0.5": [
+     148.494
+    ]
+   },
+   "perdida_en": "auditoria",
+   "motivo_auditoria": {
+    "duplicadas": 1
+   },
+   "nota_consenso": [
+    148.494,
+    148.657,
+    41,
+    0.696
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 102,
+   "corchea": 4,
+   "t_ref": 148.879,
+   "nota": "F2",
+   "en_corridas": {
+    "1.0": [],
+    "0.8": [],
+    "0.5": [
+     148.825
+    ]
+   },
+   "perdida_en": "consenso",
+   "grupos": [
+    {
+     "miembros": [
+      "0.5x 148.825"
+     ],
+     "votos": 1
+    }
+   ]
+  },
+  {
+   "frag": "verso 2 (c. 93-104)",
+   "compas": 104,
+   "corchea": 5,
+   "t_ref": 151.97,
+   "nota": "D2",
+   "en_corridas": {
+    "1.0": [
+     151.933
+    ],
+    "0.8": [
+     151.928
+    ],
+    "0.5": [
+     151.933
+    ]
+   },
+   "perdida_en": "tab final",
+   "nota_voces": [
+    151.933,
+    "D2",
+    0.697
+   ],
+   "misma_semicorchea": [
+    [
+     151.863,
+     "D2",
+     0.717
+    ]
+   ]
+  }
+ ],
+ "gsharp2": [
+  {
+   "t": 9.769,
+   "compas": 6,
+   "corchea": 6.9,
+   "cuerda": "D"
+  },
+  {
+   "t": 18.483,
+   "compas": 12,
+   "corchea": 6.82,
+   "cuerda": "D"
+  },
+  {
+   "t": 21.398,
+   "compas": 14,
+   "corchea": 6.86,
+   "cuerda": "D"
+  },
+  {
+   "t": 88.316,
+   "compas": 60,
+   "corchea": 6.9,
+   "cuerda": "D"
+  },
+  {
+   "t": 91.294,
+   "compas": 62,
+   "corchea": 7.29,
+   "cuerda": "D"
+  },
+  {
+   "t": 96.973,
+   "compas": 66,
+   "corchea": 6.52,
+   "cuerda": "D"
+  },
+  {
+   "t": 178.467,
+   "compas": 122,
+   "corchea": 6.74,
+   "cuerda": "D"
+  },
+  {
+   "t": 193.073,
+   "compas": 132,
+   "corchea": 7.07,
+   "cuerda": "D"
+  },
+  {
+   "t": 201.749,
+   "compas": 138,
+   "corchea": 6.78,
+   "cuerda": "D"
+  },
+  {
+   "t": 216.294,
+   "compas": 148,
+   "corchea": 6.78,
+   "cuerda": "D"
+  },
+  {
+   "t": 227.9,
+   "compas": 156,
+   "corchea": 6.62,
+   "cuerda": "D"
+  },
+  {
+   "t": 230.816,
+   "compas": 158,
+   "corchea": 6.66,
+   "cuerda": "D"
+  },
+  {
+   "t": 233.79,
+   "compas": 160,
+   "corchea": 7.01,
+   "cuerda": "D"
+  },
+  {
+   "t": 236.532,
+   "compas": 162,
+   "corchea": 6.09,
+   "cuerda": "D"
+  },
+  {
+   "t": 239.496,
+   "compas": 164,
+   "corchea": 6.4,
+   "cuerda": "D"
+  },
+  {
+   "t": 239.496,
+   "compas": 164,
+   "corchea": 6.4,
+   "cuerda": "D"
+  },
+  {
+   "t": 242.561,
+   "compas": 166,
+   "corchea": 7.25,
+   "cuerda": "D"
+  }
+ ]
+}

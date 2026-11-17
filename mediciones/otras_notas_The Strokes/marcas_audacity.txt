@@ -1,0 +1,10 @@
+27.361	27.511	1 D2 fragmento ataque=no solapa=no other=si amp=0.953
+34.452	34.602	2 D2 fragmento ataque=si solapa=no other=no amp=0.979
+35.558	35.708	3 D2 fragmento ataque=si solapa=no other=no amp=1.033
+40.649	40.799	4 D2 fragmento ataque=si solapa=no other=no amp=1.034
+116.650	116.800	5 D2 fragmento ataque=si solapa=no other=no amp=0.95
+121.128	121.278	6 D2 fragmento ataque=no solapa=no other=no amp=1.039
+121.704	121.854	7 D2 fragmento ataque=no solapa=no other=no amp=0.947
+122.390	122.540	8 D2 fragmento ataque=no solapa=no other=no amp=0.947
+221.968	222.118	9 D2 seccion cuerda D ataque=no solapa=no other=no amp=0.686
+222.056	222.227	10 D2 seccion cuerda D ataque=si solapa=no other=no amp=0.924

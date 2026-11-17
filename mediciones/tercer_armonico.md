@@ -202,3 +202,35 @@ En esos trastes: 33 graves con par; R > T en 33; la regla actual corrige 0.
 | G6 | G18 | -13.9 | -63.8 | si |
 | G7 | G19 | -15.1 | -60.7 | si |
 | G8 | G20 | -17.0 | -58.9 | si |
+
+## Prueba en una cancion real: The Strokes - The Adults Are Talking (2026-11-15)
+
+Resultado: la regla empeora la tablatura. No integrarla en `audit_notes` con este umbral.
+
+Metodo:
+- Audio: `projects/The Strokes - The Adults Are Talking (Official Audio) (Bajo)/stems/bass.mp3` (stem separado de la mezcla).
+- Notas crudas detectadas una sola vez con `detect_consensus` (3 corridas, 1509 notas aceptadas) y las mismas para las dos versiones.
+- Auto-mejora completa (`selfimprove.improve`, 12 intentos) sobre copias de `pipeline.py` y `selfimprove.py`, una con el parche de la regla (`TERCER_ARM_DB = -33.8`, `TERCER_ARM_MAX_GRAVE = 48`) y otra sin el. El repo y `learned_params.json` no se tocaron.
+- La version sin regla reproduce exactamente la corrida de la app (1085 notas, misma auditoria).
+- Referencia: tab oficial publicada (OFFICIAL THE ADULTS ARE TALKING CHORDS & TABS, afinacion E A D G, 165 bpm).
+- CORREGIDO: la primera version de esta seccion leyo toda la tab en la cuerda D. Versos y puente 1 van en la cuerda A (D2, E2, F2). Mapa de cuerdas por compas y alineacion en el tiempo: `otras_notas_The Strokes/informe.md`.
+- Clasificacion por altura con ese mapa y el tiempo alineado (165 bpm), 1 compas de margen en cada borde de seccion; el final con dobles cuerdas queda fuera.
+
+| | sin regla | con regla |
+|---|---|---|
+| auditoria: bajadas por octava | 8 | 588 (de 1505) |
+| auditoria: flojas quitadas | 87 | 380 |
+| auditoria: duplicadas quitadas | 198 | 260 |
+| notas en la tab final | 1089 | 846 |
+| nota y octava como en la tab | 944 | 690 |
+| misma nota, otra octava | 1 | 51 |
+| otra nota | 40 | 30 |
+| fuera de las secciones (bordes, final) | 104 | 75 |
+| puntaje final | 0.8346 | 0.7619 |
+
+Conclusiones:
+- Sin la regla la octava ya sale bien: 1 error de octava en 945 notas de la clase correcta.
+- Con la regla se pierden 254 notas correctas y aparecen 50 errores de octava mas. La regla baja notas que estaban bien y despues la auditoria las borra por flojas.
+- La caida de puntaje (0.073) es unas 3 veces la desviacion tipica entre intentos de La Pesca (0.0234, `ruido_puntaje_la_pesca.txt`). (Corregido: la primera version la comparaba con 0.0017, que es la distancia entre ganador y segundo de La Pesca, no el ruido entre intentos.)
+- El umbral de -33.8 dB salio de notas aisladas de un bajo real limpio; en un stem de cancion la energia en 1.5*f es mucho mayor y la regla se dispara sobre notas correctas. El resultado anterior de La Pesca (`regla_La Pesca (Bajo)/`, 38 bajadas) probablemente tambien eran errores.
+- (Corregido) Las D2 y E2 si estan en la tab (cuerda A). Sin regla quedan 40 notas que no estan (G#2 17, B2 9, F#2 6, A2 5, D2 2, C4 1); ver `otras_notas_The Strokes/informe.md`.
