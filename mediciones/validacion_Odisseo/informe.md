@@ -307,3 +307,28 @@ Suposicion, no medida: en The Strokes la nota corta suele ser el segundo ataque 
 la nota buena, ver su informe) y la siguiente de la misma altura es la corchea real que viene despues;
 unirlas deja el inicio del segundo ataque y se come esa corchea. En Odisseo es al reves (la corta es la
 nota real). Con lo medido no hay un rasgo que diga cual de las dos es la buena.
+
+---
+
+# Estado al cierre de la sesion (2026-11-16)
+
+Hecho hoy (todo en `main`):
+- Exportacion de la tab en texto ASCII (boton "Descargar texto", `render_text`, `docs/notacion_tab.md`).
+  Para verla en la app hay que reiniciar M03.
+- Validacion en Odisseo del umbral de ataque de las negras partidas: no pasa, no se integra.
+- Tab de la app frente a la tab de Odisseo: el audio del proyecto no coincide en altura con la tab en
+  varios tramos (ya en la mezcla); con esta cancion solo se mide el ritmo. El arreglo del consenso
+  generaliza; `min_len` 0.08 cuesta 29-33 ataques reales aqui.
+- Rastreo de las 69 sobrantes fuera de la rejilla: 23 son segundos ataques que quedan porque `min_len`
+  (14) o la auditoria (5) borran la nota real, que Basic Pitch deja corta.
+- Prueba de "unir nota corta con la siguiente": mejora Odisseo, empeora The Strokes: no se integra.
+
+Reglas descartadas por no generalizar entre canciones: tercer armonico, umbral de ataque 2.0, unir
+notas cortas. Las tres se eligieron o funcionaron con una cancion y fallaron con la otra.
+
+Siguiente paso recomendado: conseguir una tercera cancion con tab oficial cuyo audio coincida en altura
+(comprobar unos compases con la energia CQT antes de usarla). Con tres canciones, elegir cualquier
+regla con dos y validarla en la tercera, con el criterio escrito antes de medir.
+Herramientas listas para una cancion nueva: `rastrear_notas.py corridas`, lectura del PDF en
+`lectura_pdf/` (adaptar `NOMBRES` y `CUENTA`), `validar_umbral_ataque.py` (alineacion),
+`medir_tab_referencia.py`, `rastrear_fuera_rejilla.py`.

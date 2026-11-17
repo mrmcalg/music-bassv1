@@ -359,3 +359,6 @@ slide hacia el compas siguiente: Basic Pitch no la da. No hay arreglo propuesto 
 El umbral 2.0 se probo sin cambiarlo en Odisseo - NO, con su tab oficial
 (`../validacion_Odisseo/informe.md`). No pasa: pierde 16/316 notas repetidas reales (5.1 %, limite
 fijado 2 %) y arregla 1 de 3 partidas. No se integra.
+
+Seguimiento (2026-11-16): el trabajo siguio en `../validacion_Odisseo/informe.md` (ver "Estado al
+cierre de la sesion" al final de ese archivo).
