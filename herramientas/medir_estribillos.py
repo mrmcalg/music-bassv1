@@ -13,6 +13,7 @@ otra nota al final (c. 72, 128). Alineacion: la de medir_otras_notas (165 bpm, c
 import json
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -54,6 +55,32 @@ def notas_de(res):
     return sorted(out, key=lambda n: n["s"])
 
 
+def clasificar(emp):
+    """Donde caen sobrantes y faltantes frente al ritmo de la tab."""
+    c = Counter()
+    for d in emp.values():
+        refm = {(e["compas"], e["j"]): e["m"] for e in d["eventos"]}
+        for n in d["sobran"]:
+            x = (n["s"] - T17) / P                   # posicion en corcheas desde el c. 17
+            k = round(x)
+            b, j, off = 17 + k // 8, k % 8, (x - k) * P
+            if abs(off) > mon.TOL:
+                tipo = "sobra: fuera de la rejilla de corcheas"
+            elif (b, j) in refm:
+                tipo = ("sobra: corchea de la tab ya ocupada, misma altura (ataque doble)"
+                        if refm[(b, j)] == n["m"] else "sobra: corchea de la tab, otra altura")
+            elif refm.get((b, j - 1)) == n["m"]:
+                tipo = "sobra: hueco de negra, misma altura que la nota anterior"
+            elif (b, j - 1) in refm:
+                tipo = "sobra: hueco de negra, otra altura"
+            else:
+                tipo = "sobra: otro hueco"
+            c[tipo] += 1
+        for e in d["faltan"]:
+            c[f"falta: corchea {e['j']}"] += 1
+    return c
+
+
 def main(rutas):
     mon.REF_FRAGMENTOS = {k: None for k in FRAG}   # emparejar recorre estas claves
     ev = eventos()
@@ -73,6 +100,8 @@ def main(rutas):
             desfase = " | desfase mediano %+.0f ms" % (1000 * statistics.median(dts)) if dts else ""
             print("   ", frag, r, desfase)
         print("    total", tot)
+        for tipo, v in sorted(clasificar(emp).items(), key=lambda kv: (-kv[1], kv[0])):
+            print("     ", v, tipo)
 
 
 if __name__ == "__main__":

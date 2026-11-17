@@ -278,6 +278,28 @@ Conclusiones (medido):
 - El arreglo con `min_len` 0.08 mejora a la app en las cuatro columnas tambien en cuerda D.
 - `min_len` 0.08 tiene un coste: con arreglo pierde 5 notas reales de 174 (faltan 20 -> 25) y quita
   19 sobrantes (58 -> 39).
-- Los estribillos encajan peor que los versos en todas las variantes (39-58 sobrantes, casi todas de una
-  altura de la tab). Puede ser que el bajo toque notas que la tab no escribe en los huecos de negra;
-  no se ha medido.
+- Los estribillos encajan peor que los versos en todas las variantes (39-58 sobrantes).
+
+## Donde caen sobrantes y faltantes en los estribillos (medido)
+
+Misma herramienta. Cada sobrante se coloca en la rejilla de corcheas alineada; "hueco de negra" es la
+corchea que la tab deja vacia porque la nota anterior es una negra. La tab es la verdad: lo que no
+esta en ella es error.
+
+| caso | app (`project.json`) | arreglo + 0.08 |
+|---|---|---|
+| sobra: hueco de negra, misma altura que la nota anterior | 17 | 19 |
+| sobra: fuera de la rejilla (> 70 ms de toda corchea) | 16 | 13 |
+| sobra: corchea ya ocupada, misma altura (ataque doble) | 16 | 6 |
+| sobra: corchea de la tab, otra altura | 5 | 1 |
+| falta: corchea 7 (ultima del compas, donde empieza el slide) | 7 | 10 |
+| falta: corchea 3 | 10 | 6 |
+| falta: resto de corcheas | 14 | 9 |
+
+Conclusiones (medido):
+- El arreglo + 0.08 quita casi todos los ataques dobles (16 -> 6), el fallo de los versos.
+- El fallo principal que queda en cuerda D es otro: la negra de la tab sale partida en dos ataques de
+  la misma altura (19 de 39 sobrantes). En los versos no se ve porque alli todo son corcheas seguidas.
+- Segundo foco: faltantes en la corchea 7, junto a los slides de final de compas (10).
+- No se sabe aun en que etapa nace la negra partida (detector, consenso o auditoria); es el siguiente
+  rastreo.
