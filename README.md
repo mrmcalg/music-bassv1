@@ -217,7 +217,8 @@ En n8n: el formulario tiene los desplegables `auto_mejora` y `consenso` (si/no, 
 
 ## Auto-mejora
 Casilla `auto_improve` (también en la API). La app sintetiza la tab como un bajo virtual, la compara con
-el stem original y busca parámetros que suban el puntaje (0–1): tempo ×½/×2, `clean`, `min_amp`,
+el stem original y busca parámetros que suban el puntaje (0–1): tempo (los dos mejores tempos de la
+rejilla, fijada una vez por canción, y ×½/×2 si no pierde notas por choque de huecos), `clean`, `min_amp`,
 `min_len`, `merge_window`, `simul_min_rel` y, con consenso, `consensus_tol` y `consensus_votes`
 (máx. 18 intentos, reutilizando las notas crudas de Basic Pitch; el consenso solo repite la votación).
 - Puntaje = onsets F1 (0.35) + chroma (0.35) + CQT (0.15) + envolvente (0.15).
@@ -258,9 +259,10 @@ basta borrar la carpeta. `iniciar.bat` también instala `setuptools<81`: con uno
 - No muestra duraciones, solo la posición de cada nota en el compás.
 - Errores de octava y notas falsas son esperables; por eso la edición manual.
 - Si el BPM detectado es incorrecto (mitad o doble), escríbelo a mano.
-- El BPM detectado puede errar ~1 % y la rejilla tiene paso fijo: a lo largo de la canción las notas
-  se van corriendo de hueco (suenan bien, pero quedan en otro tiempo del compás). En Odisseo, 161.5 en
-  vez de 160 corre la tab 17 semicorcheas al final. Si conoces el BPM exacto, escríbelo a mano.
+- La rejilla tiene paso fijo (un solo tempo). El tempo de `beat_track` se afina con los ataques
+  detectados para que las notas no se vayan corriendo de hueco a lo largo de la canción. Si el tempo
+  cambia durante la canción (grabación en vivo), la rejilla solo puede seguir uno. Compases impares,
+  cambios de compás y tresillos tampoco están resueltos: ver `MEJORAS_FUTURAS.md`.
 - El compás 1 empieza en la primera nota detectada, no en el tiempo fuerte real: usa los
   botones de alineación si hace falta.
 - El audio original solo suena si el navegador soporta el formato subido.

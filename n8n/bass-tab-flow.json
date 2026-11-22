@@ -4,7 +4,7 @@
     {
       "parameters": {
         "formTitle": "Bajo de YouTube a tablatura",
-        "formDescription": "Pega el link: se extrae el audio, se aisla el bajo y se genera la tablatura.",
+        "formDescription": "Pega el link: se extrae el audio, se aisla el bajo y se genera la tablatura. AVISO: solo esta probado con grabaciones de estudio en 4/4 y con tempo estable. En vivo, o con cambios de tempo o de compas (p. ej. math rock), las notas salen en su momento pero pueden quedar en el compas o el tiempo equivocado.",
         "formFields": {
           "values": [
             {

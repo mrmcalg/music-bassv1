@@ -5,7 +5,7 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 
 ## Comandos
 
-- Tests (unos 5 s, 25 tests): `.venv/Scripts/python.exe -m pytest tests -q`
+- Tests (unos 15 s, 33 tests): `.venv/Scripts/python.exe -m pytest tests -q`
   - pytest no está en `requirements.txt`: `.venv/Scripts/python.exe -m pip install pytest`
 - Evaluar a ciegas contra la tab oficial de Odisseo (unos 3 min, solo mide, no cambia nada):
   ```
@@ -17,6 +17,13 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
     configuración da tabs distintas en cada corrida. El stem sí es determinista.
   - Métricas: `coinciden`, `faltan`, `sobran` (por tiempo real de cada nota) y `rejilla` (si cada nota
     cae en su hueco del compás: `deriva` y `misma_posicion_pct`).
+  - The Strokes (segunda canción): el mismo comando con
+    `"projects/The Strokes - The Adults Are Talking (Official Audio) (Bajo)/stems/bass.mp3"`,
+    `"mediciones/otras_notas_The Strokes/referencia.json"` y `--excluir Strokes`.
+- Leer una tab oficial de Ultimate Guitar (PDF) a `referencia.json` (unos 10 s, sin nada a mano):
+  `.venv/Scripts/python.exe herramientas/leer_tab_ug.py <tab.pdf> <salida.json>`. Lo que no sabe leer
+  sale en "avisos". Usa el banco de plantillas `herramientas/ug_plantillas.npz`. Reemplaza a
+  `mediciones/validacion_Odisseo/lectura_pdf/` (etiquetas y compases a mano, solo para Odisseo).
 - `herramientas/medir_tab_referencia.py` reutiliza `corridas.json` y los parámetros de `project.json`
   guardados: no sirve para evaluar cambios, solo para el informe que lo generó.
 
@@ -27,9 +34,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - El puntaje solo ve altura y tiempo de cada nota. No ve cuerda ni traste (por eso `legato_ratio` no se
   busca), ni si la rejilla se corre, ni las notas que se pierden al compartir hueco (premia el medio
   tempo si la rejilla es exacta: ver 002 y 003 en `mediciones/bucle/registro.md`).
-- Problema abierto: el tempo de `beat_track` tiene un error de ~1 % y la rejilla es de paso fijo, así
-  que la tab se corre a lo largo de la canción (Odisseo: `deriva` 17 semicorcheas). Intentos y
-  aprendizajes en `mediciones/bucle/registro.md` (002, 003).
+- El tempo de la rejilla se fija una vez por canción (`pipeline.tempo_peaks` sobre los ataques) y no
+  en cada intento: recalcularlo por intento hacía saltar el tempo con los parámetros (una canción
+  puede encajar casi igual en dos tempos cercanos). Historia en `mediciones/bucle/registro.md` (002-004).
 - La altura de la tab de Odisseo no es fiable en varios tramos (ver `mediciones/validacion_Odisseo/informe.md`).
   Las métricas fiables son las de ritmo: `faltan` y `sobran`.
 - Nada específico de una canción en el código: ni constantes elegidas mirando una tab, ni casos
@@ -41,4 +48,6 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 
 ## Bucle de mejora
 
-Protocolo en `LOOP.md`. Estado y resultados en `mediciones/bucle/registro.md`.
+Protocolo en `LOOP.md`. Estado y resultados en `mediciones/bucle/registro.md`; dónde quedamos y el
+siguiente paso, al final de ese archivo ("Estado al cierre de la sesión"). Pendientes largos en
+`MEJORAS_FUTURAS.md`.

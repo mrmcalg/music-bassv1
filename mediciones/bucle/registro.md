@@ -9,6 +9,7 @@ con `--excluir Odisseo` (ver `CLAUDE.md`).
 | 001 | 2026-11-21 | constantes fijas para todas las canciones | 912 | 481 | 96 | 214 | 105 | 105 | conservado |
 | 002 | 2026-11-21 | rejilla corrida (tempo 0.9 % alto) | 852 | 463 | 91 | 202 | 140 | 79 | descartado |
 | 003 | 2026-11-21 | medio tempo pierde notas | 921 | 461 | 115 | 220 | 100 | 108 | descartado |
+| 004 | 2026-11-21 | tempo recalculado en cada intento | 913 | 484 | 96 | 217 | 99 | 98 | conservado |
 
 ## Línea base (000)
 
@@ -87,3 +88,83 @@ con `--excluir Odisseo` (ver `CLAUDE.md`).
   `rejilla` del evaluador.
 - Queda abierto: la rejilla de 001 se corre (`deriva` 17). Si se retoma, partir de 003: la regla
   funciona; falta entender por qué la búsqueda pasa a `clean` normal y pierde 20 `coinciden` de octava.
+
+### Investigación de 003 (2026-11-21)
+
+- Causa: el afinado del tempo se recalculaba en cada intento con las notas de ese intento, y Odisseo
+  encaja casi igual en dos tempos (160.0 y ~160.65; el evaluador ve el mismo segundo pico en todas las
+  corridas). En 16 de 17 intentos salió 160.0; solo con `clean` suave salió 160.7 (`deriva` 7). Con esa
+  rejilla `onset_f1` bajó (0.8186 -> 0.8029), suave puntuó 0.8121 < normal 0.8137 y ganó normal, que
+  corrige más octavas en la auditoría (26 vs 11): `otra_octava` 99 -> 119.
+- Prueba: con el tempo fijado a 160.0, suave puntúa 0.8155 > normal 0.8137 (`coinciden` 493). Con 160.0
+  los dos puntúan más que con 160.7: el puntaje sí distingue el tempo bueno.
+- Scripts de diagnóstico fuera del repo (scratchpad de la sesión).
+
+### 004: un tempo por canción, elegido por el puntaje entre los dos mejores picos (2026-11-21)
+
+- Hipótesis: si la rejilla se calcula una vez por canción (no por intento) y el puntaje elige entre los
+  dos mejores picos de tempo, el tempo deja de saltar con los parámetros y la búsqueda elige `clean`
+  por su mérito. Se mantiene la regla de 003 contra el medio tempo.
+- Criterio (el de 003, fijado antes de medir): `deriva` entre -2 y 2, `misma_posicion_pct` >= 50,
+  `coinciden` >= 481 y `faltan + sobran` <= 210.
+- Resultado (`004.json`): cumple. `deriva` 0, `misma_posicion_pct` 87.6, `coinciden` 484,
+  `faltan + sobran` 197 (99 + 98). Conservado.
+  - Tempos candidatos de la rejilla: 160.0 y 160.68; el puntaje se quedó con 160.0. El medio tempo se
+    descartó por la regla de 003. 3 notas perdidas por choque de huecos.
+  - La búsqueda volvió a elegir `clean` suave, `merge_window` 0.06 y `consensus_tol` 0.05 (como 001),
+    ahora con `simul_min_rel` 0.7. `otra_octava` 96, igual que 001.
+  - App: 107 s.
+- 32 tests pasan.
+
+## Segunda canción: The Strokes (2026-11-21)
+
+- Referencia nueva: `../otras_notas_The Strokes/referencia.json`, leída del PDF oficial con
+  `herramientas/leer_tab_ug.py` (197 compases, 1106 ataques, 25 posiciones con dobles cuerdas, 40 slides).
+  El silencio de 2 compases del inicio cuenta como 1: la numeración queda corrida en 1 (la alineación lo
+  absorbe). Comprobado contra el informe: intro en la cuerda D (F2 G2 A#2 C3), verso en la A (F2 D2 E2).
+- El lector, con el PDF de Odisseo, da los mismos 1024 ataques que la referencia revisada a ojo
+  (`tests/test_leer_tab_ug.py`).
+- Línea base de The Strokes con el código de 004 (`../ciegas/strokes_stem.json`, `--excluir Strokes`):
+
+| canción | notas | coinciden | otra octava | otra nota | faltan | sobran | deriva | misma posición |
+|---|---|---|---|---|---|---|---|---|
+| The Strokes | 1074 | 884 | 0 | 30 | 192 | 160 | 0 | 90.8 % |
+
+  - `sobran` 160: nota partida en una ligadura 65, fuera de la rejilla 45, ligadura otra altura 23,
+    ataque doble 23, silencio 4. `faltan` 192, todas corcheas.
+  - Las iteraciones siguientes deben medir las dos canciones.
+
+---
+
+# Estado al cierre de la sesión (2026-11-21)
+
+Hecho (todo con criterio fijado antes de medir y evaluación a ciegas):
+- Evaluación a ciegas (`herramientas/evaluar_a_ciegas.py`): la app corre de cero, sin la canción en
+  `learned_params`, y solo después se mide contra la tab oficial. Métrica `rejilla` (deriva y % de notas
+  en su hueco del compás).
+- 001: la auto-mejora busca también `consensus_tol`, `consensus_votes`, `merge_window`, `simul_min_rel`;
+  `legato_ratio` sale (el puntaje no lo ve). `prior_params`: un voto por canción.
+- 002 y 003 (afinado del tempo) descartados; la investigación de 003 mostró que el tempo se recalculaba
+  en cada intento. 004 conservado: un tempo por canción, el puntaje elige entre los dos mejores picos,
+  regla contra el medio tempo. Odisseo: deriva 17 -> 0, `coinciden` 481 -> 484, `faltan + sobran` 210 -> 197.
+- Lector de tabs oficiales de Ultimate Guitar (`herramientas/leer_tab_ug.py`), sin nada a mano. Odisseo:
+  1024/1024 ataques iguales a la referencia revisada. The Strokes: referencia completa nueva (segunda
+  canción del evaluador).
+- Aviso en el formulario de n8n (solo probado en grabaciones de estudio en 4/4 y tempo estable; hay que
+  reimportar el JSON en n8n para verlo). Pendientes largos en `../../MEJORAS_FUTURAS.md`.
+
+Líneas base actuales (código de 004, stem de n8n, `--excluir` la canción):
+
+| canción | coinciden | otra octava | otra nota | faltan | sobran | deriva | misma posición |
+|---|---|---|---|---|---|---|---|
+| Odisseo (`004.json`) | 484 | 96 | 217 | 99 | 98 | 0 | 87.6 % |
+| The Strokes (`../ciegas/strokes_stem.json`) | 884 | 0 | 30 | 192 | 160 | 0 | 90.8 % |
+
+Donde quedamos / siguiente paso:
+1. Toda iteración nueva se mide en las dos canciones; se conserva solo si no empeora ninguna.
+2. Candidato con más peso en The Strokes: 65 `sobran` son notas partidas dentro de una ligadura (la
+   negra partida ya conocida; la regla del umbral de ataque no generalizó a Odisseo).
+3. Evaluador: comparar también la segunda voz (dobles cuerdas, The Strokes c.172-198) y la digitación
+   (cuerda/traste; las dos referencias la traen).
+4. Hammer-on / pull-off: el lector ya los lee, pero ninguna de las dos tabs los tiene; hace falta una tab
+   oficial con h/p para medirlos.
