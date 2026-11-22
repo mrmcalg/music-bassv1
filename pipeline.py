@@ -394,29 +394,85 @@ def audit_notes(y, sr, notes, level="normal"):
 
 
 # ---------------------------------------------------------------- 3. ritmo
-def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None):
+TEMPO_SPAN = 0.03        # el afinado busca a +-3 % del tempo de beat_track
+TEMPO_RES = 0.01         # bpm: con ~200 s de cancion, 0.01 bpm desplaza menos de 0.1 semicorchea
+TEMPO_MIN_NOTES = 32
+
+
+def tempo_peaks(onsets, est, span=TEMPO_SPAN, res=TEMPO_RES, n=2):
+    """Los n tempos (a +-span del estimado) que dejan los ataques mas pegados a una rejilla de
+    semicorcheas de paso fijo, de mejor a peor: [(bpm, fase, coherencia)].
+
+    beat_track da un tempo aproximado; con paso fijo, un error del 1 % corre la rejilla mas de un
+    compas en una cancion entera aunque cada nota quede bien en el tiempo. Coherencia de fase: cada
+    ataque es un angulo 2*pi*t/paso; con la rejilla buena los angulos coinciden. Una cancion puede
+    encajar casi igual en dos tempos cercanos (un tramo algo mas rapido): por eso devuelve varios
+    picos y la auto-mejora elige con su puntaje. Dos picos se separan al menos 3 veces la resolucion
+    de la cancion (15/duracion bpm: la diferencia de tempo que corre la rejilla una semicorchea).
+    fase: un instante (s) sobre una linea de la rejilla. Sin bastantes ataques devuelve []."""
+    onsets = np.asarray(onsets, dtype=float)
+    if len(onsets) < TEMPO_MIN_NOTES or not est > 0:
+        return []
+    cands = np.arange(est * (1 - span), est * (1 + span) + res, res)
+    steps = 60.0 / cands / 4.0
+    f = np.exp(2j * np.pi * onsets[None, :] / steps[:, None]).mean(axis=1)
+    r = np.abs(f)
+    sep = 3 * 15.0 / max(float(onsets.max() - onsets.min()), 1.0)
+    picos = []
+    for i in np.argsort(-r):
+        if 0 < i < len(r) - 1 and (r[i] < r[i - 1] or r[i] < r[i + 1]):
+            continue                                       # no es un maximo local
+        if any(abs(cands[i] - p[0]) < sep for p in picos):
+            continue
+        picos.append((float(cands[i]), float((np.angle(f[i]) / (2 * np.pi)) % 1.0 * steps[i]), float(r[i])))
+        if len(picos) == n:
+            break
+    return picos
+
+
+def refine_tempo(onsets, est, span=TEMPO_SPAN, res=TEMPO_RES):
+    """El mejor pico de tempo_peaks: (bpm, fase). Sin bastantes ataques, (est, None)."""
+    picos = tempo_peaks(onsets, est, span, res, n=1)
+    return (picos[0][0], picos[0][1]) if picos else (float(est), None)
+
+
+def beat_tempo(y, sr, start_bpm=120.0, beat_cache=None):
+    """librosa.beat.beat_track (tempo, golpes en s), con cache {bpm inicial: resultado} para el MISMO audio."""
+    import librosa
+    if beat_cache is not None and start_bpm in beat_cache:
+        return beat_cache[start_bpm]
+    out = librosa.beat.beat_track(y=y, sr=sr, start_bpm=start_bpm, units="time")
+    if beat_cache is not None:
+        beat_cache[start_bpm] = out
+    return out
+
+
+def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None, grid=None):
     """Asigna cada nota a una rejilla de semicorcheas.
 
     Devuelve (bpm, {slot: nota}, t0, step): t0 es el instante (s) del hueco 0 y
     step la duración (s) de una semicorchea, así que el hueco n suena en t0 + n*step.
     beat_cache: dict opcional {bpm inicial: (tempo, beats)} para no repetir beat_track
     sobre el MISMO audio (lo usa la auto-mejora, que llama aqui una vez por intento).
+    Tempo: bpm manual tal cual; si no, grid=(bpm, fase) dado (la auto-mejora lo fija una vez por
+    cancion); si no, el de beat_track afinado con estas notas (refine_tempo).
     """
-    import librosa
-
     if y is None:
         y, sr = load_mono(wav)
     start_bpm = bpm or 120.0
-    if beat_cache is not None and start_bpm in beat_cache:
-        tempo, beats = beat_cache[start_bpm]
-    else:
-        tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=start_bpm, units="time")
-        if beat_cache is not None:
-            beat_cache[start_bpm] = (tempo, beats)
+    tempo, beats = beat_tempo(y, sr, start_bpm, beat_cache)
     est = float(bpm) if bpm else float(np.atleast_1d(tempo)[0])
     if not est > 0:  # beat_track puede devolver 0 en audio casi sin golpes
         est = 120.0
     first = float(beats[0]) if len(beats) else notes[0][0]
+    if not bpm:
+        fino, fase = grid if grid else refine_tempo([n[0] for n in notes], est)
+        if fase is not None:
+            if fino != est:
+                log.info("Tempo de la rejilla: %.2f bpm (beat_track: %.2f)", fino, est)
+            est = fino
+            paso = 60.0 / est / 4.0
+            first = fase + round((first - fase) / paso) * paso   # linea de la rejilla junto al primer golpe
     step = 60.0 / est / 4.0
 
     raw, extra = {}, {}
@@ -439,6 +495,11 @@ def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None):
     t0 = first + offset * step
     return (est, {k - offset: v for k, v in raw.items()},
             {k - offset: v for k, v in extra.items() if k in raw}, t0, step)
+
+
+def grid_losses(notes, slots, extras) -> int:
+    """Notas que quantize descarto porque otra mas fuerte ocupaba su hueco (ni nota ni doble cuerda)."""
+    return len(notes) - len(slots) - len(extras)
 
 
 # ---------------------------------------------------------------- 4. trastes
@@ -652,7 +713,7 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
 
 def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legato_ratio=None,
                  min_len=0.0, on_stage=lambda _t: None, t_start=None, beat_cache=None,
-                 simul_min_rel=SIMUL_MIN_REL, merge_window=MERGE_WINDOW):
+                 simul_min_rel=SIMUL_MIN_REL, merge_window=MERGE_WINDOW, grid=None):
     """Todo lo que va despues de Basic Pitch. Es barato: el bucle de auto-mejora lo repite
     con otros parametros sin volver a detectar notas."""
     def stage(name):
@@ -676,7 +737,7 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
         raise RuntimeError("No se detectaron notas en el stem de bajo.")
 
     stage("Ajustando al ritmo")
-    est, slots, extras, t0_grid, step = quantize(bass, notes, bpm, y=y, sr=sr, beat_cache=beat_cache)
+    est, slots, extras, t0_grid, step = quantize(bass, notes, bpm, y=y, sr=sr, beat_cache=beat_cache, grid=grid)
     log.info("BPM usado: %.2f, notas en rejilla: %d, hueco 0 en %.3f s, semicorchea %.4f s",
              est, len(slots), t0_grid, step)
 
@@ -699,6 +760,7 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
         "extras": extra_pos,
         "arts": arts,
         "audit": audit,
+        "perdidas_rejilla": grid_losses(notes, slots, extras),   # notas que no cupieron en su hueco
     }
 
 
