@@ -55,3 +55,10 @@ def test_no_borra_ninguna_nota():
     out, stats = pipeline.consensus_notes(tres_corridas(notas))
     assert len(out) == len(notas) == stats["aceptadas"]
     assert [n[0] for n in out] == [n[0] for n in sorted(notas)]
+
+
+def test_to_voices_simul_min_rel_controls_second_voice():
+    """La segunda voz entra solo si suena al menos simul_min_rel veces la primera."""
+    notas = [(1.0, 1.5, 40, 1.0), (1.0, 1.5, 45, 0.4)]   # 45 - 40 = 5: no es armonico
+    assert len(pipeline.to_voices(notas, min_amp=0.1)) == 1                       # 0.4 < 0.5 (defecto)
+    assert len(pipeline.to_voices(notas, min_amp=0.1, simul_min_rel=0.35)) == 2

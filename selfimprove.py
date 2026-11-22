@@ -22,14 +22,24 @@ SR = 22050
 LEARNED_FILE = Path(__file__).parent / "learned_params.json"
 _LOCK = threading.Lock()
 
-BASE_PARAMS = {"clean": "normal", "bpm": None, "min_amp": 0.25, "legato_ratio": 1.3, "min_len": 0.0}
-# Valores a probar por parametro (busqueda coordenada a coordenada).
+BASE_PARAMS = {"clean": "normal", "bpm": None, "min_amp": 0.25, "legato_ratio": 1.3, "min_len": 0.0,
+               "consensus_tol": pipeline.CONSENSUS_TOL, "consensus_votes": pipeline.CONSENSUS_MIN_VOTES,
+               "merge_window": pipeline.MERGE_WINDOW, "simul_min_rel": pipeline.SIMUL_MIN_REL}
+# Valores a probar por parametro (busqueda coordenada a coordenada, en este orden: primero lo que
+# va antes en el pipeline). Cada lista es el valor por defecto y uno a cada lado: no salen de una
+# cancion concreta.
+# Solo entra lo que el puntaje puede ver: la sintesis usa altura y tiempo de cada nota. Por eso
+# legato_ratio no se busca: solo cambia cuerda y traste (ligados), nunca la altura ni el tiempo.
 SEARCH = {
+    "consensus_tol": [0.05, 0.08, 0.11],     # solo con consenso (necesita las corridas)
+    "consensus_votes": [2, 3],               # solo con consenso
     "clean": ["suave", "normal", "agresiva"],
     "min_amp": [0.15, 0.25, 0.4],
     "min_len": [0.0, 0.08, 0.12],
-    "legato_ratio": [1.15, 1.3, 1.5],
+    "merge_window": [0.03, 0.04, 0.06],
+    "simul_min_rel": [0.35, 0.5, 0.7],
 }
+CONSENSUS_KEYS = ("consensus_tol", "consensus_votes")
 WEIGHTS = {"onset_f1": 0.35, "chroma": 0.35, "cqt": 0.15, "envelope": 0.15}
 
 
@@ -193,39 +203,64 @@ def save_learned(entry, keep=200):
 
 
 def prior_params(history=None, top=20):
-    """Parametros de partida: mediana (o moda) de los mejores intentos pasados."""
+    """Parametros de partida: mediana (o moda) del mejor intento de cada una de las `top`
+    canciones mas recientes.
+
+    El puntaje solo compara intentos de la MISMA cancion: por eso cada cancion aporta un voto
+    (su mejor intento) y las canciones no se ordenan entre si por puntaje. Una entrada sin
+    titulo cuenta como una cancion aparte."""
     history = load_learned() if history is None else history
-    rows = [h for h in history if h.get("params") and h.get("score") is not None][-top * 2:]
+    best, last_seen = {}, {}
+    for i, h in enumerate(history):
+        if not h.get("params") or h.get("score") is None:
+            continue
+        key = h.get("title") or f"#{i}"
+        last_seen[key] = i
+        if key not in best or h["score"] > best[key]["score"]:
+            best[key] = h
+    rows = [best[k] for k in sorted(best, key=last_seen.get)][-top:]
     if len(rows) < 3:
         return dict(BASE_PARAMS)
-    rows = sorted(rows, key=lambda h: h["score"], reverse=True)[:max(3, len(rows) // 2)]
     out = dict(BASE_PARAMS)
-    for key in ("min_amp", "legato_ratio", "min_len"):
+    for key in ("min_amp", "legato_ratio", "min_len", "consensus_tol", "merge_window", "simul_min_rel"):
         vals = [h["params"][key] for h in rows if h["params"].get(key) is not None]
         if vals:
             out[key] = round(float(median(vals)), 3)
-    cleans = [h["params"].get("clean") for h in rows if h["params"].get("clean")]
-    if cleans:
-        out["clean"] = max(set(cleans), key=cleans.count)
+    for key in ("clean", "consensus_votes"):          # valores discretos: la moda
+        vals = [h["params"].get(key) for h in rows if h["params"].get(key) is not None]
+        if vals:
+            out[key] = max(set(vals), key=vals.count)
     return out
 
 
 # ------------------------------------------------------------ bucle de mejora
-def improve(bass, raw, y, sr, bpm=None, title="", max_evals=14, on_stage=lambda _t: None):
+def improve(bass, raw, y, sr, bpm=None, title="", max_evals=18, on_stage=lambda _t: None, runs=None):
     """Busca parametros que suban el puntaje. Devuelve (result, info).
 
     Reutiliza las notas crudas de Basic Pitch (lo caro): solo repite auditoria,
     rejilla y digitacion. Si bpm es None prueba tambien x1/2 y x2 del tempo estimado.
+    runs: corridas de pipeline.detect_consensus(return_runs=True). Con ellas tambien prueba otra
+    tolerancia y minimo de votos del consenso (repite solo la votacion). Sin ellas, raw se usa tal cual.
     """
     history = []
     ref = None                       # rasgos del original: se calculan en el primer intento y se reutilizan
     beat_cache = {}                  # beat_track por bpm inicial: mismo audio en todos los intentos
+    vote_cache = {}                  # (tol, votos) -> notas del consenso
+
+    def raw_for(params):
+        key = (params["consensus_tol"], params["consensus_votes"])
+        if runs is None or key == (pipeline.CONSENSUS_TOL, pipeline.CONSENSUS_MIN_VOTES):
+            return raw
+        if key not in vote_cache:
+            vote_cache[key] = pipeline.consensus_notes(runs, min_votes=key[1], tol=key[0])[0]
+        return vote_cache[key]
 
     def run(params):
         nonlocal ref
-        res = pipeline.build_result(bass, raw, y, sr, bpm=params["bpm"], clean=params["clean"],
+        res = pipeline.build_result(bass, raw_for(params), y, sr, bpm=params["bpm"], clean=params["clean"],
                                     min_amp=params["min_amp"], legato_ratio=params["legato_ratio"],
-                                    min_len=params["min_len"], beat_cache=beat_cache)
+                                    min_len=params["min_len"], beat_cache=beat_cache,
+                                    merge_window=params["merge_window"], simul_min_rel=params["simul_min_rel"])
         if ref is None:
             ref = reference_features(y, sr)
         total, parts = score_result(res, y, sr, ref=ref)
@@ -235,6 +270,8 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=14, on_stage=lambda 
 
     start = prior_params()
     start["bpm"] = bpm
+    if runs is None:                 # sin corridas no se puede repetir la votacion
+        start["consensus_tol"], start["consensus_votes"] = pipeline.CONSENSUS_TOL, pipeline.CONSENSUS_MIN_VOTES
     on_stage("Auto-mejora: puntaje inicial")
     best_params = dict(start)
     best_res, best_score, best_parts = run(best_params)
@@ -263,8 +300,12 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=14, on_stage=lambda 
             if 40 <= cand_bpm <= 240:
                 try_candidate("bpm", round(cand_bpm, 2))
     for key, values in SEARCH.items():
+        if key in CONSENSUS_KEYS and runs is None:
+            continue
         on_stage(f"Auto-mejora: ajustando {key}")
         for v in values:
+            if key == "consensus_votes" and v > len(runs):
+                continue
             try_candidate(key, v)
 
     info = {

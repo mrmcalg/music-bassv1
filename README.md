@@ -218,12 +218,16 @@ En n8n: el formulario tiene los desplegables `auto_mejora` y `consenso` (si/no, 
 ## Auto-mejora
 Casilla `auto_improve` (también en la API). La app sintetiza la tab como un bajo virtual, la compara con
 el stem original y busca parámetros que suban el puntaje (0–1): tempo ×½/×2, `clean`, `min_amp`,
-`min_len`, `legato_ratio` (máx. 14 intentos, reutilizando las notas crudas de Basic Pitch).
+`min_len`, `merge_window`, `simul_min_rel` y, con consenso, `consensus_tol` y `consensus_votes`
+(máx. 18 intentos, reutilizando las notas crudas de Basic Pitch; el consenso solo repite la votación).
 - Puntaje = onsets F1 (0.35) + chroma (0.35) + CQT (0.15) + envolvente (0.15).
 - **No es verdad de terreno**: no hay partitura de referencia. Sirve para comparar intentos de la
   misma canción, no para decir que la tab es correcta.
-- Los mejores parámetros se guardan en `learned_params.json` (últimos 200) y la mediana de los
-  mejores sirve de punto de partida para canciones nuevas.
+- Solo se buscan parámetros que el puntaje puede ver (altura y tiempo de las notas). `legato_ratio`
+  no se busca: solo cambia cuerda y traste.
+- Los mejores parámetros se guardan en `learned_params.json` (últimos 200). Punto de partida para
+  canciones nuevas: la mediana del mejor intento de cada canción (un voto por canción).
+- Evaluación a ciegas contra una tab oficial: `herramientas/evaluar_a_ciegas.py` (ver su docstring).
 - Tests: `python -m pytest tests -q` (tab conocida → audio sintético → el puntaje debe premiar la correcta).
 
 ## ¿Estoy viendo la versión nueva?
@@ -254,6 +258,9 @@ basta borrar la carpeta. `iniciar.bat` también instala `setuptools<81`: con uno
 - No muestra duraciones, solo la posición de cada nota en el compás.
 - Errores de octava y notas falsas son esperables; por eso la edición manual.
 - Si el BPM detectado es incorrecto (mitad o doble), escríbelo a mano.
+- El BPM detectado puede errar ~1 % y la rejilla tiene paso fijo: a lo largo de la canción las notas
+  se van corriendo de hueco (suenan bien, pero quedan en otro tiempo del compás). En Odisseo, 161.5 en
+  vez de 160 corre la tab 17 semicorcheas al final. Si conoces el BPM exacto, escríbelo a mano.
 - El compás 1 empieza en la primera nota detectada, no en el tiempo fuerte real: usa los
   botones de alineación si hace falta.
 - El audio original solo suena si el navegador soporta el formato subido.

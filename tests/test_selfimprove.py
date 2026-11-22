@@ -79,6 +79,17 @@ def test_prior_params_follow_best_runs():
     assert p["clean"] == "suave" and p["min_amp"] == 0.15
 
 
+def test_prior_params_one_vote_per_song():
+    """El puntaje no se compara entre canciones: una cancion facil repetida no debe dominar.
+    Cada cancion aporta solo su mejor intento."""
+    facil = [{"title": "facil", "params": {"clean": "agresiva", "min_amp": 0.4, "legato_ratio": 1.15,
+                                           "min_len": 0.0}, "score": 0.9 + i / 100} for i in range(3)]
+    otras = [{"title": t, "params": {"clean": "suave", "min_amp": 0.15, "legato_ratio": 1.5,
+                                     "min_len": 0.08}, "score": 0.6} for t in ("a", "b", "c")]
+    p = si.prior_params(history=facil + otras)
+    assert p["clean"] == "suave" and p["min_amp"] == 0.15
+
+
 def test_consensus_keeps_only_notes_with_two_votes():
     r1 = [(0.0, 0.3, 40, 0.9), (1.0, 1.3, 43, 0.9), (2.0, 2.2, 47, 0.8)]
     r2 = [(0.03, 0.3, 40, 0.8), (1.02, 1.3, 43, 0.9), (2.5, 2.6, 50, 0.7)]

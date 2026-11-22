@@ -157,8 +157,16 @@ def consensus_notes(runs, min_votes=CONSENSUS_MIN_VOTES, tol=CONSENSUS_TOL):
     return out, stats
 
 
-def detect_consensus(bass: Path, workdir: Path, on_stage=lambda _t: None):
-    """Basic Pitch a varias velocidades + votacion. Devuelve (notas, estadisticas)."""
+def detect_consensus(bass: Path, workdir: Path, on_stage=lambda _t: None, return_runs=False):
+    """Basic Pitch a varias velocidades + votacion. Devuelve (notas, estadisticas).
+
+    return_runs=True devuelve (notas, estadisticas, corridas): la auto-mejora repite la votacion
+    (barata) con otra tolerancia o minimo de votos sin repetir Basic Pitch (caro)."""
+    notes, stats, runs = _detect_consensus(bass, workdir, on_stage)
+    return (notes, stats, runs) if return_runs else (notes, stats)
+
+
+def _detect_consensus(bass: Path, workdir: Path, on_stage):
     runs = []
     for speed in CONSENSUS_SPEEDS:
         on_stage(f"Consenso: detectando notas a {speed:g}x")
@@ -170,17 +178,20 @@ def detect_consensus(bass: Path, workdir: Path, on_stage=lambda _t: None):
         runs.append([(a * speed, b * speed, p, amp) for a, b, p, amp in notes])  # al tiempo original
     if len(runs) < 2:
         log.info("Consenso: menos de 2 corridas, se usa solo la detección normal")
-        return (runs[0] if runs else []), {"corridas": len(runs), "candidatas": 0, "aceptadas": 0, "descartadas": 0}
+        return ((runs[0] if runs else []), {"corridas": len(runs), "candidatas": 0, "aceptadas": 0, "descartadas": 0},
+                None)
     on_stage("Consenso: votando notas")
-    return consensus_notes(runs)
+    notes, stats = consensus_notes(runs)
+    return notes, stats, runs
 
 
 SIMUL_MIN_REL = 0.5     # la segunda voz debe sonar al menos a la mitad que la primera
+MERGE_WINDOW = 0.04      # s: ataques mas cercanos que esto son el mismo instante (posible doble cuerda)
 LEGATO_RATIO = 1.3       # por debajo de esto no hay pulsacion nueva: ligado
 LEGATO_GAP = 0.12        # hueco maximo (s) entre dos notas ligadas
 
 
-def to_voices(notes, min_amp=0.25, merge_window=0.04, max_voces=2):
+def to_voices(notes, min_amp=0.25, merge_window=MERGE_WINDOW, max_voces=2, simul_min_rel=SIMUL_MIN_REL):
     """El bajo es casi monofonico, pero admite dobles cuerdas puntuales.
 
     Agrupa por instante de ataque y de cada grupo conserva hasta max_voces:
@@ -206,7 +217,7 @@ def to_voices(notes, min_amp=0.25, merge_window=0.04, max_voces=2):
                 continue
             if any(abs(c[2] - e[2]) in (12, 19, 24) for e in elegidas):
                 continue                                   # armonico de la otra voz
-            if c[3] < SIMUL_MIN_REL * elegidas[0][3]:
+            if c[3] < simul_min_rel * elegidas[0][3]:
                 continue
             elegidas.append(c)
         elegidas.sort(key=lambda n: n[2])                  # grave primero
@@ -220,7 +231,7 @@ def to_voices(notes, min_amp=0.25, merge_window=0.04, max_voces=2):
     return out
 
 
-def to_monophonic(notes, min_amp=0.25, merge_window=0.04):
+def to_monophonic(notes, min_amp=0.25, merge_window=MERGE_WINDOW):
     """Compatibilidad: una sola voz."""
     return to_voices(notes, min_amp, merge_window, max_voces=1)
 
@@ -620,9 +631,9 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
         log.info("Separación lista en %.1f s", time.time() - t0)
 
     stage("Detectando notas")
-    cstats = None
+    cstats, runs = None, None
     if consensus:
-        raw, cstats = detect_consensus(bass, workdir, on_stage=on_stage)
+        raw, cstats, runs = detect_consensus(bass, workdir, on_stage=on_stage, return_runs=True)
         if not raw:
             raise RuntimeError("No se detectaron notas en el stem de bajo.")
     else:
@@ -630,7 +641,8 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
     y, sr = load_mono(bass)
     if auto_improve:
         import selfimprove  # import tardio: selfimprove importa este modulo
-        result, _info = selfimprove.improve(bass, raw, y, sr, bpm=bpm, title=title, on_stage=on_stage)
+        result, _info = selfimprove.improve(bass, raw, y, sr, bpm=bpm, title=title, on_stage=on_stage,
+                                            runs=runs)
     else:
         result = build_result(bass, raw, y, sr, bpm=bpm, clean=clean, on_stage=on_stage, t_start=t0)
     if cstats:
@@ -639,7 +651,8 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
 
 
 def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legato_ratio=None,
-                 min_len=0.0, on_stage=lambda _t: None, t_start=None, beat_cache=None):
+                 min_len=0.0, on_stage=lambda _t: None, t_start=None, beat_cache=None,
+                 simul_min_rel=SIMUL_MIN_REL, merge_window=MERGE_WINDOW):
     """Todo lo que va despues de Basic Pitch. Es barato: el bucle de auto-mejora lo repite
     con otros parametros sin volver a detectar notas."""
     def stage(name):
@@ -657,7 +670,7 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
         stage("Contrastando las notas con el audio")
         raw, audit = audit_notes(y, sr, raw, clean)
 
-    notes = to_voices(raw, min_amp=min_amp)
+    notes = to_voices(raw, min_amp=min_amp, merge_window=merge_window, simul_min_rel=simul_min_rel)
     log.info("Notas tras el filtro de voces: %d (de %d)", len(notes), len(raw))
     if not notes:
         raise RuntimeError("No se detectaron notas en el stem de bajo.")
