@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if [ -n \"$(git status --porcelain -- \"*.py\")\" ]; then .venv/Scripts/python.exe -m pytest tests -q -x 1>&2 || exit 2; fi",
+            "timeout": 180,
+            "statusMessage": "pytest (hay .py cambiados)..."
+          }
+        ]
+      }
+    ]
+  }
+}
