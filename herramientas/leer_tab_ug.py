@@ -234,13 +234,38 @@ def _slides(g, L, xbarras, notas):
         c = ly - y0
         enc = np.where(zona[c - 5:c - 1].any(0))[0]
         deb = np.where(zona[c + 2:c + 6].any(0))[0]
-        if not len(enc) or not len(deb) or np.abs(enc[:, None] - deb[None, :]).min() > 12:   # 12: cruce tapado por una barra
+        # 16: el cruce puede caer sobre una barra de compas, que se tapa (5 columnas) y la raya es tendida
+        if not len(enc) or not len(deb) or np.abs(enc[:, None] - deb[None, :]).min() > 16:
             continue
-        # y es recta: filas y columnas de la tinta muy correlacionadas
+        # y es recta: filas y columnas de la tinta muy correlacionadas. Columnas por fila: un arco plano
+        # tiene muchas; una raya, las de su pendiente (crece con la distancia entre las notas) mas el trazo
         ys, xs = np.where(zona)
-        ancho = np.median([np.ptp(xs[ys == y]) + 1 for y in np.unique(ys)])     # arco plano: muchas columnas por fila
-        if len(set(xs)) > 1 and abs(np.corrcoef(ys, xs)[0, 1]) >= 0.8 and ancho <= 9:
-            b["tecnica"] = "slide"
+        ancho = np.median([np.ptp(xs[ys == y]) + 1 for y in np.unique(ys)])
+        if len(set(xs)) > 1 and abs(np.corrcoef(ys, xs)[0, 1]) >= 0.8 and ancho <= max(9, 3 + (x1 - x0) / 8):
+            b["tecnica"] = "slide"                         # una raya recta manda sobre un arco leido como h/p
+
+
+def _raya_al_final(g, L, xbarras, notas):
+    """Cuerdas cuyo renglon termina en un trozo de raya de slide ("10\\" y el salto de linea): entre la
+    ultima nota y el final del renglon, poco hueco y un trazo corto y recto. La nota de llegada es la
+    primera de esa cuerda en el renglon siguiente. Umbrales vistos en The Strokes (trozos de 16-28 px,
+    5-6 filas, corr >= 0.89; el resto, corr <= 0.32); en Odisseo no hay ninguno."""
+    out = set()
+    con = sorted((n for n in notas if "traste" in n), key=lambda n: n["x"])
+    for li, ly in enumerate(L):
+        b = next((n for n in reversed(con) if n["linea"] == li), None)
+        if b is None:
+            continue
+        x0, x1 = b["x1"] + 3, xbarras[-1] - 3
+        if not 4 <= x1 - x0 <= 40:
+            continue
+        y0 = ly - 11
+        zona = g[y0:ly + 12, x0:x1] < 150
+        zona[ly - y0 - 1:ly - y0 + 2, :] = False
+        ys, xs = np.where(zona)
+        if len(np.unique(ys)) >= 5 and len(set(xs)) > 1 and abs(np.corrcoef(ys, xs)[0, 1]) >= 0.85:
+            out.add(li)
+    return out
 
 
 def _arcos(notas, trazos, xbarras):
@@ -353,6 +378,7 @@ def leer(pdf: Path, afinacion=("E", "A", "D", "G")):
         abiertas.append(base)
     clasif = Clasificador()
     eventos, avisos, compas = [], [], 1
+    pendientes = set()                     # cuerdas con un slide que sigue en el renglon siguiente
     with tempfile.TemporaryDirectory(prefix="ug_") as tmp:
         for pag in render(pdf, Path(tmp)):
             g = np.array(Image.open(pag).convert("L")).astype(int)
@@ -361,6 +387,12 @@ def leer(pdf: Path, afinacion=("E", "A", "D", "G")):
                 if len(xb) < 2:
                     continue
                 notas, trazos = glifos(g, L, xb, clasif)
+                for li in pendientes:
+                    b = min((n for n in notas if "traste" in n and n["linea"] == li), key=lambda n: n["x"],
+                            default=None)
+                    if b is not None:
+                        b["tecnica"] = "slide"
+                pendientes = _raya_al_final(g, L, xb, notas)
                 pls = plicas(g, L)
                 for a, b in zip(xb[:-1], xb[1:]):
                     ev, av = _compas(compas, a, b, notas, pls, trazos, L, abiertas)
