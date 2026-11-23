@@ -348,7 +348,7 @@ def _write_offline(pid: str):
 
 def _offline_stale(pdir: Path) -> bool:
     meta = pdir / "project.json"
-    sources = [meta] + [BASE / "static" / s for s in ("index.html", "mixer.html", "tabcore.js")]
+    sources = [meta, BASE / "pipeline.py"] + [BASE / "static" / s for s in ("index.html", "mixer.html", "tabcore.js")]  # pipeline: PDF y texto
     newest = max(p.stat().st_mtime for p in sources if p.exists())
     outs = [pdir / name for name, _ in OFFLINE_PAGES]
     return any(not o.exists() or o.stat().st_mtime < newest for o in outs)

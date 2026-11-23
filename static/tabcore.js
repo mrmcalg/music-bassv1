@@ -81,6 +81,147 @@ const TabCore = (() => {
     return lo - 1;
   }
 
+  /* ---------- ritmo ---------- */
+  // Mismo cálculo que pipeline.py (rhythm_from_tab, split_figures, rhythm_figures, beam_groups): la
+  // web y el PDF muestran el mismo ritmo. tests/test_tabcore_ritmo.py compara las dos versiones.
+
+  // Por compás, [inicio, duración, "nota" | "liga" | "silencio"] en semicorcheas. El fin real de cada
+  // nota (times) se redondea al hueco más cercano y se corta en el ataque siguiente; una nota sin tiempo
+  // real (editada a mano) suena hasta la siguiente. Mínimo una semicorchea.
+  function buildRhythm(data) {
+    const nM = data.measures.length, total = nM * SLOTS;
+    const reales = data.times != null && data.t0 != null && data.step != null;
+    const ks = [], fin = {};
+    data.measures.forEach((ms, m) => ms.forEach((n, k) => {
+      if (!n) return;
+      const h = m * SLOTS + k, tt = reales && data.times[m] && data.times[m][k];
+      ks.push(h);
+      fin[h] = tt ? Math.round((tt[1] - data.t0) / data.step) : null;
+    }));
+    ks.sort((a, b) => a - b);
+    const sonido = new Array(total).fill(null);           // "nota", "liga", "sigue" o null (silencio)
+    ks.forEach((k, i) => {
+      const tope = i + 1 < ks.length ? ks[i + 1] : total;
+      const f = Math.min(Math.max(fin[k] == null ? tope : fin[k], k + 1), tope);
+      sonido[k] = "nota";
+      for (let h = k + 1; h < f; h++) sonido[h] = h % SLOTS === 0 ? "liga" : "sigue";
+    });
+    const out = [];
+    for (let m = 0; m < nM; m++) {
+      const ev = [];
+      for (let h = m * SLOTS; h < (m + 1) * SLOTS; h++) {
+        const s = sonido[h], last = ev[ev.length - 1];
+        if (s === "sigue" || (s === null && last && last[2] === "silencio")) last[1] += 1;
+        else ev.push([h - m * SLOTS, 1, s || "silencio"]);
+      }
+      out.push(ev);
+    }
+    return out;
+  }
+
+  // Figuras habituales de 4/4 (16 redonda ... 1 semicorchea), ligadas si hace falta más de una.
+  function splitFigures(start, length) {
+    const cabe = (p, d) => d < 4 ? Math.floor(p / 4) === Math.floor((p + d - 1) / 4)
+      : (d === 4 || d === 6) ? p % 4 === 0 && Math.floor(p / 8) === Math.floor((p + d - 1) / 8)
+      : d === 8 ? p % 8 === 0 : p === 0;
+    const out = [];
+    let p = start, resto = length;
+    while (resto > 0) {
+      const d = [16, 12, 8, 6, 4, 3, 2, 1].find((x) => x <= resto && cabe(p, x));
+      out.push(d); p += d; resto -= d;
+    }
+    return out;
+  }
+
+  const FIG_BASE = { 16: [16, false], 12: [8, true], 8: [8, false], 6: [4, true], 4: [4, false],
+    3: [2, true], 2: [2, false], 1: [1, false] };
+
+  function rhythmFigures(events) {
+    const figs = [];
+    for (const [ini, dur, tipo] of events) {
+      let p = ini;
+      splitFigures(ini, dur).forEach((d, i) => {
+        const [base, dot] = FIG_BASE[d];
+        figs.push({ slot: p, len: d, base, dot, rest: tipo === "silencio",
+          attack: tipo === "nota" && i === 0, tie: tipo !== "silencio" && (i > 0 || tipo === "liga") });
+        p += d;
+      });
+    }
+    return figs;
+  }
+
+  // Corcheas y semicorcheas seguidas del mismo tiempo, sin silencio en medio: van unidas por barra.
+  function beamGroups(figs) {
+    const out = [];
+    let cur = [];
+    const cierra = () => { if (cur.length > 1) out.push(cur); };
+    figs.forEach((f, i) => {
+      if (f.rest || f.base > 2) { cierra(); cur = []; return; }
+      if (cur.length && cur[cur.length - 1] === i - 1
+          && Math.floor(figs[cur[cur.length - 1]].slot / 4) === Math.floor(f.slot / 4)) cur.push(i);
+      else { cierra(); cur = [i]; }
+    });
+    cierra();
+    return out;
+  }
+
+  // SVG del ritmo de un compás: plicas, barras, banderas y puntillos debajo de la tab; silencios dentro.
+  function rhythmSvg(figs, o) {
+    const x0 = o.x0, y0 = o.y0, mid = y0 + 1.5 * GAP;
+    const top = y0 + 3 * GAP + 6, bot = top + 16;
+    const xs = (k) => cellX(o, k);
+    const grupos = beamGroups(figs), enGrupo = new Set(grupos.flat());
+    const dot = (x, y) => `<circle class="rf" cx="${x}" cy="${y}" r="1.4"/>`;
+    let s = "";
+    figs.forEach((f, i) => {
+      const x = f.rest && f.len === SLOTS ? x0 + MEASURE_W / 2 : xs(f.slot);
+      if (f.rest) {
+        if (f.base === 16) s += `<rect class="rf" x="${x - 4}" y="${y0 + GAP}" width="8" height="3.5"/>`;
+        else if (f.base === 8) s += `<rect class="rf" x="${x - 4}" y="${y0 + 2 * GAP - 3.5}" width="8" height="3.5"/>`;
+        else if (f.base === 4) {
+          const t = mid - 9;
+          s += `<path class="rh" stroke-width="1.8" d="M${x - 2} ${t} L${x + 2.5} ${t + 5} L${x - 1.2} ${t + 9} L${x + 2.5} ${t + 13.5} C${x - 2.5} ${t + 12.5} ${x - 3} ${t + 16.5} ${x + 0.5} ${t + 18}"/>`;
+        } else {
+          const n = f.base === 2 ? 1 : 2;
+          for (let j = 0; j < n; j++) {
+            const yy = mid - 4 + 5 * j, dx = -1.1 * j;
+            s += `<circle class="rf" cx="${x - 2.2 + dx}" cy="${yy}" r="1.7"/>`;
+            s += `<path class="rh" stroke-width="1.2" d="M${x - 2.2 + dx} ${yy + 1.2} C${x - 0.3 + dx} ${yy + 2.2} ${x + 1.9 + dx} ${yy + 0.8} ${x + 3 + dx} ${yy - 0.6}"/>`;
+          }
+          s += `<line class="rh" stroke-width="1.2" x1="${x + 3}" y1="${mid - 4.6}" x2="${x - 0.8 - (n - 1) * 1.1}" y2="${mid + 7 + (n - 1) * 3.5}"/>`;
+        }
+        if (f.dot) s += dot(x + 6, mid - 3);
+        return;
+      }
+      if (f.base >= 16) { if (f.dot) s += dot(x + 4, top + 3); return; }
+      const fin = f.base === 8 ? top + 9 : bot;
+      s += `<line class="rh" stroke-width="1" x1="${x}" y1="${top}" x2="${x}" y2="${fin}"/>`;
+      const bandera = f.base <= 2 && !enGrupo.has(i);
+      if (f.dot) s += dot(x + (bandera ? 9 : 4), fin - 3);
+      if (bandera) {                                     // plica hacia abajo: la bandera sube a la derecha
+        for (let j = 0; j < (f.base === 2 ? 1 : 2); j++) {
+          const yb = bot - 5 * j;
+          s += `<path class="rf" d="M${x} ${yb} C${x + 1.6} ${yb - 4.4} ${x + 7.2} ${yb - 5.8} ${x + 6.1} ${yb - 12.4} C${x + 6.4} ${yb - 7.7} ${x + 2.5} ${yb - 6.3} ${x} ${yb - 3.6}Z"/>`;
+        }
+      }
+    });
+    for (const g of grupos) {
+      const xa = xs(figs[g[0]].slot), xb = xs(figs[g[g.length - 1]].slot);
+      s += `<rect class="rf" x="${xa - 0.5}" y="${bot - 2.5}" width="${xb - xa + 1}" height="2.5"/>`;
+      g.forEach((i, n) => {                              // segunda barra de las semicorcheas
+        if (figs[i].base !== 1) return;
+        const xi = xs(figs[i].slot), sig = g[n + 1];
+        if (sig !== undefined && figs[sig].base === 1) {
+          s += `<rect class="rf" x="${xi - 0.5}" y="${bot - 7}" width="${xs(figs[sig].slot) - xi + 1}" height="2.2"/>`;
+        } else if (!(n > 0 && figs[g[n - 1]].base === 1)) {
+          const lado = n === 0 ? 5 : -5;
+          s += `<rect class="rf" x="${Math.min(xi, xi + lado)}" y="${bot - 7}" width="5" height="2.2"/>`;
+        }
+      });
+    }
+    return s;
+  }
+
   /* ---------- dibujo ---------- */
   // Dibuja la tablatura (solo lectura) dentro de `svg`. Devuelve los elementos del cursor y los saltos.
   function renderTab(svg, data) {
@@ -90,6 +231,8 @@ const TabCore = (() => {
     svg.setAttribute("viewBox", `0 0 ${width} ${rows * ROW_H}`);
     svg.dataset.pr = pr;
     const jumps = jumpSet(data);
+    const ritmo = buildRhythm(data);
+    let previa = null;                                     // {x, s, fila} de la nota que suena (ligaduras)
     let out = "";
     data.measures.forEach((slots, m) => {
       const o = origin(m), col = m % pr, x0 = o.x0, y0 = o.y0;
@@ -126,6 +269,23 @@ const TabCore = (() => {
           out += `<title>${ar === "h" ? "Hammer-on (ligado ascendente)" : "Pull-off (ligado descendente)"}</title>`;
         }
       });
+      // ritmo, como en las tabs oficiales de Ultimate Guitar (y en el PDF)
+      const figs = rhythmFigures(ritmo[m]);
+      out += `<g class="rit">${rhythmSvg(figs, o)}`;
+      const fila = Math.floor(m / pr);
+      for (const f of figs) {                              // ligaduras, sobre la cuerda de la nota
+        const x = cellX(o, f.slot);
+        if (f.rest) previa = null;
+        else if (f.attack) previa = { x, s: slots[f.slot] ? slots[f.slot][0] : null, fila };
+        else if (f.tie && previa && previa.s !== null) {
+          const ys = y0 + (3 - previa.s) * GAP - 8;
+          const xa = previa.fila === fila ? previa.x + 5 : Math.max(x - 16, x0 - 6);
+          out += `<path class="rh" stroke-width="1" d="M${xa} ${ys} Q${(xa + x) / 2} ${ys - 6} ${x - 2} ${ys}"/>`;
+          previa = { x, s: previa.s, fila };
+        }
+      }
+      if (m === 0 && data.bpm) out += `<text class="mn" x="${x0 + 26}" y="${y0 - 8}">♩ = ${Math.round(data.bpm)}</text>`;
+      out += `</g>`;
       if (col === pr - 1 || m === data.measures.length - 1) {
         const xe = x0 + MEASURE_W;
         out += `<line class="st" x1="${xe}" x2="${xe}" y1="${y0}" y2="${y0 + 3 * GAP}" stroke-width="1.5"/>`;
@@ -209,6 +369,7 @@ const TabCore = (() => {
   return {
     SLOTS, STRING_ROWS, THICKNESS, OPEN, NAMES, MAXF, JUMP, GAP, TOP, MEASURE_W, LEFT, BOTTOM_PAD, ROW_H,
     perRow, origin, cellX, jumpSet, slotTime, buildEvents, posAtTime, timeAtPos, lastEventAtOrBefore,
+    buildRhythm, splitFigures, rhythmFigures, beamGroups,
     renderTab, updateCursor, makeSynth,
   };
 })();

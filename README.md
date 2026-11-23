@@ -102,7 +102,11 @@ Reglas (`to_voices`, `quantize`, `build_extras`):
 - Contador: "N dobles cuerdas" en la línea de arriba.
 - Al recalcular la digitación (**Recalcular digitación**) las dobles cuerdas se reubican también.
 
-## Ritmo en el PDF (como las tabs oficiales de Ultimate Guitar)
+## Ritmo en el PDF y en la web (como las tabs oficiales de Ultimate Guitar)
+La tab de la web, el mezclador y sus copias offline muestran el mismo ritmo que el PDF (`static/tabcore.js`,
+mismo cálculo que `pipeline.py`; `tests/test_tabcore_ritmo.py` compara las dos versiones con node).
+Las copias offline se rehacen al arrancar la app si cambió `pipeline.py` o la interfaz.
+
 El PDF dibuja, debajo de la tab, el ritmo de cada nota, como las tabs oficiales de Ultimate Guitar
 (Guitar Pro):
 - Plicas (corta para la blanca, ninguna para la redonda), barras que unen las corcheas y semicorcheas
