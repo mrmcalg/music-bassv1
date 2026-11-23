@@ -1132,7 +1132,8 @@ async function downloadTab(ext, name) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, bpm: data.bpm, measures: data.measures,
-                           extras: data.extras || null, arts: data.arts || null }),
+                           extras: data.extras || null, arts: data.arts || null,
+                           times: data.times || null, t0: data.t0 ?? null, step: data.step ?? null }),
   });
   if (!r.ok) { setStatus("No se pudo generar el " + name + ".", true); return; }
   const url = URL.createObjectURL(await r.blob());

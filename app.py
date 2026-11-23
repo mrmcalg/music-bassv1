@@ -303,7 +303,8 @@ def _write_offline(pid: str):
         r = project["result"]
         pdf_name = (_safe_name(project.get("title")) or "tablatura-bajo") + ".pdf"
         (pdir / pdf_name).write_bytes(pipeline.render_pdf(r["measures"], project.get("title") or "Tablatura de bajo",
-                                                         r.get("bpm"), r.get("extras"), r.get("arts")))
+                                                         r.get("bpm"), r.get("extras"), r.get("arts"),
+                                                         r.get("times"), r.get("t0"), r.get("step")))
     except Exception as e:
         log.warning("No se pudo generar el PDF offline de %s: %s", pid, e)
         pdf_name = ""
@@ -594,7 +595,7 @@ def project_pdf(pid: str):
     p = json.loads(f.read_text(encoding="utf-8"))
     r = p["result"]
     data = pipeline.render_pdf(r["measures"], p.get("title") or "Tablatura de bajo", r.get("bpm"),
-                               r.get("extras"), r.get("arts"))
+                               r.get("extras"), r.get("arts"), r.get("times"), r.get("t0"), r.get("step"))
     return Response(data, media_type="application/pdf",
                     headers=_pdf_headers(p.get("title")))
 
@@ -625,11 +626,15 @@ class PdfRequest(BaseModel):
     measures: List[List[Optional[List[int]]]]
     extras: Optional[List[List[Optional[List[int]]]]] = None
     arts: Optional[List[List[Optional[str]]]] = None
+    times: Optional[List[List[Optional[List[float]]]]] = None   # inicio y fin reales: dan el ritmo
+    t0: Optional[float] = None
+    step: Optional[float] = None
 
 
 @app.post("/api/pdf")
 def make_pdf(req: PdfRequest):
-    data = pipeline.render_pdf(req.measures, req.title, req.bpm, req.extras, req.arts)
+    data = pipeline.render_pdf(req.measures, req.title, req.bpm, req.extras, req.arts,
+                               req.times, req.t0, req.step)
     return Response(
         data,
         media_type="application/pdf",

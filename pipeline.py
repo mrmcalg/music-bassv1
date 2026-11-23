@@ -672,6 +672,76 @@ def build_times(slots, n_measures):
     return times
 
 
+def build_rhythm(slots, n_measures, t0, step):
+    """Ritmo de la voz principal, compas a compas: [[inicio, duracion, tipo], ...] en semicorcheas.
+
+    tipo: "nota" (ataque), "liga" (sigue sonando la nota del compas anterior) o "silencio".
+    El fin de cada nota se redondea al hueco mas cercano y se corta en el ataque siguiente (el bajo
+    es una sola voz; la segunda voz de una doble cuerda dura lo mismo). Minimo una semicorchea.
+    Una nota con fin None (sin tiempo real) suena hasta el ataque siguiente."""
+    total = n_measures * SLOTS
+    sonido = [None] * total                    # por hueco: "nota", "liga" o None (silencio)
+    orden = sorted(k for k in slots if 0 <= k < total)
+    for i, k in enumerate(orden):
+        tope = orden[i + 1] if i + 1 < len(orden) else total
+        fin = tope if slots[k][1] is None else int(round((slots[k][1] - t0) / step))
+        fin = min(max(fin, k + 1), tope)
+        sonido[k] = "nota"
+        for h in range(k + 1, fin):
+            sonido[h] = "liga" if h % SLOTS == 0 else "sigue"
+    out = []
+    for m in range(n_measures):
+        eventos = []
+        for h in range(m * SLOTS, (m + 1) * SLOTS):
+            s, pos = sonido[h], h - m * SLOTS
+            if s == "sigue" or (s is None and eventos and eventos[-1][2] == "silencio"):
+                eventos[-1][1] += 1
+            else:
+                eventos.append([pos, 1, s or "silencio"])
+        out.append(eventos)
+    return out
+
+
+def rhythm_from_tab(measures, times, t0, step):
+    """build_rhythm a partir de la tab guardada (measures + times, con t0 y step del resultado).
+    Sirve tambien para la tab editada en la web: una nota sin tiempo real (times null, o sin times,
+    t0 o step) suena hasta el ataque siguiente."""
+    reales = times is not None and t0 is not None and step is not None
+    slots = {}
+    for m, fila in enumerate(measures):
+        for k, n in enumerate(fila):
+            if not n:
+                continue
+            tt = times[m][k] if reales and m < len(times) and k < len(times[m]) else None
+            slots[m * SLOTS + k] = (tt[0], tt[1]) if tt else (None, None)
+    return build_rhythm(slots, len(measures), t0, step)
+
+
+def split_figures(start, length):
+    """Escribe `length` semicorcheas desde el hueco `start` del compas como figuras habituales
+    (16 redonda, 12 blanca con puntillo, 8 blanca, 6 negra con puntillo, 4 negra, 3 corchea con
+    puntillo, 2 corchea, 1 semicorchea), ligadas si hace falta mas de una. Regla de escritura de
+    4/4: una figura menor que la negra no cruza el tiempo; la negra y la negra con puntillo empiezan
+    en un tiempo y no cruzan la mitad del compas; la blanca empieza en una mitad; las de 12 y 16,
+    al inicio del compas."""
+    def cabe(p, d):
+        if d < 4:
+            return p // 4 == (p + d - 1) // 4
+        if d in (4, 6):
+            return p % 4 == 0 and p // 8 == (p + d - 1) // 8
+        if d == 8:
+            return p % 8 == 0
+        return p == 0
+
+    out, p, resto = [], start, length
+    while resto > 0:
+        d = next(d for d in (16, 12, 8, 6, 4, 3, 2, 1) if d <= resto and cabe(p, d))
+        out.append(d)
+        p += d
+        resto -= d
+    return out
+
+
 def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, already_bass=False,
                clean="normal", auto_improve=False, title="", consensus=False):
     def stage(name):
@@ -765,17 +835,210 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
 
 
 # ---------------------------------------------------------------- 5. PDF
-def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=None) -> bytes:
+FIG_BASE = {16: (16, False), 12: (8, True), 8: (8, False), 6: (4, True), 4: (4, False),
+            3: (2, True), 2: (2, False), 1: (1, False)}   # semicorcheas -> (figura base, puntillo)
+
+
+def rhythm_figures(events):
+    """Eventos de un compas (build_rhythm) -> figuras a dibujar, en orden: dict con slot, len, base,
+    dot, rest, attack (pulsacion nueva) y tie (ligada a la figura anterior)."""
+    figs = []
+    for ini, dur, tipo in events:
+        p = ini
+        for i, d in enumerate(split_figures(ini, dur)):
+            base, dot = FIG_BASE[d]
+            figs.append({"slot": p, "len": d, "base": base, "dot": dot, "rest": tipo == "silencio",
+                         "attack": tipo == "nota" and i == 0,
+                         "tie": tipo != "silencio" and (i > 0 or tipo == "liga")})
+            p += d
+    return figs
+
+
+def beam_groups(figs):
+    """Indices de figuras que van unidas por barra: corcheas y semicorcheas seguidas dentro del
+    mismo tiempo (4 semicorcheas), sin silencio en medio. Solo grupos de 2 o mas."""
+    out, cur = [], []
+    for i, f in enumerate(figs):
+        if f["rest"] or f["base"] > 2:
+            if len(cur) > 1:
+                out.append(cur)
+            cur = []
+            continue
+        if cur and cur[-1] == i - 1 and figs[cur[-1]]["slot"] // 4 == f["slot"] // 4:
+            cur.append(i)
+        else:
+            if len(cur) > 1:
+                out.append(cur)
+            cur = [i]
+    if len(cur) > 1:
+        out.append(cur)
+    return out
+
+
+SLOT_MIN = 7.5                          # pt: ancho minimo de un hueco (semicorchea) en el PDF
+LABEL_FONT, LABEL_SIZE = "Helvetica-Bold", 8
+
+
+def _label_w(text):
+    """Ancho (pt) que ocupa una cifra de la tab en el PDF, con un poco de aire."""
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+    return stringWidth(text, LABEL_FONT, LABEL_SIZE) + 2.0
+
+
+def _slot_texts(measures, extras, arts, mi, k):
+    out = []
+    n = measures[mi][k]
+    if n:
+        art = arts[mi][k] if arts and mi < len(arts) and arts[mi] and k < len(arts[mi]) else None
+        out.append((art or "") + str(n[1]))
+    ex = extras[mi][k] if extras and mi < len(extras) and extras[mi] and k < len(extras[mi]) else None
+    if ex:
+        out.append(str(ex[1]))
+    return out
+
+
+def layout_rows(measures, extras, arts, width):
+    """Reparte los compases en filas de `width` pt. Cada hueco mide al menos SLOT_MIN y lo bastante
+    para su cifra (asi 10 y 12 seguidos no se pisan); la fila se estira hasta el ancho (la ultima,
+    no mas que la anterior). Devuelve [[(compas, x0, [x de cada hueco], ancho), ...], ...], con x
+    relativas al inicio de la fila y x de cada hueco en su centro."""
+    nat = []
+    for mi in range(len(measures)):
+        nat.append([max([SLOT_MIN] + [_label_w(t) for t in _slot_texts(measures, extras, arts, mi, k)])
+                    for k in range(SLOTS)])
+    rows, cur, acc = [], [], 0.0
+    for mi, ws in enumerate(nat):
+        if cur and acc + sum(ws) > width:
+            rows.append(cur)
+            cur, acc = [], 0.0
+        cur.append(mi)
+        acc += sum(ws)
+    if cur:
+        rows.append(cur)
+    out, f_prev = [], 1.0
+    for ri, row in enumerate(rows):
+        tot = sum(sum(nat[mi]) for mi in row)
+        f = width / tot if ri < len(rows) - 1 else min(width / tot, f_prev)
+        f_prev = f
+        x, items = 0.0, []
+        for mi in row:
+            xs, c = [], x
+            for w in nat[mi]:
+                xs.append(c + w * f / 2)
+                c += w * f
+            items.append((mi, x, xs, c - x))
+            x = c
+        out.append(items)
+    return out
+
+
+def _draw_rest(c, x, y, gap, base):
+    """Silencio dentro de la tab (y = linea de arriba). Trazos propios, sin fuente musical."""
+    mid = y - 1.5 * gap
+    if base == 16:                                         # redonda: cuelga de la segunda linea
+        c.rect(x - 3, y - gap - 2.5, 6, 2.5, stroke=0, fill=1)
+    elif base == 8:                                        # blanca: apoyada en la tercera
+        c.rect(x - 3, y - 2 * gap, 6, 2.5, stroke=0, fill=1)
+    elif base == 4:                                        # negra: zigzag
+        top = mid + 6.5
+        c.setLineWidth(1.3)
+        p = c.beginPath()
+        p.moveTo(x - 1.5, top)
+        p.lineTo(x + 1.8, top - 3.8)
+        p.lineTo(x - 0.9, top - 6.6)
+        p.lineTo(x + 1.8, top - 9.8)
+        p.curveTo(x - 1.9, top - 9.2, x - 2.1, top - 12.2, x + 0.3, top - 13.4)
+        c.drawPath(p, stroke=1, fill=0)
+        c.setLineWidth(0.5)
+    else:                                                  # corchea (1 gancho) o semicorchea (2)
+        c.setLineWidth(0.9)
+        for j in range(1 if base == 2 else 2):
+            yy, dx = mid + 3 - 3.6 * j, -0.8 * j
+            c.circle(x - 1.6 + dx, yy, 1.2, stroke=0, fill=1)
+            c.bezier(x - 1.6 + dx, yy - 0.9, x - 0.2 + dx, yy - 1.6, x + 1.4 + dx, yy - 0.6, x + 2.2 + dx, yy + 0.4)
+        largo = 2.5 if base == 1 else 0.0
+        c.line(x + 2.2, mid + 3.4, x - 0.6 - largo / 3, mid - 5.5 - largo)
+        c.setLineWidth(0.5)
+
+
+def _draw_dot(c, x, y):
+    c.circle(x, y, 0.9, stroke=0, fill=1)
+
+
+def _draw_figures(c, figs, xs, y, gap, bx, mw):
+    """Plicas, barras, banderas y puntillos debajo de la tab, y silencios dentro (y = linea de
+    arriba). Plica normal para negra y menores, corta para la blanca, nada para la redonda."""
+    stem_top = y - 3 * gap - 4
+    stem_bot = stem_top - 15
+    grupos = beam_groups(figs)
+    en_grupo = {i for g in grupos for i in g}
+    for i, f in enumerate(figs):
+        x = bx + mw / 2 if f["rest"] and f["len"] == SLOTS else xs[f["slot"]]
+        if f["rest"]:
+            _draw_rest(c, x, y, gap, f["base"])
+            if f["dot"]:
+                _draw_dot(c, x + 4.5, y - 1.5 * gap + 2)
+            continue
+        if f["base"] >= 16:
+            if f["dot"]:
+                _draw_dot(c, x + 3, stem_top - 2)
+            continue
+        fin = stem_top - 8 if f["base"] == 8 else stem_bot
+        c.setLineWidth(0.7)
+        c.line(x, stem_top, x, fin)
+        c.setLineWidth(0.5)
+        if f["dot"]:                                         # a la derecha de la plica (o de la bandera)
+            _draw_dot(c, x + (6.5 if f["base"] <= 2 and i not in en_grupo else 2.8), fin + 2)
+        if f["base"] <= 2 and i not in en_grupo:          # bandera(s): plica hacia abajo, sube a la derecha
+            for j in range(1 if f["base"] == 2 else 2):
+                yy = stem_bot + 3.6 * j
+                p = c.beginPath()
+                p.moveTo(x, yy)
+                p.curveTo(x + 1.2, yy + 3.2, x + 5.2, yy + 4.2, x + 4.4, yy + 9)
+                p.curveTo(x + 4.6, yy + 5.6, x + 1.8, yy + 4.6, x, yy + 2.6)
+                p.close()
+                c.drawPath(p, stroke=0, fill=1)
+    for g in grupos:
+        xa, xb = xs[figs[g[0]]["slot"]], xs[figs[g[-1]]["slot"]]
+        c.rect(xa - 0.35, stem_bot, xb - xa + 0.7, 1.8, stroke=0, fill=1)
+        for n, i in enumerate(g):                           # segunda barra de las semicorcheas
+            if figs[i]["base"] != 1:
+                continue
+            xi = xs[figs[i]["slot"]]
+            sig = g[n + 1] if n + 1 < len(g) else None
+            if sig is not None and figs[sig]["base"] == 1:
+                c.rect(xi - 0.35, stem_bot + 3.4, xs[figs[sig]["slot"]] - xi + 0.7, 1.6, stroke=0, fill=1)
+            elif not (n > 0 and figs[g[n - 1]]["base"] == 1):
+                lado = 4 if n == 0 else -4
+                c.rect(min(xi, xi + lado), stem_bot + 3.4, 4, 1.6, stroke=0, fill=1)
+
+
+def _tempo_mark(c, x, y, bpm):
+    """Negra = bpm encima del primer compas."""
+    c.ellipse(x, y, x + 4.6, y + 3.4, stroke=0, fill=1)
+    c.setLineWidth(0.7)
+    c.line(x + 4.3, y + 1.8, x + 4.3, y + 11)
+    c.setLineWidth(0.5)
+    c.setFont("Helvetica-Bold", 8)
+    c.drawString(x + 7, y + 0.5, f"= {bpm:.0f}")
+
+
+def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=None,
+               times=None, t0=None, step=None) -> bytes:
+    """Tab en PDF con el ritmo debajo (plicas, barras, banderas, puntillos), silencios en la tab,
+    ligaduras y la marca de tempo. Las duraciones salen de times/t0/step (rhythm_from_tab); sin
+    ellos, cada nota dura hasta la siguiente."""
     from reportlab.lib.pagesizes import A4
     from reportlab.pdfgen import canvas
 
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
     W, H = A4
-    margin, per_row, gap = 40, 4, 9
+    margin, gap = 40, 9
     x0 = margin + 18
-    mw = (W - x0 - margin) / per_row
-    sys_h = 3 * gap + 36
+    sys_h = 3 * gap + 60
+    rows = layout_rows(measures, extras, arts, W - x0 - margin)
+    ritmo = rhythm_from_tab(measures, times, t0, step)
 
     c.setTitle(title)
     c.setFont("Helvetica-Bold", 14)
@@ -783,50 +1046,69 @@ def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=
     c.setFont("Helvetica", 9)
     sub = "4/4 - E A D G" + (f" - aprox. {bpm:.0f} BPM" if bpm else "")
     c.drawString(margin, H - margin - 14, sub)
-    c.drawString(margin, H - margin - 26,
-                 "Generada automáticamente: revisar antes de tocar. "
-                 "h = hammer-on, p = pull-off; dos cifras en la misma columna suenan a la vez.")
-    y = H - margin - 60
+    c.drawString(margin, H - margin - 26, "Generada automáticamente: revisar antes de tocar. Debajo de la tab, "
+                                          "el ritmo de cada nota.")
+    c.drawString(margin, H - margin - 38, "h = hammer-on, p = pull-off; dos cifras en la misma columna "
+                                          "suenan a la vez.")
+    y = H - margin - 70
+    previa = None                                          # (x, cuerda, fila) de la nota que suena
 
-    for r in range(0, len(measures), per_row):
+    for ri, row in enumerate(rows):
         if y < margin + sys_h:
             c.showPage()
-            y = H - margin - 10
-        row = measures[r : r + per_row]
-        width = mw * len(row)
+            y = H - margin - 14
+        width = sum(item[3] for item in row)
         c.setFont("Helvetica-Bold", 9)
         for i, name in enumerate(reversed(STRING_NAMES)):  # G arriba, E abajo
             c.drawString(margin + 4, y - i * gap - 3, name)
         c.setLineWidth(0.5)
         for i in range(4):
             c.line(x0, y - i * gap, x0 + width, y - i * gap)
-        for m, slots in enumerate(row):
-            mi = r + m
+        if ri == 0 and bpm:
+            _tempo_mark(c, x0 + 14, y + 13, bpm)
+        for mi, mx, rel, mw in row:
+            xs = [x0 + v for v in rel]
+            bx = x0 + mx
+            slots = measures[mi]
             ex_row = extras[mi] if extras and mi < len(extras) else None
             ar_row = arts[mi] if arts and mi < len(arts) else None
-            bx = x0 + m * mw
             c.line(bx, y, bx, y - 3 * gap)
             c.setFont("Helvetica", 7)
-            c.drawString(bx + 2, y + 5, str(r + m + 1))
+            c.drawString(bx + 2, y + 5, str(mi + 1))
             for k, note in enumerate(slots):
                 if not note:
                     continue
-                tx = bx + (k + 0.5) * mw / SLOTS
                 pares = [note]
                 if ex_row and ex_row[k]:
                     pares.append(ex_row[k])
                 for s, f in pares:
                     ty = y - (3 - s) * gap
                     label = str(f)
+                    lw = _label_w(label) - 1.0
                     c.setFillColorRGB(1, 1, 1)
-                    c.rect(tx - 3.2 * len(label), ty - 4, 6.4 * len(label), 8, stroke=0, fill=1)
+                    c.rect(xs[k] - lw / 2, ty - 4, lw, 8, stroke=0, fill=1)
                     c.setFillColorRGB(0, 0, 0)
-                    c.setFont("Helvetica-Bold", 8)
-                    c.drawCentredString(tx, ty - 2.8, label)
+                    c.setFont(LABEL_FONT, LABEL_SIZE)
+                    c.drawCentredString(xs[k], ty - 2.8, label)
                 if ar_row and ar_row[k]:                      # h / p antes de la nota
                     c.setFont("Helvetica-Bold", 6)
-                    c.drawRightString(tx - 3.2 * len(str(note[1])) - 1,
-                                      y - (3 - note[0]) * gap + 2.5, ar_row[k])
+                    c.drawRightString(xs[k] - _label_w(str(note[1])) / 2, y - (3 - note[0]) * gap + 2.5,
+                                      ar_row[k])
+            figs = rhythm_figures(ritmo[mi])
+            _draw_figures(c, figs, xs, y, gap, bx, mw)
+            for f in figs:                                  # ligaduras, sobre la cuerda de la nota
+                x = xs[f["slot"]]
+                if f["rest"]:
+                    previa = None
+                elif f["attack"]:
+                    previa = (x, slots[f["slot"]][0] if slots[f["slot"]] else None, ri)
+                elif f["tie"] and previa and previa[1] is not None:
+                    ys = y - (3 - previa[1]) * gap + 4.5
+                    xa = previa[0] + 3 if previa[2] == ri else max(x - 12, x0 - 3)   # viene de la fila anterior
+                    c.setLineWidth(0.6)
+                    c.bezier(xa, ys, xa + 2, ys + 3, x - 2, ys + 3, x, ys)
+                    c.setLineWidth(0.5)
+                    previa = (x, previa[1], ri)
         c.line(x0 + width, y, x0 + width, y - 3 * gap)
         y -= sys_h
     c.save()
@@ -865,7 +1147,8 @@ def render_text(measures, title="Tablatura de bajo", bpm=None, extras=None, arts
                 width=TEXT_WIDTH) -> str:
     """Tablatura en texto ASCII: cabecera con afinacion, compas, tempo y leyenda; barras de compas
     y lineas de `width` caracteres como maximo (un compas mas ancho que eso va solo en su linea).
-    Mismos datos que render_pdf. No da duraciones: solo la posicion de cada nota en el compas."""
+    Mismos datos que render_pdf. Sin ritmo, como las tabs de texto de Ultimate Guitar: las
+    duraciones solo van en el PDF."""
     sub = "Afinacion: E A D G (estandar) | 4/4" + (f" | aprox. {bpm:.0f} BPM" if bpm else "")
     out = [title, sub,
            "Generada automaticamente: revisar antes de tocar.",
