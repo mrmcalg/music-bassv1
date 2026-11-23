@@ -5,7 +5,7 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 
 ## Comandos
 
-- Tests (unos 15 s, 33 tests): `.venv/Scripts/python.exe -m pytest tests -q`
+- Tests (unos 20 s, 55 tests): `.venv/Scripts/python.exe -m pytest tests -q`
   - pytest no está en `requirements.txt`: `.venv/Scripts/python.exe -m pip install pytest`
 - Evaluar a ciegas contra la tab oficial de Odisseo (unos 3 min, solo mide, no cambia nada):
   ```
@@ -45,6 +45,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   umbral mirando los datos de Odisseo y validarlo en Odisseo.
 - `projects/`, `*.wav` y `learned_params.json` son datos locales (gitignored). No editarlos.
 - Las herramientas de `herramientas/` solo miden. Los cambios de comportamiento van en `pipeline.py`.
+- Formato de las tabs (PDF y texto): copiar a Ultimate Guitar, no inventar notación. El PDF lleva el
+  ritmo como las tabs oficiales (Guitar Pro); el texto, solo cifras, como las tabs de texto de UG.
+- Odisseo ya no sirve para validar un umbral de slides (sus tramos de f0 se miraron el 2026-11-23).
 
 ## Bucle de mejora
 

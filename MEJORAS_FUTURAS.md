@@ -38,13 +38,33 @@ Probado con dos PDF de Ultimate Guitar (Odisseo y The Strokes). Lo que no cubre:
   "glifo no reconocido"; se arregla agregando su plantilla a `herramientas/ug_plantillas.npz`.
 - Silencio de varios compases: el número grande de encima no se lee y cuenta como 1 compás (aviso).
 - Compás fijo en 4/4; sin tresillos ni cambios de compás (avisa si un compás no suma 8 corcheas).
-- Hammer-on / pull-off (arco entre trastes distintos de la misma cuerda): implementado pero sin probar,
-  porque ninguna de las dos tabs los tiene. Hace falta una tab oficial con h/p.
-- Slides que llegan desde el sistema anterior no se detectan (no hay nota de salida en el mismo sistema).
+- Hammer-on / pull-off (arco entre trastes distintos de la misma cuerda): sin probar, ninguna de las
+  dos tabs los tiene (en The Strokes quedan 1 h y 1 p en las dobles cuerdas del final, probablemente
+  slides mal leídos). Prioridad baja: el usuario indica que en bajo se usan poco.
+- Slides: corregido el 2026-11-23 (barra en el cruce, rayas largas, salto de renglón). Una raya que
+  cruza dos dobles cuerdas a la vez puede quedar como h/p en la segunda voz.
 - Dobles cuerdas: se leen (The Strokes c.172-198), pero el evaluador todavía no compara la segunda voz
   ni la cuerda/traste (digitación).
 
+## Slides en la app
+
+La app no detecta slides. Lo medido (registro, "Slides (2026-11-23)"): en un slide la f0 se desliza
+0.1-0.3 s antes de la llegada. Tramos de f0 continuos (pasos <= 0.5 semitono, >= 2 semitonos) hallan
+26/49 slides de The Strokes con 70 % de precisión, pero dan 37 falsas alarmas en Odisseo. Un mínimo de
+~2.6 semitonos parece separar, pero se vio con Odisseo: hace falta una tercera canción con tab oficial
+de UG y stem para validarlo. Luego: quitar las notas intermedias falsas dentro del slide y dibujar la
+raya en el PDF (y `/` `\` en el texto, como UG).
+
+## Duraciones
+
+La app deja las notas 1 semicorchea cortas más veces que largas (The Strokes 127 contra 20; Odisseo 59
+contra 36): el PDF sale con silencios cortos de más. Corregir ese sesgo es un umbral nuevo: fijarlo en
+una canción y validarlo en otra.
+
 ## Evaluación
+
+- El final de The Strokes (desde ~263 s, c.181-197) casi no suena en el stem, pero la tab sigue: 83 de
+  sus 192 `faltan` caen ahí. El evaluador debería separarlas o cortar la referencia donde el stem calla.
 
 - La mezcla completa no es determinista: el Demucs de la app (`htdemucs`) aplica un desplazamiento al
   azar y la misma configuración da tabs distintas. Fijar la semilla permitiría evaluar también el camino

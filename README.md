@@ -102,6 +102,19 @@ Reglas (`to_voices`, `quantize`, `build_extras`):
 - Contador: "N dobles cuerdas" en la línea de arriba.
 - Al recalcular la digitación (**Recalcular digitación**) las dobles cuerdas se reubican también.
 
+## Ritmo en el PDF (como las tabs oficiales de Ultimate Guitar)
+El PDF dibuja, debajo de la tab, el ritmo de cada nota, como las tabs oficiales de Ultimate Guitar
+(Guitar Pro):
+- Plicas (corta para la blanca, ninguna para la redonda), barras que unen las corcheas y semicorcheas
+  del mismo tiempo, banderas en las notas sueltas y puntillos.
+- Dentro de la tab: silencios (redonda, blanca, negra, corchea, semicorchea), ligaduras sobre la cuerda
+  (también entre compases) y ♩ = tempo sobre el primer compás.
+- Duraciones: el fin real de cada nota (`times`), redondeado al hueco más cercano y cortado en el ataque
+  siguiente (`build_rhythm` / `rhythm_from_tab`); se escriben con figuras de 4/4 (`split_figures`). Una
+  nota editada a mano (sin tiempo real) dura hasta la siguiente.
+- Espaciado: cada columna mide lo que necesita su cifra (`layout_rows`); el número de compases por fila varía.
+- Signos dibujados con trazos propios (sin fuente musical). Tests: `tests/test_ritmo.py`, `tests/test_pdf_ritmo.py`.
+
 ## Tab en texto (botón "Descargar texto")
 Descarga la misma tab que el PDF como texto ASCII (`.txt`), para pegarla en un foro o un editor.
 Formato según `docs/notacion_tab.md` (guía de notación de tab de Ultimate Guitar):
@@ -111,7 +124,7 @@ Formato según `docs/notacion_tab.md` (guía de notación de tab de Ultimate Gui
 - Dos notas seguidas en la misma cuerda llevan un `-` entre ellas (si no, `3` y `3` se leerían `33`); `5h7` va junto.
   Por eso la separación de columnas da el ritmo de forma aproximada, no exacta.
 - Se juntan compases en una línea mientras quepan en 60 caracteres; un compás más ancho va solo en su línea.
-- Igual que el PDF: no da duraciones, solo la posición de cada nota en el compás.
+- Sin duraciones, como las tabs de texto de Ultimate Guitar: el ritmo va solo en el PDF.
 - API: `POST /api/txt` (mismo cuerpo que `/api/pdf`) y `GET /api/projects/{id}/txt`. La copia offline guarda
   `<título>.txt` junto al PDF; offline se descarga esa copia (sin los cambios hechos offline).
 - Código: `render_text` en `pipeline.py`; tests en `tests/test_texto.py`.
@@ -256,7 +269,8 @@ basta borrar la carpeta. `iniciar.bat` también instala `setuptools<81`: con uno
 - La digitación es una propuesta (minimiza movimiento de mano), no la del bajista.
 - Solo bajo de 4 cuerdas, afinación estándar, compás 4/4, rejilla de semicorchea.
 - Máximo 2 notas simultáneas; las marcas h/p son una estimación del audio.
-- No muestra duraciones, solo la posición de cada nota en el compás.
+- Duraciones solo en el PDF; tienden a salir 1 semicorchea cortas (más silencios cortos de la cuenta).
+- No detecta slides.
 - Errores de octava y notas falsas son esperables; por eso la edición manual.
 - Si el BPM detectado es incorrecto (mitad o doble), escríbelo a mano.
 - La rejilla tiene paso fijo (un solo tempo). El tempo de `beat_track` se afina con los ataques

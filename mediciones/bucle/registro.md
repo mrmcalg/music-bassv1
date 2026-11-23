@@ -136,7 +136,7 @@ con `--excluir Odisseo` (ver `CLAUDE.md`).
 
 ---
 
-# Estado al cierre de la sesión (2026-11-21)
+# Estado al cierre de la sesión (2026-11-21) (superado: ver el último al final del archivo)
 
 Hecho (todo con criterio fijado antes de medir y evaluación a ciegas):
 - Evaluación a ciegas (`herramientas/evaluar_a_ciegas.py`): la app corre de cero, sin la canción en
@@ -166,5 +166,111 @@ Donde quedamos / siguiente paso:
    negra partida ya conocida; la regla del umbral de ataque no generalizó a Odisseo).
 3. Evaluador: comparar también la segunda voz (dobles cuerdas, The Strokes c.172-198) y la digitación
    (cuerda/traste; las dos referencias la traen).
-4. Hammer-on / pull-off: el lector ya los lee, pero ninguna de las dos tabs los tiene; hace falta una tab
-   oficial con h/p para medirlos.
+4. Hammer-on / pull-off: el lector ya los lee. Corrección (2026-11-22): la tab de The Strokes sí trae
+   3 hammer-on y 1 pull-off (y 40 slides); Odisseo, ninguno. Son pocos para medir. El usuario decidió
+   no darles prioridad (se usan poco en bajo).
+
+# Sesión 2026-11-22
+
+## Diagnóstico de `faltan` en The Strokes (sin cambios de código)
+
+Clasificación de las 192 `faltan` de `../ciegas/strokes_stem.json` (scripts en el scratchpad de la sesión):
+- 83 en el final (c.181-197, desde ~263 s): el stem de bajo casi no suena ahí (graves 49 dB por debajo
+  del resto, en todos los stems). La tab oficial sigue; el audio no. No es un error de la app: conviene
+  que el evaluador las separe o corte la referencia donde el stem calla.
+- 74 repeticiones de la misma nota fundidas en una nota larga (en Odisseo, 38: también la primera causa).
+  De esas 74: 21 no las ve ninguna corrida de Basic Pitch, 26 solo una (el consenso pide 2) y 27 dos o
+  más. Con el consenso que eligió la auto-mejora (`consensus_tol` 0.11) llegan 33 y se pierden después:
+  4 por `min_len` (duran 0.058-0.075 s), 5 en la auditoría (2 por la regla de duplicadas) y 24 al
+  ajustar a la rejilla (`quantize`). Esto último está sin confirmar: el script buscaba el ataque con
+  tolerancia de 0.11 s, que puede tomar la nota vecina. Siguiente paso posible para el bucle.
+- 23 sin nada sonando en la app, 7 dentro de una nota larga de otra altura, 5 segunda voz de doble cuerda.
+
+## Ritmo de la tab, parte 1: duraciones y silencios (2026-11-22)
+
+Para dibujar figuras y silencios como Ultimate Guitar (partes siguientes: PDF con plicas, barras,
+silencios y tempo; línea de ritmo en el texto; slides cuando se detecten).
+- `pipeline.build_rhythm` / `rhythm_from_tab`: por compás, [inicio, duración, nota|liga|silencio] en
+  semicorcheas. El fin real de cada nota se redondea al hueco más cercano y se corta en el ataque
+  siguiente. Sin umbrales nuevos. Una nota editada en la web (sin tiempo real) dura hasta la siguiente.
+- `pipeline.split_figures`: escribe una duración en figuras habituales de 4/4, ligadas si hace falta.
+- Medido contra las tabs oficiales (notas que coinciden en tiempo y altura):
+
+| canción | fin real redondeado | hasta la nota siguiente |
+|---|---|---|
+| The Strokes (`strokes_stem.json`, hasta 263 s) | 624/893 (69.9 %) | 594/893 (66.5 %) |
+| Odisseo (`004.json`, referencia releída con `leer_tab_ug.py`) | 276/425 (64.9 %) | 246/425 (57.9 %) |
+
+  - Casi todos los errores son de ±1 semicorchea. La app tiende a quedarse corta en 1 (The Strokes: 127
+    de -1 contra 20 de +1; Odisseo: 59 contra 36). Corregir ese sesgo sería un umbral nuevo: fijarlo en
+    una canción y validarlo en la otra.
+- 46 tests pasan (`tests/test_ritmo.py`, 13 nuevos).
+
+## Ritmo de la tab, parte 2: PDF (2026-11-22)
+
+- `render_pdf` dibuja debajo de la tab el ritmo de cada nota: plicas (corta para la blanca, ninguna para
+  la redonda), barras que unen corcheas y semicorcheas del mismo tiempo, banderas y puntillos. Dentro
+  de la tab: silencios, ligaduras sobre la cuerda y ♩ = tempo sobre el primer compás. Trazos propios,
+  sin fuente musical (Bravura es `.otf` con contornos CFF y reportlab no la carga).
+- Espaciado nuevo (`layout_rows`): cada hueco mide lo que necesita su cifra y la fila se estira al
+  ancho. Ya no se encima "10" con la cifra de al lado; el número de compases por fila varía.
+- Las duraciones salen de `times`/`t0`/`step`. `app.py` los pasa en las tres llamadas, y la web los
+  manda a `/api/pdf`. Sin ellos (tab vieja), cada nota dura hasta la siguiente.
+- Revisado a ojo con las tabs de `strokes_stem.json` y `004.json`. En Odisseo salen muchos silencios
+  de semicorchea: la app corta las notas antes de tiempo (ver el sesgo de -1 de la parte 1).
+- 55 tests pasan (`tests/test_pdf_ritmo.py`, 9 nuevos).
+
+## Ritmo de la tab, parte 3: texto (2026-11-22), deshecha
+
+- Se probó una línea de ritmo con letras en español (r b n c s) bajo la tab de texto. El usuario la
+  descartó: Ultimate Guitar no usa esas letras, y sus tabs de texto no traen ritmo. Decisión: la tab
+  de texto queda como en UG (solo cifras); el ritmo va solo en el PDF. Código y tests quitados.
+- Siguiente en esta línea de trabajo: slides (40 en la tab de The Strokes; la app aún no los detecta).
+
+## Slides (2026-11-23): lector corregido, detector sin validar
+
+Lector de tabs (`herramientas/leer_tab_ug.py`, solo mide):
+- Perdía slides. (1) El cruce de la raya con la línea caía sobre una barra de compás tapada: límite 12
+  -> 16 columnas. (2) Las rayas largas tienen más columnas por fila: el ancho admitido crece con la
+  distancia entre notas (`max(9, 3 + distancia/8)`). (3) Una raya recta manda sobre un arco leído
+  como h/p. (4) Nuevo `_raya_al_final`: un slide que cruza el salto de renglón ("10\" ... "\3")
+  marca la primera nota de esa cuerda en el renglón siguiente.
+- The Strokes: 40 -> 54 slides. Los 2 "hammer-on" corregidos eran slides; quedan 1 hammer-on y 1
+  pull-off en las dobles cuerdas del final (c.172+), probablemente también slides mal leídos. La tab
+  de The Strokes no tiene h/p de verdad (corrige la nota del 2026-11-21). `referencia.json`
+  regenerada: solo cambia `tecnica`.
+- Odisseo: 0 slides y 1024 ataques, como antes; `tests/test_leer_tab_ug.py` pasa.
+
+Cómo suena un slide (The Strokes): la f0 se desliza 0.1-0.3 s antes de la nota de llegada, pasando
+por los semitonos intermedios. La app ahí mete notas intermedias falsas (43 -> 45 -> 48).
+
+Detectores probados (scripts en el scratchpad de la sesión), contra los 49 slides antes de 263 s:
+- Tramas de f0 entre las dos notas de la app: no separa (umbral 5: 29/46 slides, 26/57 falsos;
+  los falsos son sobre todo las notas intermedias falsas dentro del mismo slide).
+- Tramos de f0 continuos (pasos <= 0.5 semitono por trama, >= 2 semitonos): 37 tramos, 26 con
+  slide (70 %), 26/49 slides hallados. Se escapan los rápidos (41 -> 38 en 2-3 tramas).
+- Odisseo (tab sin slides): 37 tramos, todos falsas alarmas tal cual. Casi todos miden 2.0-2.6
+  semitonos; los slides de The Strokes, casi todos más. Un mínimo de ~2.6 dejaría ~7 en Odisseo,
+  PERO ese valor ya se vio con los datos de Odisseo: Odisseo no sirve para validarlo. Hace falta
+  una tercera canción con tab oficial de UG (mejor si tiene slides) y su stem.
+- Sin cambios en `pipeline.py` por los slides.
+
+# Estado al cierre de la sesión (2026-11-23)
+
+Hecho en 2026-11-22/23 (detalle en las secciones de arriba):
+- PDF con ritmo como las tabs oficiales de UG: plicas, barras, banderas, puntillos, silencios,
+  ligaduras y ♩ = tempo, con espaciado sin cifras encimadas. La tab de texto queda sin ritmo, como UG.
+- Lector de tabs: slides corregidos (The Strokes 40 -> 54). La tab de The Strokes no tiene h/p reales.
+- Diagnóstico de `faltan` en The Strokes y de cómo suena un slide. Sin cambios en `pipeline.py` por
+  ninguno de los dos.
+
+Líneas base sin cambios (la transcripción no se tocó): las de la tabla del cierre del 2026-11-21.
+
+Siguiente, en este orden (acordado con el usuario):
+1. Evaluador: separar las `faltan` donde el stem calla (final de The Strokes, desde ~263 s: 83 de 192).
+   Solo medición.
+2. Iteración 005: notas repetidas que la app junta en una sola (primera causa real de `faltan`: 74 en
+   The Strokes, 38 en Odisseo). Primero confirmar dónde se pierden las 24 que caen en `quantize`.
+3. Slides: bloqueado hasta tener una tercera canción con tab oficial de UG (PDF) y stem.
+4. Después: sesgo de -1 semicorchea en las duraciones, notas partidas (65 `sobran` en The Strokes),
+   segunda voz y digitación en el evaluador, "h"/"p" que toca la barra en el PDF.
