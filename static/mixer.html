@@ -35,6 +35,12 @@
   button.sm[aria-pressed="true"] { background: var(--amber); color: #fff; border-color: var(--amber); }
   button.sm.solo[aria-pressed="true"] { background: var(--play); border-color: var(--play); }
   .panel { background: var(--panel); border-radius: 6px; padding: 14px 16px; margin: 0 0 14px; }
+  /* controles fijos arriba al bajar por la tablatura */
+  .panel.controls { position: sticky; top: 0; z-index: 10; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  #mix { margin-top: 10px; }
+  #mix summary { cursor: pointer; font-size: .9rem; font-weight: 700; color: var(--ink); padding: 4px 0; }
+  #mix summary span { font-weight: 400; color: var(--muted); font-size: .82rem; }
+  #mix .strips { margin-top: 8px; max-height: 45vh; overflow-y: auto; }
   .prow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .time { font: 600 .9rem var(--mono); color: var(--muted); min-width: 4.5em; }
   #seek { flex: 1 1 240px; accent-color: var(--teal); }
@@ -49,7 +55,7 @@
   .strip .row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
   .strip input[type=range] { flex: 1; accent-color: var(--teal); min-width: 0; }
   .strip .pct { font: .75rem var(--mono); color: var(--muted); width: 3em; text-align: right; }
-  #diag { font: .78rem var(--mono); color: var(--muted); white-space: pre-wrap; margin: 8px 0 0; }
+  #diag { font: .78rem var(--mono); color: var(--muted); white-space: pre-wrap; margin: 0; }
   svg.tab { display: block; width: 100%; height: auto; }
   svg.tab text { font-family: var(--mono); user-select: none; }
   svg.tab .st { stroke: var(--ink); }
@@ -76,7 +82,7 @@
   <p id="status" role="status">Cargando…</p>
 
   <section id="app" style="display:none">
-    <div class="panel">
+    <div class="panel controls">
       <div class="prow">
         <button type="button" id="play" disabled>▶ Reproducir</button>
         <span class="time" id="tcur">0:00</span>
@@ -88,10 +94,13 @@
         <label>Ajuste tab/audio (ms) <input type="number" id="nudge" value="0" step="10"></label>
         <label>Volumen general <input type="range" id="master" min="0" max="1.5" step="0.01" value="1"></label>
       </div>
+      <details id="mix">
+        <summary>Volumen por instrumento <span id="mixsum"></span></summary>
+        <div class="strips" id="strips"></div>
+      </details>
     </div>
 
     <div class="panel">
-      <div class="strips" id="strips"></div>
       <p id="diag"></p>
     </div>
 
@@ -198,7 +207,7 @@ function makeStrip(c) {
   el.className = "strip" + (c.synth ? " synth" : "");
   el.innerHTML = `<b></b><small></small>
     <div class="row"><input type="range" min="0" max="1.5" step="0.01" aria-label="Volumen"><span class="pct"></span></div>
-    <div class="row"><button type="button" class="sm mute" aria-pressed="false">Silenciar</button>${c.synth ? "" : '<button type="button" class="sm solo" aria-pressed="false">Solo</button>'}</div>`;
+    <div class="row"><button type="button" class="sm mute" aria-pressed="false">Silenciar</button><button type="button" class="sm solo" aria-pressed="false">Solo</button></div>`;
   el.querySelector("b").textContent = c.label;
   el.querySelector("small").textContent = c.note || "";
   c.el = el;
@@ -207,13 +216,15 @@ function makeStrip(c) {
   rng.value = c.vol; pct.textContent = Math.round(c.vol * 100) + "%";
   rng.addEventListener("input", () => { c.vol = +rng.value; pct.textContent = Math.round(c.vol * 100) + "%"; applyGains(); });
   el.querySelector(".mute").addEventListener("click", () => { c.muted = !c.muted; applyGains(); });
-  const solo = el.querySelector(".solo");
-  if (solo) solo.addEventListener("click", () => { c.solo = !c.solo; applyGains(); });
+  // activar Solo quita el silencio de ese canal: el sintetizador arranca silenciado y si no, Solo no sonaría
+  el.querySelector(".solo").addEventListener("click", () => { c.solo = !c.solo; if (c.solo) c.muted = false; applyGains(); });
   $("strips").appendChild(el);
 }
 
 function applyGains() {
-  const anySolo = chans.some((c) => c.solo && !c.synth);
+  // Solo en un stem no apaga el sintetizador (sirve para comparar bajo real y tab);
+  // Solo en el sintetizador sí apaga los stems que no estén en solo.
+  const anySolo = chans.some((c) => c.solo);
   for (const c of chans) {
     const audible = !c.muted && (c.synth || !anySolo || c.solo);
     if (c.gain) c.gain.gain.value = audible ? c.vol : 0;
@@ -223,7 +234,20 @@ function applyGains() {
     const s = c.el.querySelector(".solo");
     if (s) s.setAttribute("aria-pressed", String(c.solo));
   }
+  // resumen en la cabecera del desplegable: se ve qué está silenciado o en solo sin abrirlo
+  const tag = [];
+  const solos = chans.filter((c) => c.solo).map((c) => c.label);
+  if (solos.length) tag.push("solo: " + solos.join(", "));
+  const mutes = chans.filter((c) => c.muted).map((c) => c.label);
+  if (mutes.length) tag.push("silenciado: " + mutes.join(", "));
+  $("mixsum").textContent = tag.length ? "· " + tag.join(" · ") : "";
 }
+
+/* el desplegable recuerda si lo dejaste abierto (solo en este navegador) */
+try { $("mix").open = localStorage.getItem("basstab-mix-open") === "1"; } catch (e) { /* sin almacenamiento */ }
+$("mix").addEventListener("toggle", () => {
+  try { localStorage.setItem("basstab-mix-open", $("mix").open ? "1" : "0"); } catch (e) { /* sin almacenamiento */ }
+});
 
 async function loadStemsOffline(p) {
   const names = (p.stems || []).slice().sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99);
@@ -401,7 +425,8 @@ function updateView() {
     lastRow = c.row;
     if ($("follow").checked && playing) {
       const r = ov.p.getBoundingClientRect();
-      if (r.top < 90 || r.bottom > innerHeight - 90) scrollBy({ top: r.top - innerHeight * 0.35, behavior: "smooth" });
+      const bar = Math.max(0, document.querySelector(".panel.controls").getBoundingClientRect().bottom);   // controles fijos tapan esa franja
+      if (r.top < bar + 20 || r.bottom > innerHeight - 90) scrollBy({ top: r.top - (bar + (innerHeight - bar) * 0.3), behavior: "smooth" });
     }
   }
 }

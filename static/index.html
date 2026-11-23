@@ -80,6 +80,8 @@
   .bar p { margin: 0; color: var(--muted); font-size: .95rem; }
 
   .player { background: var(--panel); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 14px; }
+  /* controles fijos arriba al bajar por la tablatura */
+  .player { position: sticky; top: 0; z-index: 10; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
   .prow { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
   .prow.opts { align-items: flex-end; }
   #play { min-width: 150px; }
@@ -546,8 +548,9 @@ function update() {
 
 function keepInView() {
   const r = ov.p.getBoundingClientRect();
-  if (r.top < 90 || r.bottom > window.innerHeight - 90) {
-    window.scrollBy({ top: r.top - window.innerHeight * 0.35, behavior: "smooth" });
+  const bar = Math.max(0, document.querySelector(".player").getBoundingClientRect().bottom);   // controles fijos tapan esa franja
+  if (r.top < bar + 20 || r.bottom > window.innerHeight - 90) {
+    window.scrollBy({ top: r.top - (bar + (window.innerHeight - bar) * 0.3), behavior: "smooth" });
   }
 }
 
