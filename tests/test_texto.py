@@ -73,13 +73,30 @@ def test_notas_seguidas_en_cuerdas_distintas_no_llevan_separador():
     assert g.startswith("G|-5")
 
 
-def test_marca_de_ligado_antes_de_la_nota():
+def test_marca_de_ligado_antes_de_la_nota(monkeypatch):
+    monkeypatch.setattr(pipeline, "MARCAR_LIGADOS", True)
     medida = compas({0: [A, 5], 1: [A, 7]})
     arts = [[None] * pipeline.SLOTS]
     arts[0][1] = "h"
     txt = pipeline.render_text([medida], arts=arts)
     a = sistemas(txt)[0][2]
     assert a.startswith("A|5h7-")
+    assert "h = hammer-on" in txt.split("G|")[0]
+
+
+def test_sin_marcas_de_ligado_por_defecto(monkeypatch):
+    from reportlab import rl_config
+    monkeypatch.setattr(rl_config, "invariant", 1)   # PDF sin fecha ni id: se puede comparar byte a byte
+    # Las h/p de legato_flags eran casi todas falsas (registro, "Slides: detector validado en Metric"):
+    # no se dibujan, ni siquiera las de proyectos guardados con arts.
+    assert pipeline.MARCAR_LIGADOS is False
+    medida = compas({0: [A, 5], 1: [A, 7]})
+    arts = [[None] * pipeline.SLOTS]
+    arts[0][1] = "h"
+    txt = pipeline.render_text([medida], arts=arts)
+    assert sistemas(txt)[0][2].startswith("A|5-7-")
+    assert "hammer-on" not in txt
+    assert pipeline.render_pdf([medida], arts=arts) == pipeline.render_pdf([medida])
 
 
 def test_doble_cuerda_en_la_misma_columna():
@@ -98,7 +115,6 @@ def test_cabecera_y_leyenda():
     assert "E A D G" in cab
     assert "4/4" in cab
     assert "165 BPM" in cab
-    assert "h = hammer-on" in cab and "p = pull-off" in cab
     assert "semicorchea" in cab
     assert all(len(ln) <= 60 for ln in cab.splitlines()[1:])   # el titulo es del usuario
 

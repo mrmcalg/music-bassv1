@@ -10,6 +10,7 @@ const TabCore = (() => {
   const MAXF = 24;                 // traste máximo aceptado al editar
   const JUMP = 4;                  // salto "grande": 4 o más trastes entre notas pulsadas
   const GAP = 16, TOP = 28, MEASURE_W = 240, LEFT = 22, BOTTOM_PAD = 34;
+  const MARCAR_LIGADOS = false;    // igual que pipeline.MARCAR_LIGADOS: las h/p estimadas eran casi todas falsas
   const ROW_H = TOP + GAP * 3 + BOTTOM_PAD;
 
   /* ---------- geometría ---------- */
@@ -86,8 +87,10 @@ const TabCore = (() => {
   // web y el PDF muestran el mismo ritmo. tests/test_tabcore_ritmo.py compara las dos versiones.
 
   // Por compás, [inicio, duración, "nota" | "liga" | "silencio"] en semicorcheas. El fin real de cada
-  // nota (times) se redondea al hueco más cercano y se corta en el ataque siguiente; una nota sin tiempo
-  // real (editada a mano) suena hasta la siguiente. Mínimo una semicorchea.
+  // nota (times), corrido FIN_ADELANTO semicorcheas, se redondea al hueco más cercano y se corta en el
+  // ataque siguiente; una nota sin tiempo real (editada a mano) suena hasta la siguiente. Mínimo una
+  // semicorchea.
+  const FIN_ADELANTO = 0.25;       // igual que pipeline.FIN_ADELANTO
   function buildRhythm(data) {
     const nM = data.measures.length, total = nM * SLOTS;
     const reales = data.times != null && data.t0 != null && data.step != null;
@@ -96,7 +99,7 @@ const TabCore = (() => {
       if (!n) return;
       const h = m * SLOTS + k, tt = reales && data.times[m] && data.times[m][k];
       ks.push(h);
-      fin[h] = tt ? Math.round((tt[1] - data.t0) / data.step) : null;
+      fin[h] = tt ? Math.round((tt[1] - data.t0) / data.step + FIN_ADELANTO) : null;
     }));
     ks.sort((a, b) => a - b);
     const sonido = new Array(total).fill(null);           // "nota", "liga", "sigue" o null (silencio)
@@ -263,7 +266,7 @@ const TabCore = (() => {
           out += `<rect class="nb" x="${x - ew / 2}" y="${ey - 7}" width="${ew}" height="14"/>`;
           out += `<text class="nt x2" x="${x}" y="${ey + 4}" text-anchor="middle">${ex[1]}</text><title>Dos notas a la vez</title>`;
         }
-        const ar = data.arts && data.arts[m] && data.arts[m][k];
+        const ar = MARCAR_LIGADOS && data.arts && data.arts[m] && data.arts[m][k];
         if (ar) {                                            // h / p sobre la cuerda, antes de la nota
           out += `<text class="ar" x="${x - w / 2 - 4}" y="${y - 6}" text-anchor="end">${ar}</text>`;
           out += `<title>${ar === "h" ? "Hammer-on (ligado ascendente)" : "Pull-off (ligado descendente)"}</title>`;
@@ -368,7 +371,7 @@ const TabCore = (() => {
 
   return {
     SLOTS, STRING_ROWS, THICKNESS, OPEN, NAMES, MAXF, JUMP, GAP, TOP, MEASURE_W, LEFT, BOTTOM_PAD, ROW_H,
-    perRow, origin, cellX, jumpSet, slotTime, buildEvents, posAtTime, timeAtPos, lastEventAtOrBefore,
+    MARCAR_LIGADOS, perRow, origin, cellX, jumpSet, slotTime, buildEvents, posAtTime, timeAtPos, lastEventAtOrBefore,
     buildRhythm, splitFigures, rhythmFigures, beamGroups,
     renderTab, updateCursor, makeSynth,
   };

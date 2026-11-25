@@ -44,9 +44,17 @@ def test_la_nota_se_corta_en_el_ataque_siguiente():
 
 
 def test_el_fin_se_redondea_al_hueco_mas_cercano():
-    notas = {0: (T0, T0 + 2.4 * STEP, 40, 0.8), 8: (T0 + 8 * STEP, T0 + 15.6 * STEP, 40, 0.8)}
+    notas = {0: (T0, T0 + 2.2 * STEP, 40, 0.8), 8: (T0 + 8 * STEP, T0 + 15.6 * STEP, 40, 0.8)}
     assert pipeline.build_rhythm(notas, 1, T0, STEP) == [[[0, 2, "nota"], [2, 6, "silencio"],
                                                           [8, 8, "nota"]]]
+
+
+def test_el_fin_se_corre_un_cuarto_de_semicorchea_antes_de_redondear():
+    # Basic Pitch cierra la nota un poco antes de que se suelte (registro, "Duraciones", 2026-11-25)
+    assert pipeline.FIN_ADELANTO == 0.25
+    notas = {0: (T0, T0 + 2.3 * STEP, 40, 0.8), 8: (T0 + 8 * STEP, T0 + 10.2 * STEP, 40, 0.8)}
+    assert pipeline.build_rhythm(notas, 1, T0, STEP) == [[[0, 3, "nota"], [3, 5, "silencio"],
+                                                          [8, 2, "nota"], [10, 6, "silencio"]]]
 
 
 def test_una_nota_dura_al_menos_una_semicorchea():

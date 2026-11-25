@@ -260,7 +260,7 @@
       <li><i style="background: var(--play)"></i>en el bajo virtual: lo que tocaste tú</li>
       <li><i style="background: var(--play); width: 4px"></i>posición en el compás</li>
       <li><i style="border: 2px solid var(--amber)"></i>salto de 4 o más trastes respecto a la nota anterior</li>
-      <li><b style="color: var(--amber); font: 700 12px var(--mono)">h</b> / <b style="color: var(--amber); font: 700 12px var(--mono)">p</b> ligado: hammer-on o pull-off (no se vuelve a pulsar)</li>
+      <li id="leyendaLigado" hidden><b style="color: var(--amber); font: 700 12px var(--mono)">h</b> / <b style="color: var(--amber); font: 700 12px var(--mono)">p</b> ligado: hammer-on o pull-off (no se vuelve a pulsar)</li>
       <li><i style="background: var(--note); opacity: .95"></i>dos cifras en la misma columna: se tocan a la vez</li>
     </ul>
 
@@ -465,8 +465,10 @@ function updateMeta(jumps) {
   const notes = data.measures.reduce((a, ms) => a + ms.filter(Boolean).length, 0);
   $("meta").textContent = "Aprox. " + data.bpm + " BPM · " + data.measures.length + " compases · " +
     notes + " notas · " + jumps + (jumps === 1 ? " salto" : " saltos") + " de " + JUMP + "+ trastes";
-  const nh = (data.arts || []).reduce((t, ms) => t + ms.filter((x) => x === "h").length, 0);
-  const np = (data.arts || []).reduce((t, ms) => t + ms.filter((x) => x === "p").length, 0);
+  const arts = TabCore.MARCAR_LIGADOS ? (data.arts || []) : [];   // h/p apagadas (ver tabcore.js)
+  $("leyendaLigado").hidden = !TabCore.MARCAR_LIGADOS;
+  const nh = arts.reduce((t, ms) => t + ms.filter((x) => x === "h").length, 0);
+  const np = arts.reduce((t, ms) => t + ms.filter((x) => x === "p").length, 0);
   const nx = (data.extras || []).reduce((t, ms) => t + ms.filter(Boolean).length, 0);
   const extra = [];
   if (nh) extra.push(nh + " hammer-on");

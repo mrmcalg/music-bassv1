@@ -18,6 +18,10 @@ Por defecto usa los mismos ajustes que el flujo n8n: bass_only (salvo --mezcla),
   la cancion no aporta a sus propios parametros de partida. El learned_params.json real no se toca;
 - la alineacion con la referencia (bpm y compas 1) se busca de cero sobre la tab obtenida, en un rango
   de tempo amplio (no el de una cancion concreta).
+
+`faltan_stem_mudo` (solo sin --mezcla): cuantas `faltan` caen donde el stem calla (la tab sigue pero el
+audio no tiene la nota). No son fallos de la app; `faltan` las sigue incluyendo, para comparar con
+corridas anteriores.
 """
 import argparse
 import hashlib
@@ -96,6 +100,35 @@ def desfase_rejilla(result, ref, T, P, tol=0.07, tramos=6):
             "por_tramo": [int(np.median(p)) for p in partes], "notas": len(d)}
 
 
+# Umbral fijado con The Strokes (su final, desde ~263 s, casi no suena en el stem) y validado sin
+# reajustar en Odisseo, cuyo stem suena entero: 0 de sus 105 `faltan` quedan debajo. Las `faltan` de
+# The Strokes donde el stem suena estan a -6 dB o mas (p10); las del final, casi todas debajo de -20.
+UMBRAL_MUDO_DB = -20.0
+
+
+def faltan_stem_mudo(faltan_lista, y, sr, T, P, umbral_db=UMBRAL_MUDO_DB, vent=0.15, hop=512):
+    """Cuantas `faltan` caen donde el stem calla: la tab sigue pero el audio no tiene esa nota.
+
+    Nivel = RMS maximo en los `vent` s que siguen al ataque esperado, en dB respecto al percentil 95
+    del RMS del stem entero. Por debajo de `umbral_db` la nota no se cuenta como fallo de la app.
+    faltan_lista: (compas, corchea dentro del compas, midi), como la devuelve medir()."""
+    import numpy as np
+    if not faltan_lista:
+        return 0
+    n = len(y) // hop
+    rms = np.sqrt(np.mean(np.asarray(y[:n * hop], dtype=np.float64).reshape(n, hop) ** 2, axis=1))
+    ref = np.percentile(rms, 95) + 1e-12
+    mudas = 0
+    for comp, r, _midi in faltan_lista:
+        te = T + ((comp - 1) * 8 + r) * P
+        a = max(0, int(te * sr / hop))
+        b = min(n, int((te + vent) * sr / hop) + 1)
+        nivel = rms[a:b].max() if b > a else 0.0
+        if 20 * np.log10(nivel / ref + 1e-12) < umbral_db:
+            mudas += 1
+    return mudas
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("audio", type=Path)
@@ -139,6 +172,8 @@ def main():
     P = 60.0 / bpm / 2
     met = medir(notas, ref, T, P)
     met["rejilla"] = desfase_rejilla(result, ref, T, P)
+    # Con --mezcla, y es la cancion completa: no dice si el bajo calla. Solo se mide con el stem.
+    met["faltan_stem_mudo"] = None if a.mezcla else faltan_stem_mudo(met["faltan_lista"], y, sr, T, P)
 
     salida = {
         "audio": str(a.audio), "sha256": sha256(a.audio), "modo": "mezcla" if a.mezcla else "stem",
@@ -161,6 +196,9 @@ def main():
     print(" ".join(c.rjust(11) for c in cols))
     print(" ".join(str(met[c]).rjust(11) for c in cols))
     print("sobran:", met["sobran_donde"], "| faltan:", met["faltan_por_figura"])
+    if met["faltan_stem_mudo"] is not None:
+        print(f"faltan donde el stem calla (< {UMBRAL_MUDO_DB:.0f} dB): {met['faltan_stem_mudo']}; "
+              f"faltan con sonido: {met['faltan'] - met['faltan_stem_mudo']}")
     print("rejilla:", met["rejilla"])
     print(f"app: {t_app:.0f} s. Detalle en {a.salida}")
 

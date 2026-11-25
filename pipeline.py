@@ -643,6 +643,13 @@ def build_extras(extras, measures):
     return out
 
 
+# Las 'h'/'p' que salen de legato_flags son casi todas falsas: Odisseo 155 marcas sin ningun h/p en su
+# tab, Metric 123, The Strokes 42 (mediciones/bucle/registro.md, "Slides: detector validado en Metric").
+# Apagadas hasta tener un detector que funcione: no se generan ni se dibujan (tampoco las de proyectos
+# guardados). static/tabcore.js tiene el mismo interruptor. legato_flags sigue eligiendo cuerda/traste.
+MARCAR_LIGADOS = False
+
+
 def build_arts(slots, measures, legato):
     """Marca 'h' (hammer-on) o 'p' (pull-off) a partir de las banderas de ligado."""
     out = [[None] * SLOTS for _ in measures]
@@ -672,11 +679,17 @@ def build_times(slots, n_measures):
     return times
 
 
+# Basic Pitch cierra la nota un poco antes de que el bajista la suelte: sin esto la tab sale 1 semicorchea
+# corta mucho mas a menudo que larga. Fijado en The Strokes y validado en Odisseo sin reajustar
+# (mediciones/bucle/registro.md, "Duraciones: sesgo de -1 semicorchea"). static/tabcore.js usa el mismo valor.
+FIN_ADELANTO = 0.25      # semicorcheas que se corre el fin real antes de redondearlo
+
+
 def build_rhythm(slots, n_measures, t0, step):
     """Ritmo de la voz principal, compas a compas: [[inicio, duracion, tipo], ...] en semicorcheas.
 
     tipo: "nota" (ataque), "liga" (sigue sonando la nota del compas anterior) o "silencio".
-    El fin de cada nota se redondea al hueco mas cercano y se corta en el ataque siguiente (el bajo
+    El fin de cada nota, corrido FIN_ADELANTO, se redondea al hueco mas cercano y se corta en el ataque siguiente (el bajo
     es una sola voz; la segunda voz de una doble cuerda dura lo mismo). Minimo una semicorchea.
     Una nota con fin None (sin tiempo real) suena hasta el ataque siguiente."""
     total = n_measures * SLOTS
@@ -684,7 +697,7 @@ def build_rhythm(slots, n_measures, t0, step):
     orden = sorted(k for k in slots if 0 <= k < total)
     for i, k in enumerate(orden):
         tope = orden[i + 1] if i + 1 < len(orden) else total
-        fin = tope if slots[k][1] is None else int(round((slots[k][1] - t0) / step))
+        fin = tope if slots[k][1] is None else int(round((slots[k][1] - t0) / step + FIN_ADELANTO))
         fin = min(max(fin, k + 1), tope)
         sonido[k] = "nota"
         for h in range(k + 1, fin):
@@ -815,7 +828,7 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
     legato = legato_flags(y, sr, slots, legato_ratio)
     measures = build_measures(slots, legato)
     extra_pos = build_extras(extras, measures)
-    arts = build_arts(slots, measures, legato)
+    arts = build_arts(slots, measures, legato) if MARCAR_LIGADOS else [[None] * SLOTS for _ in measures]
     n_h = sum(a == "h" for ms in arts for a in ms)
     n_p = sum(a == "p" for ms in arts for a in ms)
     log.info("Compases generados: %d | dobles cuerdas: %d | hammer-on: %d, pull-off: %d | "
@@ -1031,6 +1044,8 @@ def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=
     from reportlab.lib.pagesizes import A4
     from reportlab.pdfgen import canvas
 
+    if not MARCAR_LIGADOS:
+        arts = None
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
     W, H = A4
@@ -1048,8 +1063,8 @@ def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=
     c.drawString(margin, H - margin - 14, sub)
     c.drawString(margin, H - margin - 26, "Generada automáticamente: revisar antes de tocar. Debajo de la tab, "
                                           "el ritmo de cada nota.")
-    c.drawString(margin, H - margin - 38, "h = hammer-on, p = pull-off; dos cifras en la misma columna "
-                                          "suenan a la vez.")
+    c.drawString(margin, H - margin - 38, ("h = hammer-on, p = pull-off; d" if MARCAR_LIGADOS else "D")
+                 + "os cifras en la misma columna suenan a la vez.")
     y = H - margin - 70
     previa = None                                          # (x, cuerda, fila) de la nota que suena
 
@@ -1149,11 +1164,14 @@ def render_text(measures, title="Tablatura de bajo", bpm=None, extras=None, arts
     y lineas de `width` caracteres como maximo (un compas mas ancho que eso va solo en su linea).
     Mismos datos que render_pdf. Sin ritmo, como las tabs de texto de Ultimate Guitar: las
     duraciones solo van en el PDF."""
+    if not MARCAR_LIGADOS:
+        arts = None
     sub = "Afinacion: E A D G (estandar) | 4/4" + (f" | aprox. {bpm:.0f} BPM" if bpm else "")
     out = [title, sub,
-           "Generada automaticamente: revisar antes de tocar.",
-           "h = hammer-on, p = pull-off.",
-           "Dos cifras en la misma columna suenan a la vez.",
+           "Generada automaticamente: revisar antes de tocar."]
+    if MARCAR_LIGADOS:
+        out.append("h = hammer-on, p = pull-off.")
+    out += ["Dos cifras en la misma columna suenan a la vez.",
            "Cada columna es una semicorchea (16 por compas).",
            "Encima de cada linea, el numero de compas.",
            ""]
