@@ -266,11 +266,182 @@ Hecho en 2026-11-22/23 (detalle en las secciones de arriba):
 
 Líneas base sin cambios (la transcripción no se tocó): las de la tabla del cierre del 2026-11-21.
 
+Descartado (2026-11-24, confirmado por el usuario): que el audio de YouTube y la tab de UG de The
+Strokes estén a destiempo. Lo medido lo respalda: desfase mediano -34/-35/-38 ms y sin deriva entre
+c.17 y c.104 (`mediciones/otras_notas_The Strokes/informe.md`, sección 1). Las `faltan` de The
+Strokes no vienen de un desfase de la referencia.
+
+## Evaluador: faltan donde el stem calla (2026-11-24)
+
+- Nueva métrica `faltan_stem_mudo` en `herramientas/evaluar_a_ciegas.py`: `faltan` cuyo nivel en el
+  stem (RMS máximo en los 0.15 s tras el ataque esperado, relativo al p95 del stem) queda < -20 dB.
+  `faltan` no cambia (sigue comparable con corridas anteriores). Solo sin `--mezcla`.
+- Umbral fijado en The Strokes y validado sin reajustar en Odisseo. The Strokes: las `faltan` antes de
+  263 s están a -6 dB o más (p10); después de 263 s, 81 de 83 quedan < -20 dB. Odisseo: 0 de 105.
+- Sobre las corridas guardadas: `strokes_stem.json` 192 faltan = 81 stem mudo + 111 con sonido;
+  `odisseo_stem.json` 105 = 0 + 105; `004.json` 99 = 0 + 99.
+- `tests/test_stem_mudo.py` (3 tests, audio sintético). 62 tests pasan.
+
+## Notas repetidas fundidas: dónde se pierden (2026-11-24, solo medición, sin cambios de código)
+
+Se reprodujo `build_result` etapa por etapa con los parámetros que eligió la auto-mejora (la tab sale
+idéntica a la corrida a ciegas en las dos canciones). Repetición fundida = `faltan` con sonido que cae
+dentro de una nota de la tab de la misma altura. Nota buscada en cada etapa con ataque a <= 0.07 s.
+
+| causa | The Strokes (70) | Odisseo (39) |
+|---|---|---|
+| la ve solo 1 de 3 corridas (el consenso pide 2) | 31 | 15 |
+| ninguna corrida de Basic Pitch la ve | 29 | 8 |
+| auditoría | 5 | 6 |
+| `min_len` | 1 | 5 |
+| consenso con 2 corridas (agrupada con otra) | 4 | 1 |
+| llega a la rejilla | 0 | 4 |
+
+- `quantize` no pierde ninguna: las 24 del diagnóstico del 2026-11-22 eran un error del script viejo
+  (tolerancia de 0.11 s, tomaba la nota vecina). Corregido aquí.
+- La causa es la detección: Basic Pitch no separa la repetición, o solo la separa una corrida.
+- Dos reglas probadas para recuperarlas (sin cambiar `pipeline.py`), ninguna separa:
+  - Rescatar las de 1 voto dentro de una nota de la misma altura con `attack_ratio >= LEGATO_RATIO`
+    (umbral ya existente): The Strokes 3 reales / 6 falsas; Odisseo 11 / 3, pero solo 14 de 257
+    candidatas pasan. Las reales y las falsas tienen el mismo `attack_ratio` (mediana ~1.0 en las dos).
+  - Valle y subida de la envolvente RMS dentro de las notas largas: ~10 falsas por cada real con
+    cualquier umbral (The Strokes, subida >= 2: 38 reales / 371 falsas; Odisseo: 67 / 324).
+- Umbrales de Basic Pitch (solo medición): el modelo corre una vez por velocidad y los umbrales se
+  aplican sobre esa salida; consenso y `build_result` con los parámetros fijos de la corrida a ciegas
+  (sin nueva búsqueda). Con 0.5/0.3 (los de fábrica) reproduce la línea base exacta. `faltan` y
+  `faltan + sobran` sin las del stem mudo:
+
+| onset / frame | Strokes coinciden | faltan | sobran | f + s | Odisseo coinciden | faltan | sobran | f + s |
+|---|---|---|---|---|---|---|---|---|
+| 0.5 / 0.3 (base) | 884 | 111 | 160 | 271 | 484 | 99 | 98 | 197 |
+| 0.45 / 0.3 | 901 | 88 | 297 | 385 | 479 | 109 | 184 | 293 |
+| 0.4 / 0.3 | 884 | 97 | 453 | 550 | 461 | 136 | 282 | 418 |
+| 0.3 / 0.3 | 834 | 143 | 658 | 801 | 440 | 172 | 417 | 589 |
+| 0.5 / 0.25 | 883 | 103 | 173 | 276 | 487 | 78 | 108 | 186 |
+| 0.4 / 0.25 | 887 | 95 | 481 | 576 | 462 | 118 | 311 | 429 |
+
+  - Bajar `onset_thresh` recupera pocas repeticiones y mete muchas notas falsas: peor en las dos.
+  - `frame_thresh` 0.25: Odisseo mejora (`f + s` 197 -> 186, `coinciden` +3); The Strokes empeora un
+    poco (271 -> 276, `coinciden` -1). No cumple "no empeora ninguna": no se cambia.
+- Sin hipótesis viable, la iteración 005 no se hizo.
+
+## Duraciones: sesgo de -1 semicorchea (2026-11-25)
+
+Medición (scripts en el scratchpad de la sesión): duración de cada nota como la escribe `build_rhythm`
+frente a la tab oficial, en semicorcheas, en las notas que coinciden en tiempo y altura (The Strokes
+hasta 263 s). Oficial = hasta el siguiente ataque o silencio de la referencia.
+- La mediana del residuo (oficial - real) es 0: no es un corrimiento parejo. Gran parte de los errores
+  vienen de ataques: si la app pierde o añade el ataque siguiente, la duración sale mal sin importar el
+  fin. En las notas cuyo ataque siguiente también coincide (Strokes 675, Odisseo 321) el sesgo es claro:
+  -1 en 86 contra +1 en 10 (Strokes) y 66 contra 12 (Odisseo).
+- Hipótesis: Basic Pitch cierra la nota un poco antes de que el bajista la suelte (la activación baja
+  del umbral antes del ataque siguiente). Correr el fin una fracción de semicorchea antes de redondear
+  (`fin = round((end - t0)/step + d)`) quita parte del sesgo.
+- `d` fijado en The Strokes: 0.25 (0: 620/903, 0.25: 625, 0.5: 614, 0.75: 605). Odisseo, sin reajustar:
+  0 -> 0.25 da 285 -> 293 de 488 (58.4 -> 60.0 %); en las notas limpias, 238 -> 252 de 321 (74.1 -> 78.5 %).
+  En Odisseo 0.5 daría algo más (257), pero no se elige mirando Odisseo.
+- Criterio (fijado antes de cambiar el código): con el código nuevo, `build_rhythm` sobre las tabs de
+  `strokes_stem.json` y `004.json` da >= 625/903 y >= 293/488 exactas, y los tests pasan. Solo cambia el
+  ritmo dibujado (PDF y web): `measures` y `times` no cambian, así que no hace falta la evaluación a ciegas.
+- Resultado: cumple. `pipeline.FIN_ADELANTO = 0.25` en `build_rhythm` y el mismo valor en
+  `static/tabcore.js`. Con `rhythm_from_tab` sobre las tabs guardadas: The Strokes 625/903 (69.2 %),
+  Odisseo 293/488 (60.0 %). Conservado, sin commit. 63 tests pasan (1 nuevo en `tests/test_ritmo.py`;
+  el de redondeo pasó de 2.4 a 2.2 semicorcheas, porque 2.4 + 0.25 ya redondea a 3).
+- Lo que queda de error de duración viene sobre todo de ataques perdidos o añadidos (el ataque siguiente
+  manda el corte), no del fin de la nota.
+
+## Tercera canción: Metric - Black Sheep (2026-11-25)
+
+- Datos: `projects/Metric - Black Sheep (bass tab) (Bajo)/` (stem de n8n y PDF oficial de UG, ♩ = 127,
+  140 compases, 30 slides (12 ligados con arco), sin hammer-on ni pull-off, casi todo corcheas; Intro 2 y Bridge alternan nota y silencio de corchea).
+- Referencia: `../Metric_Black Sheep/referencia_lector.json` (salida de `leer_tab_ug.py`) corregida a mano
+  con `../Metric_Black Sheep/corregir_referencia.py` -> `referencia.json` (640 ataques, 2 X). Se quita el
+  Intro 1 (nota ligada 15 compases que el lector no lee bien), se ponen 2 ataques que el lector perdió y
+  se pasan a ligadura 2 "(3)". Detalle en el docstring del script y en `../../MEJORAS_FUTURAS.md`.
+- Línea base (código actual, `../ciegas/metric_stem.json`, `--excluir Metric`):
+
+| canción | notas | coinciden | otra octava | otra nota | faltan | sobran | deriva | misma posición |
+|---|---|---|---|---|---|---|---|---|
+| Metric | 779 | 431 | 61 | 36 | 110 | 249 | 0 | 95.6 % |
+
+  - La altura del audio coincide con la tab (431 de 528 emparejadas en la misma nota). Alineación a
+    124.0 bpm aunque la tab dice 127; la rejilla no se corre (deriva 0).
+  - `faltan_stem_mudo` 1: el stem suena entero, como en Odisseo. El umbral de -20 dB se sostiene.
+  - `sobran` 249: fuera de la rejilla 137, nota partida 45, ligadura otra altura 24, ataque doble 19,
+    silencio 17, fuera de la tab 7 (el Intro 1 quitado).
+- Las `sobran` fuera de la rejilla caen a media corchea, entre dos corcheas de la tab (parte fraccional
+  0.3-0.7). 73 de 119 tienen la misma altura que la nota anterior y casi todas llegan ~0.12-0.17 s después
+  de ella: un segundo ataque de la misma nota (familia de las notas partidas), no notas a contratiempo.
+  21 son octavas. Sin escuchar no se puede descartar que haya notas fantasma reales no escritas.
+- Silencios de corchea (40 compases con >= 3): la app encuentra los ataques (163 notas en ataques de la
+  tab, 160 ataques) y pone 17 notas en silencios y 24 fuera de la rejilla.
+- Duraciones: 179/433 exactas (41.3 %), mucho menos que en las otras dos. `FIN_ADELANTO` (fijado en
+  The Strokes) validado en una tercera canción: 179 -> 181; en las notas cuyo ataque siguiente coincide,
+  72.6 -> 78.3 %. Pero en las notas seguidas de silencio empeora: las 110 son corcheas en la tab; la app
+  acierta 42 sin corrimiento y 36 con 0.25 (-1: 34 y +1/+2: 34 sin corrimiento). El fin real de una nota
+  staccato no está cerca de la corchea escrita: el bajista la apaga antes o después. El corrimiento ayuda
+  a las notas ligadas y perjudica a las staccato; en total suma poco en las tres canciones.
+- Idea sin probar (anotada en `../../MEJORAS_FUTURAS.md`): en las notas que no llegan al ataque siguiente,
+  escribir la figura más probable (corchea) en vez del fin real redondeado. Es una regla nueva: elegirla
+  con dos canciones y validarla en la tercera.
+
+## Slides: detector validado en Metric (2026-11-25)
+
+Detector reconstruido (el script del 2026-11-23 no quedó guardado): f0 con `librosa.pyin` (fmin 30,
+fmax 400, frame 4096, hop 256) sobre el stem. Un primer intento con "tramo = cuadros seguidos con paso
+<= 0.5 st" no sirve: pyin suaviza los cambios de nota normales y los tramos duran segundos (mediana 4.8 s
+en The Strokes). Definición que sí sirve: corrida MONÓTONA, todos los pasos del mismo signo y entre 0.02 y
+0.5 semitonos por cuadro; recorrido = |f0 final - f0 inicial|. Estos tramos duran 0.12-0.37 s, como un
+slide. Acierto: la nota de llegada de un slide de la tab cae en [inicio - 0.1 s, fin + 0.15 s].
+
+Elegido con dos canciones (The Strokes hasta 263 s, 49 slides; Odisseo, sin slides):
+
+| recorrido mínimo | Strokes tramos | con slide | slides hallados | Odisseo falsas |
+|---|---|---|---|---|
+| 2.0 | 53 | 34 | 31/49 | 35 |
+| 2.3 | 42 | 28 | 27/49 | 9 |
+| 2.6 | 36 | 23 | 23/49 | 2 |
+| 3.0 | 28 | 17 | 17/49 | 1 |
+| 3.5 | 11 | 11 | 11/49 | 0 |
+
+- Mínimo elegido: 2.6 semitonos (mejor precisión juntando las dos canciones con una parte razonable de
+  slides hallados; coincide con el ~2.6 del 2026-11-23).
+- Criterio para Metric (18 slides en la tab), fijado ANTES de medirla: con 2.6, precisión >= 50 %
+  (tramos que caen en un slide / tramos detectados, contando como falsos los que caen en un hammer-on de
+  la tab) y slides hallados >= 6/18 (un tercio).
+- Resultado: NO cumple. Metric: 0/18 slides hallados con cualquier mínimo (2.0 a 3.5); con 2.6, 1 tramo
+  detectado y es falso. No se integra.
+  - Corrección posterior de la referencia: los 12 "hammer-on" que leyó el lector en Metric eran slides
+    ligados (arco + raya "5/7"; la tab no tiene h/p, confirmado por el usuario). Con 30 slides sigue
+    0/30.
+  - Por qué: en Metric casi todos los slides son muy rápidos. La f0 salta de 35 a 40 de un cuadro al
+    siguiente (a veces con un cuadro sin voz en medio): pyin los ve como un cambio de nota normal. Solo 2
+    de 18 muestran deslizamiento (c.48 y c.124); el de c.124 es lento pero con mesetas, y la corrida
+    monótona se corta en ellas. En c.108-120 aparece un E1 (28) entre el 35 y el 31 que la tab no tiene.
+  - Los slides de The Strokes son lentos (0.1-0.3 s): un detector de deslizamiento de f0 solo ve esos.
+- Otra señal probada: las marcas de ligado de la app (`arts` 'h'/'p', de `legato_flags`, sin golpe nuevo
+  en la llegada). No separan: la mayoría de los slides llegan con golpe (The Strokes 34 de 47 slides
+  emparejados; Metric 13 de 16).
+- Hallazgo: las 'h'/'p' que dibuja la app son casi todas falsas. Notas de la app marcadas como ligado
+  donde la tab no tiene ninguna técnica: Odisseo 155 (su tab no tiene ningún h/p), Metric 123,
+  The Strokes 42. Salen en el PDF y en el texto.
+
 Siguiente, en este orden (acordado con el usuario):
-1. Evaluador: separar las `faltan` donde el stem calla (final de The Strokes, desde ~263 s: 83 de 192).
-   Solo medición.
-2. Iteración 005: notas repetidas que la app junta en una sola (primera causa real de `faltan`: 74 en
-   The Strokes, 38 en Odisseo). Primero confirmar dónde se pierden las 24 que caen en `quantize`.
-3. Slides: bloqueado hasta tener una tercera canción con tab oficial de UG (PDF) y stem.
-4. Después: sesgo de -1 semicorchea en las duraciones, notas partidas (65 `sobran` en The Strokes),
-   segunda voz y digitación en el evaluador, "h"/"p" que toca la barra en el PDF.
+1. Hecho (2026-11-24): `faltan_stem_mudo` en el evaluador (sección de arriba).
+2. Iteración 005: notas repetidas que la app junta en una sola. Diagnóstico hecho (2026-11-24, sección
+   de arriba): se pierden en la detección, no en `quantize`. Probados `attack_ratio`, envolvente y
+   umbrales de Basic Pitch: ninguno mejora las dos canciones. En pausa.
+3. Slides: detector de f0 validado en Metric el 2026-11-25 y NO generaliza (Metric tiene slides
+   rápidos que la f0 ve como salto). Hace falta otra señal. Ver "Slides: detector validado en Metric".
+3b. Hecho (2026-11-25, decisión del usuario): las 'h'/'p' ya no se generan ni se dibujan
+   (`pipeline.MARCAR_LIGADOS = False`, mismo interruptor en `static/tabcore.js`). Tampoco las de
+   proyectos guardados: el PDF, el texto y la web ignoran `arts`; la leyenda ya no las nombra.
+   `legato_flags` sigue eligiendo cuerda/traste (un ligado obliga a la misma cuerda), también con esas
+   banderas poco fiables. 64 tests pasan (`tests/test_texto.py`: 1 nuevo, 1 adaptado).
+4. Después: sesgo de -1 semicorchea en las duraciones (hecho 2026-11-25, `FIN_ADELANTO`), notas
+   partidas (65 `sobran` en The Strokes; revisado 2026-11-25: es el mismo dilema que las repeticiones
+   fundidas en sentido contrario. Unir por ataque débil ya falló en Odisseo el 2026-11-16, pierde 5.1 %
+   de repeticiones reales, y hoy `attack_ratio` tampoco separó reales de falsas. Bloqueado como los
+   slides: hace falta una señal de ataque mejor y una tercera canción para validarla),
+   segunda voz y digitación en el evaluador. ("h"/"p" que toca la barra en el PDF: ya no aplica, las h/p
+   están apagadas.)

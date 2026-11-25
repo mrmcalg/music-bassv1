@@ -15,7 +15,7 @@ Nada de este documento esta medido salvo donde se cita una medicion de `medicion
 |---|---|---|
 | cuerda y traste | numero sobre la linea | si |
 | notas a la vez | cifras en la misma columna | si, maximo 2 (`to_voices`) |
-| hammer-on / pull-off | `5h7`, `7p5` | si, `h`/`p` estimados por el ataque (`legato_flags`) |
+| hammer-on / pull-off | `5h7`, `7p5` | no (apagado desde 2026-11-25, `pipeline.MARCAR_LIGADOS`): las `h`/`p` estimadas por el ataque (`legato_flags`) eran casi todas falsas |
 | slide arriba / abajo | `7/9`, `9\7`, a veces `s` | no |
 | slide sin nota de salida o llegada | `/7`, `7\` | no |
 | nota muerta (apagada, percusiva) | `x` | no |

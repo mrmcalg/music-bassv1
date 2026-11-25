@@ -37,6 +37,17 @@ Probado con dos PDF de Ultimate Guitar (Odisseo y The Strokes). Lo que no cubre:
 - Banco de plantillas hecho con esas dos tabs: no tiene la cifra 6. Una tab con un 6 da el aviso
   "glifo no reconocido"; se arregla agregando su plantilla a `herramientas/ug_plantillas.npz`.
 - Silencio de varios compases: el número grande de encima no se lee y cuenta como 1 compás (aviso).
+- Nota entre paréntesis ligada desde el compás anterior (Metric, 2026-11-25): dentro del compás se lee
+  bien como ligadura ("2⌒(2)"), pero un "(3)" justo después de la barra se lee como ataque nuevo. Una
+  nota ligada durante muchos compases (Intro 1 de Metric, "(0)" 15 compases) además junta compases: los
+  avisos "suma N corcheas en vez de 8" lo delatan. Hoy se corrige a mano
+  (`mediciones/Metric_Black Sheep/corregir_referencia.py`).
+- Slide ligado (arco encima Y raya corta "5/7" debajo): se lee como hammer-on porque manda el arco
+  (Metric: 12 casos, c.45, 49, 50... del PDF; el mismo 3->5 sí sale como slide en c.130 y 134). Hoy se
+  corrige a mano en `corregir_referencia.py`. Arreglo: si hay raya bajo el arco, es slide.
+- Cifra que toca la raya de un slide que sale hacia el compás siguiente ("10\"): aviso "glifo no
+  reconocido '10?'" y la nota queda como ligadura (Metric c.36 y c.40). Si el aviso es "'?'" a secas en
+  otra cuerda, suele ser solo la raya y el contenido está bien (Metric c.80, 84, 88).
 - Compás fijo en 4/4; sin tresillos ni cambios de compás (avisa si un compás no suma 8 corcheas).
 - Hammer-on / pull-off (arco entre trastes distintos de la misma cuerda): sin probar, ninguna de las
   dos tabs los tiene (en The Strokes quedan 1 h y 1 p en las dobles cuerdas del final, probablemente
@@ -48,23 +59,44 @@ Probado con dos PDF de Ultimate Guitar (Odisseo y The Strokes). Lo que no cubre:
 
 ## Slides en la app
 
-La app no detecta slides. Lo medido (registro, "Slides (2026-11-23)"): en un slide la f0 se desliza
-0.1-0.3 s antes de la llegada. Tramos de f0 continuos (pasos <= 0.5 semitono, >= 2 semitonos) hallan
-26/49 slides de The Strokes con 70 % de precisión, pero dan 37 falsas alarmas en Odisseo. Un mínimo de
-~2.6 semitonos parece separar, pero se vio con Odisseo: hace falta una tercera canción con tab oficial
-de UG y stem para validarlo. Luego: quitar las notas intermedias falsas dentro del slide y dibujar la
-raya en el PDF (y `/` `\` en el texto, como UG).
+La app no detecta slides. Detector de deslizamiento de f0 (corrida monótona de pyin, recorrido >= 2.6
+semitonos): elegido con The Strokes y Odisseo, NO generaliza a Metric (0/18; registro, "Slides: detector
+validado en Metric", 2026-11-25; 0/30 con la referencia corregida). Los slides de The Strokes son lentos (0.1-0.3 s) y se ven en la f0; los
+de Metric son rápidos y la f0 salta como en un cambio de nota normal. Tampoco sirve la falta de golpe en
+la nota de llegada: la mayoría de los slides llegan con golpe. Hace falta otra señal (por ejemplo, el
+espectro entre las dos notas, o que la nota de partida no se apague antes de la llegada).
+Luego: quitar las notas intermedias falsas dentro del slide y dibujar la raya en el PDF (y `/` `\` en el
+texto, como UG).
+
+## Hammer-on / pull-off en la app
+
+Las 'h'/'p' que la app dibuja (`legato_flags`: cambio de altura sin golpe nuevo, `attack_ratio < 1.3`)
+son casi todas falsas: Odisseo 155 marcas y su tab no tiene ninguna; Metric 123 y The Strokes 42 donde la
+tab no marca técnica (2026-11-25). Apagadas el 2026-11-25 (`pipeline.MARCAR_LIGADOS = False` y el mismo
+interruptor en `static/tabcore.js`). Para volver a encenderlas hace falta un detector validado en las
+tres canciones. Pendiente: `legato_flags` todavía decide cuerda/traste (un ligado fuerza la misma
+cuerda) con esas mismas banderas; medir si la digitación mejora sin ellas cuando el evaluador compare
+cuerda/traste.
 
 ## Duraciones
 
-La app deja las notas 1 semicorchea cortas más veces que largas (The Strokes 127 contra 20; Odisseo 59
-contra 36): el PDF sale con silencios cortos de más. Corregir ese sesgo es un umbral nuevo: fijarlo en
-una canción y validarlo en otra.
+Sesgo de -1 semicorchea corregido en parte el 2026-11-25 (`pipeline.FIN_ADELANTO`). Duraciones exactas:
+The Strokes 69.2 %, Odisseo 60.0 %, Metric 41.8 %. Lo que queda viene sobre todo de ataques perdidos o
+añadidos: el ataque siguiente decide dónde se corta la nota. Mejora con la detección de ataques, no con
+el fin.
+
+Notas seguidas de silencio (staccato; Metric tiene 110, todas corcheas en la tab): la app acierta solo
+36-42. El fin real de una nota apagada no cae cerca de la figura escrita, así que redondearlo no sirve:
+sale semicorchea + silencio largo, o corchea con puntillo que se come el silencio. Idea: si la nota no
+llega al ataque siguiente, escribir la figura más probable (corchea si cabe) en vez del fin redondeado.
+Ojo con las canciones con semicorcheas staccato reales. Elegir la regla con dos canciones y validarla en
+la tercera.
+
+Segundos ataques a media corchea (Metric: 73 `sobran` fuera de la rejilla con la misma altura que la nota
+anterior, ~0.12-0.17 s después): misma familia que las notas partidas. Ver "Notas partidas" en
+`mediciones/bucle/registro.md`.
 
 ## Evaluación
-
-- El final de The Strokes (desde ~263 s, c.181-197) casi no suena en el stem, pero la tab sigue: 83 de
-  sus 192 `faltan` caen ahí. El evaluador debería separarlas o cortar la referencia donde el stem calla.
 
 - La mezcla completa no es determinista: el Demucs de la app (`htdemucs`) aplica un desplazamiento al
   azar y la misma configuración da tabs distintas. Fijar la semilla permitiría evaluar también el camino

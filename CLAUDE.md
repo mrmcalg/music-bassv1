@@ -5,7 +5,7 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 
 ## Comandos
 
-- Tests (unos 20 s, 55 tests): `.venv/Scripts/python.exe -m pytest tests -q`
+- Tests (unos 20 s, 64 tests): `.venv/Scripts/python.exe -m pytest tests -q`
   - pytest no está en `requirements.txt`: `.venv/Scripts/python.exe -m pip install pytest`
 - Evaluar a ciegas contra la tab oficial de Odisseo (unos 3 min, solo mide, no cambia nada):
   ```
@@ -16,10 +16,16 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   - Usa el stem, no la mezcla (`--mezcla`): el Demucs de la app no es determinista y la misma
     configuración da tabs distintas en cada corrida. El stem sí es determinista.
   - Métricas: `coinciden`, `faltan`, `sobran` (por tiempo real de cada nota) y `rejilla` (si cada nota
-    cae en su hueco del compás: `deriva` y `misma_posicion_pct`).
+    cae en su hueco del compás: `deriva` y `misma_posicion_pct`). `faltan_stem_mudo`: cuántas `faltan`
+    caen donde el stem calla (< -20 dB); no son fallos de la app. `faltan` las sigue incluyendo.
   - The Strokes (segunda canción): el mismo comando con
     `"projects/The Strokes - The Adults Are Talking (Official Audio) (Bajo)/stems/bass.mp3"`,
     `"mediciones/otras_notas_The Strokes/referencia.json"` y `--excluir Strokes`.
+  - Metric - Black Sheep (tercera canción, muchas notas seguidas de silencio de corchea): el mismo
+    comando con `"projects/Metric - Black Sheep (bass tab) (Bajo)/stems/bass.mp3"`,
+    `"mediciones/Metric_Black Sheep/referencia.json"` y `--excluir Metric`. Su referencia lleva
+    correcciones a mano sobre la lectura del PDF (`mediciones/Metric_Black Sheep/corregir_referencia.py`).
+  - Con tres canciones: una regla nueva se elige con dos y se valida en la tercera sin reajustarla.
 - Leer una tab oficial de Ultimate Guitar (PDF) a `referencia.json` (unos 10 s, sin nada a mano):
   `.venv/Scripts/python.exe herramientas/leer_tab_ug.py <tab.pdf> <salida.json>`. Lo que no sabe leer
   sale en "avisos". Usa el banco de plantillas `herramientas/ug_plantillas.npz`. Reemplaza a
@@ -48,6 +54,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - Formato de las tabs (PDF y texto): copiar a Ultimate Guitar, no inventar notación. El PDF lleva el
   ritmo como las tabs oficiales (Guitar Pro); el texto, solo cifras, como las tabs de texto de UG.
 - Odisseo ya no sirve para validar un umbral de slides (sus tramos de f0 se miraron el 2026-11-23).
+- Hammer-on / pull-off apagados (`pipeline.MARCAR_LIGADOS = False`, y el mismo interruptor en
+  `static/tabcore.js`): las h/p estimadas eran casi todas falsas. No volver a encenderlos sin un
+  detector validado en las tres canciones.
 
 ## Bucle de mejora
 
