@@ -5,13 +5,14 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 
 ## Comandos
 
-- Tests (unos 20 s, 64 tests): `.venv/Scripts/python.exe -m pytest tests -q`
+- Tests (unos 20 s, 74 tests): `.venv/Scripts/python.exe -m pytest tests -q`
   - pytest no está en `requirements.txt`: `.venv/Scripts/python.exe -m pip install pytest`
 - Evaluar a ciegas contra la tab oficial de Odisseo (unos 3 min, solo mide, no cambia nada):
   ```
   .venv/Scripts/python.exe herramientas/evaluar_a_ciegas.py "projects/Odisseo NO (video con letra) (Bajo)/stems/bass.mp3" mediciones/validacion_Odisseo/referencia.json <salida.json> --excluir Odisseo
   ```
-  Corre la app de cero sobre el stem de n8n, como con una canción nueva. La referencia solo se usa
+  Corre la app de cero sobre el stem de n8n, como con una canción nueva. `--bateria <drums.mp3>` le da
+  además el stem de batería, como el flujo n8n (tempo por tramos con sus golpes). La referencia solo se usa
   después, para medir. Detalle en el docstring del script.
   - Usa el stem, no la mezcla (`--mezcla`): el Demucs de la app no es determinista y la misma
     configuración da tabs distintas en cada corrida. El stem sí es determinista.
@@ -30,6 +31,17 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   `.venv/Scripts/python.exe herramientas/leer_tab_ug.py <tab.pdf> <salida.json>`. Lo que no sabe leer
   sale en "avisos". Usa el banco de plantillas `herramientas/ug_plantillas.npz`. Reemplaza a
   `mediciones/validacion_Odisseo/lectura_pdf/` (etiquetas y compases a mano, solo para Odisseo).
+- Conjunto de datos (notas de la app etiquetadas con la tab oficial; solo mide): leer la tab con
+  `leer_tab_ug.py` guardando lo que imprime (`lectura.txt`), `herramientas/preparar_referencia.py`
+  (marca compases mal leídos; `--silencio COMPAS=N` para silencios largos a mitad de canción, N leído en
+  el PDF), y `herramientas/construir_dataset.py` `corridas` (Basic Pitch 1.0x/0.8x/0.5x, unos 2 min) y
+  `construir` (unos 50 s). Comandos, columnas y umbrales en `mediciones/dataset/informe.md`.
+  Las tabs nuevas están en `tabs oficiales/` (gitignored). Las canciones de prueba final están en
+  `mediciones/dataset/separacion.md` (y su lectura en `mediciones/dataset/prueba/`): nunca alinearlas,
+  entrenar ni ajustar umbrales con ellas hasta la evaluación final.
+- Barras de compás de la app frente a la tab alineada (solo mide):
+  `.venv/Scripts/python.exe herramientas/medir_compases.py <project.json o salida de evaluar_a_ciegas> mediciones/dataset/<clave>/calidad.json`.
+  Línea base del 2026-11-25 en `mediciones/bucle/registro.md` ("Compases").
 - `herramientas/medir_tab_referencia.py` reutiliza `corridas.json` y los parámetros de `project.json`
   guardados: no sirve para evaluar cambios, solo para el informe que lo generó.
 
@@ -40,9 +52,15 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - El puntaje solo ve altura y tiempo de cada nota. No ve cuerda ni traste (por eso `legato_ratio` no se
   busca), ni si la rejilla se corre, ni las notas que se pierden al compartir hueco (premia el medio
   tempo si la rejilla es exacta: ver 002 y 003 en `mediciones/bucle/registro.md`).
-- El tempo de la rejilla se fija una vez por canción (`pipeline.tempo_peaks` sobre los ataques) y no
-  en cada intento: recalcularlo por intento hacía saltar el tempo con los parámetros (una canción
-  puede encajar casi igual en dos tempos cercanos). Historia en `mediciones/bucle/registro.md` (002-004).
+- El tempo de la rejilla se fija una vez por canción (`pipeline.grid_candidates`: pulso en 40-260 bpm
+  sobre corcheas, afinado con `tempo_peaks`) y no en cada intento: recalcularlo por intento hacía saltar
+  el tempo con los parámetros. Historia en `mediciones/bucle/registro.md` (002-004 y "Compases: pulso y
+  primer tiempo"). La auto-mejora ya no prueba doble/medio tempo: su puntaje elegía mal la octava.
+- El compás 1 empieza en un primer tiempo estimado (`pipeline.downbeat_offset`, cambios de nota del
+  bajo; con batería, solo en la paridad de corcheas que marca la batería), no en la primera nota.
+- Tempo por tramos: el resultado puede llevar `barras` (instante real de cada barra). Para pasar de
+  instante a hueco usar `pipeline.grid_pos` / `grid_time` (JS: `TabCore.gridPos` / `gridTime`), no
+  `t0 + h*step`: con barras, `step` es solo la media.
 - La altura de la tab de Odisseo no es fiable en varios tramos (ver `mediciones/validacion_Odisseo/informe.md`).
   Las métricas fiables son las de ritmo: `faltan` y `sobran`.
 - Nada específico de una canción en el código: ni constantes elegidas mirando una tab, ni casos
@@ -54,6 +72,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - Formato de las tabs (PDF y texto): copiar a Ultimate Guitar, no inventar notación. El PDF lleva el
   ritmo como las tabs oficiales (Guitar Pro); el texto, solo cifras, como las tabs de texto de UG.
 - Odisseo ya no sirve para validar un umbral de slides (sus tramos de f0 se miraron el 2026-11-23).
+- `leer_tab_ug.py`: que un compás sume 8 corcheas no garantiza que esté bien leído (85 compases de I Am
+  the Highway sumaban 8 con un error). Al cambiar el lector, comparar compás a compás con la versión
+  anterior (no solo los avisos) y mirar a ojo los que cambian.
 - Hammer-on / pull-off apagados (`pipeline.MARCAR_LIGADOS = False`, y el mismo interruptor en
   `static/tabcore.js`): las h/p estimadas eran casi todas falsas. No volver a encenderlos sin un
   detector validado en las tres canciones.

@@ -436,6 +436,185 @@ def refine_tempo(onsets, est, span=TEMPO_SPAN, res=TEMPO_RES):
     return (picos[0][0], picos[0][1]) if picos else (float(est), None)
 
 
+# Pulso buscado en un rango amplio con los ataques del bajo (sin beat_track). beat_track con +-3 % de
+# afinado caia en otra familia de tempo en 2 de 7 canciones con tab oficial (Creep x2.2, Dark
+# Necessities 4:3); este barrido da el tempo de la tab o su doble en las 7 (mediciones/bucle/registro.md,
+# "Compases: pulso y primer tiempo").
+PULSO_MIN_BPM = 40.0
+PULSO_MAX_BPM = 260.0
+PULSO_RES = 0.05
+PULSO_VENTANA = 20.0         # s: coherencia por tramos (el tempo de una grabacion se mueve un poco)
+PULSO_MIN_NOTAS = 16         # ataques minimos de un tramo para que cuente
+
+
+def pulse_tempo(onsets, lo=PULSO_MIN_BPM, hi=PULSO_MAX_BPM, res=PULSO_RES, ventana=PULSO_VENTANA):
+    """Tempo (bpm de negra) cuya rejilla de CORCHEAS deja los ataques mas pegados, en lo-hi bpm.
+
+    Coherencia de fase como tempo_peaks, pero en tramos de `ventana` s (cada tramo con su fase) y
+    promediada: un tempo que deriva un poco no la hunde. Una rejilla mas fina que la real tambien
+    encaja; la de corcheas mas gruesa que encaja casi entera es la que gana, porque el temblor de los
+    ataques pesa mas cuanto mas fina es la rejilla. Asi sale el tempo cuya corchea es la nota mas
+    corta habitual: en canciones de semicorcheas, el doble del de la tab (la octava no se decide aqui).
+    Sin tramos con bastantes ataques devuelve None."""
+    t = np.sort(np.asarray(onsets, dtype=float))
+    if len(t) < TEMPO_MIN_NOTES:
+        return None
+    cands = np.arange(lo, hi + res, res)
+    corchea = 60.0 / cands / 2
+    tramos = []
+    for a in np.arange(t[0], t[-1], ventana):
+        x = t[(t >= a) & (t < a + ventana)]
+        if len(x) >= PULSO_MIN_NOTAS:
+            tramos.append(np.abs(np.exp(2j * np.pi * x[None, :] / corchea[:, None]).mean(axis=1)))
+    if not tramos:
+        return None
+    return float(cands[int(np.argmax(np.mean(tramos, axis=0)))])
+
+
+def grid_candidates(onsets, n=2):
+    """[(bpm, fase, coherencia)] de la rejilla: pulse_tempo afinado con tempo_peaks sobre la rejilla de
+    CORCHEAS (semicorcheas de la mitad de tempo). Afinar sobre semicorcheas saltaba a otro pico en
+    canciones con pocas semicorcheas (Creep: 93.5 en vez de 92.4). La fase cae en una corchea."""
+    P = pulse_tempo(onsets)
+    if P is None:
+        return []
+    return [(2 * b, fase, r) for b, fase, r in tempo_peaks(onsets, P / 2, n=n)]
+
+
+# Primer tiempo del compas: el bajo cambia de nota sobre todo al empezar el compas (el acorde cambia
+# en la barra). En las 7 canciones con tab oficial el maximo de cambios cae en la corchea 1 del compas
+# de la tab (mediciones/bucle/registro.md, "Compases: pulso y primer tiempo").
+COMPAS_MIN_CAMBIOS = 16
+
+
+def downbeat_offset(notes, ref, step, slots=SLOTS, golpes=None):
+    """Hueco de un primer tiempo (semicorcheas desde ref, modulo slots), o None con pocos datos.
+
+    ref: instante de una linea de corchea de la rejilla; step: semicorchea (s). Cuenta, por corchea del
+    compas, las notas que caen en una corchea y cambian de altura respecto a la nota anterior; el
+    primer tiempo es la corchea con mas cambios.
+    golpes: (instantes, fuerza) de la bateria en el mismo tiempo que notes. El primer tiempo cae en un
+    tiempo, no a contratiempo, y bombo y caja marcan los tiempos: solo se miran las corcheas de la
+    paridad (pares o impares) con mas fuerza de bateria. Sin esto el bajo que adelanta el cambio una
+    corchea empataba (Odisseo: 59 cambios en la corchea anterior frente a 60 en la barra)."""
+    notas = sorted(notes)
+    t = np.array([n[0] for n in notas], dtype=float)
+    p = np.array([n[2] for n in notas])
+    if len(t) < 2:
+        return None
+    g = (t - ref) / (2 * step)
+    k = np.round(g).astype(int)
+    cambio = np.concatenate([[False], p[1:] != p[:-1]])
+    sel = cambio & (np.abs(g - k) <= 0.25)
+    if sel.sum() < COMPAS_MIN_CAMBIOS:
+        return None
+    por = slots // 2
+    cuenta = np.bincount(k[sel] % por, minlength=por).astype(float)
+    if golpes is not None and len(golpes[0]):
+        gg = (np.asarray(golpes[0], dtype=float) - ref) / (2 * step)
+        gk = np.round(gg).astype(int)
+        cerca = np.abs(gg - gk) <= 0.25
+        w = np.asarray(golpes[1], dtype=float)
+        par = w[cerca & (gk % 2 == 0)].sum()
+        impar = w[cerca & (gk % 2 == 1)].sum()
+        cuenta[np.arange(por) % 2 == (1 if par >= impar else 0)] = -1     # fuera la paridad floja
+    return 2 * int(np.argmax(cuenta))
+
+
+# Tempo por tramos: la rejilla de paso fijo se corre en grabaciones que no van a tempo fijo (Creep, en
+# vivo: 95.8 a 90.8 bpm). Se sigue la fase de la rejilla de corcheas en ventanas de TRAMO_VENTANA s;
+# con 8 s el primer tiempo de Creep caia en otra corchea. Golpes de bateria si hay stem (coherencia ~0.8
+# frente a ~0.3 de las notas del bajo en Creep); si no, las notas del bajo (mediciones/bucle/registro.md,
+# "Compases: tempo por tramos").
+TRAMO_VENTANA = 16.0      # s
+TRAMO_PASO = 1.0          # s entre centros de ventana
+TRAMO_MIN_GOLPES = 8      # ataques o golpes minimos de una ventana (sin minimo de coherencia: exigirla
+                          # quitaba ventanas a Creep y empeoraba el mapa)
+
+
+def drum_hits(path):
+    """(instantes, fuerza) de los golpes del stem de bateria: picos de librosa.onset.onset_strength."""
+    import librosa
+    y, sr = librosa.load(str(path), sr=22050, mono=True)
+    env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=256)
+    pk = librosa.util.peak_pick(env, pre_max=5, post_max=5, pre_avg=10, post_avg=10,
+                                delta=float(np.percentile(env, 80)) * 0.5, wait=5)
+    return librosa.frames_to_time(pk, sr=sr, hop_length=256), env[pk].astype(float)
+
+
+def tempo_map(onsets, bpm, fase, golpes=None):
+    """Desfase (s) de la rejilla real respecto a la de paso fijo (bpm, fase), por tramos:
+    (centros, desfase) para np.interp, o None si no hay bastantes ventanas.
+
+    En cada ventana, la fase de los ataques (o golpes) sobre la rejilla de corcheas; se desenrolla
+    tomando cada vez el valor mas cercano al anterior. Con golpes de bateria, el mapa se ancla despues
+    a las notas del bajo (la bateria puede ir unos ms antes o despues)."""
+    corchea = 60.0 / bpm / 2
+    ons = np.sort(np.asarray(onsets, dtype=float))
+    if golpes is not None and len(golpes[0]):
+        t, w = np.asarray(golpes[0], dtype=float), np.asarray(golpes[1], dtype=float)
+    else:
+        t, w = ons, np.ones(len(ons))
+    if len(t) < TEMPO_MIN_NOTES or len(ons) < TEMPO_MIN_NOTES:
+        return None
+    cs, d = [], []
+    for c in np.arange(t.min(), t.max() + TRAMO_PASO, TRAMO_PASO):
+        m = np.abs(t - c) <= TRAMO_VENTANA / 2
+        if m.sum() < TRAMO_MIN_GOLPES:
+            continue
+        ww = w[m]
+        z = (ww * np.exp(2j * np.pi * (t[m] - fase) / corchea)).sum() / ww.sum()
+        cs.append(float((ww * t[m]).sum() / ww.sum()))   # instante medio de la ventana: menos retraso en los bordes
+        d.append(np.angle(z) / (2 * np.pi) * corchea)
+    if len(cs) < 2:
+        return None
+    d = np.array(d)
+    for i in range(1, len(d)):
+        d[i] -= corchea * np.round((d[i] - d[i - 1]) / corchea)
+    cs = np.array(cs)
+    if golpes is not None:
+        resto = ons - fase - np.interp(ons, cs, d)
+        d += np.angle(np.exp(2j * np.pi * resto / corchea).mean()) / (2 * np.pi) * corchea
+    return cs, d
+
+
+def warp(t, mapa):
+    """Instante real -> instante en la rejilla de paso fijo (quita el desfase del mapa)."""
+    return t if mapa is None else t - float(np.interp(t, mapa[0], mapa[1]))
+
+
+def unwarp(x, mapa):
+    """Inversa de warp: instante de la rejilla de paso fijo -> instante real."""
+    if mapa is None:
+        return x
+    t = x + float(np.interp(x, mapa[0], mapa[1]))
+    return x + float(np.interp(t, mapa[0], mapa[1]))
+
+
+def grid_pos(t, t0, step, barras=None):
+    """Posicion (semicorcheas desde el hueco 0, con decimales) del instante real t. Con barras (instante
+    real de cada barra, tempo por tramos) se interpola compas a compas; fuera de ellas, paso fijo."""
+    if barras and len(barras) >= 2:
+        if t < barras[0]:
+            return (t - barras[0]) / step
+        if t > barras[-1]:
+            return (len(barras) - 1) * SLOTS + (t - barras[-1]) / step
+        return float(np.interp(t, barras, np.arange(len(barras)) * SLOTS))
+    return (t - t0) / step
+
+
+def grid_time(h, t0, step, barras=None):
+    """Inversa de grid_pos: instante real del hueco h (puede tener decimales)."""
+    if barras and len(barras) >= 2:
+        n = len(barras) - 1
+        if h < 0:
+            return barras[0] + h * step
+        if h > n * SLOTS:
+            return barras[-1] + (h - n * SLOTS) * step
+        return float(np.interp(h, np.arange(n + 1) * SLOTS, barras))
+    return t0 + h * step
+
+
 def beat_tempo(y, sr, start_bpm=120.0, beat_cache=None):
     """librosa.beat.beat_track (tempo, golpes en s), con cache {bpm inicial: resultado} para el MISMO audio."""
     import librosa
@@ -447,37 +626,49 @@ def beat_tempo(y, sr, start_bpm=120.0, beat_cache=None):
     return out
 
 
-def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None, grid=None):
+def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None, grid=None, golpes=None,
+             mapa=None, return_map=False):
     """Asigna cada nota a una rejilla de semicorcheas.
 
     Devuelve (bpm, {slot: nota}, t0, step): t0 es el instante (s) del hueco 0 y
     step la duración (s) de una semicorchea, así que el hueco n suena en t0 + n*step.
+    Con tempo por tramos (sin bpm manual: tempo_map con golpes de bateria o con estas notas, o el
+    `mapa` dado) t0 y los huecos estan en el tiempo de la rejilla de paso fijo: el hueco n suena en
+    unwarp(t0 + n*step, mapa). mapa=False: paso fijo. return_map=True devuelve ademas el mapa (o None).
     beat_cache: dict opcional {bpm inicial: (tempo, beats)} para no repetir beat_track
     sobre el MISMO audio (lo usa la auto-mejora, que llama aqui una vez por intento).
-    Tempo: bpm manual tal cual; si no, grid=(bpm, fase) dado (la auto-mejora lo fija una vez por
-    cancion); si no, el de beat_track afinado con estas notas (refine_tempo).
+    Tempo: bpm manual tal cual (fase del primer golpe de beat_track); si no, grid=(bpm, fase) dado (la
+    auto-mejora lo fija una vez por cancion); si no, grid_candidates (pulso amplio con estas notas). Solo
+    con muy pocas notas se usa beat_track.
+    Compas 1: empieza en el ultimo primer tiempo (downbeat_offset) antes de la primera nota; sin
+    bastantes cambios de nota, en la primera nota.
     """
-    if y is None:
-        y, sr = load_mono(wav)
-    start_bpm = bpm or 120.0
-    tempo, beats = beat_tempo(y, sr, start_bpm, beat_cache)
-    est = float(bpm) if bpm else float(np.atleast_1d(tempo)[0])
-    if not est > 0:  # beat_track puede devolver 0 en audio casi sin golpes
-        est = 120.0
-    first = float(beats[0]) if len(beats) else notes[0][0]
+    first, est = None, None
     if not bpm:
-        fino, fase = grid if grid else refine_tempo([n[0] for n in notes], est)
-        if fase is not None:
-            if fino != est:
-                log.info("Tempo de la rejilla: %.2f bpm (beat_track: %.2f)", fino, est)
-            est = fino
-            paso = 60.0 / est / 4.0
-            first = fase + round((first - fase) / paso) * paso   # linea de la rejilla junto al primer golpe
+        if grid:
+            est, first = grid
+        else:
+            cands = grid_candidates([n[0] for n in notes], n=1)
+            if cands:
+                est, first = cands[0][0], cands[0][1]
+                log.info("Tempo de la rejilla (pulso amplio): %.2f bpm", est)
+    if first is None:
+        if y is None:
+            y, sr = load_mono(wav)
+        tempo, beats = beat_tempo(y, sr, bpm or 120.0, beat_cache)
+        est = float(bpm) if bpm else float(np.atleast_1d(tempo)[0])
+        if not est > 0:  # beat_track puede devolver 0 en audio casi sin golpes
+            est = 120.0
+        first = float(beats[0]) if len(beats) else notes[0][0]
     step = 60.0 / est / 4.0
+    if bpm or mapa is False:
+        mapa = None                       # bpm manual: rejilla de paso fijo (puede no encajar en las notas)
+    elif mapa is None:
+        mapa = tempo_map([n[0] for n in notes], est, first, golpes)
 
     raw, extra = {}, {}
     for s, _e, p, a in notes:
-        k = int(round((s - first) / step))
+        k = int(round((warp(s, mapa) - first) / step))
         if k not in raw:
             raw[k] = (s, _e, p, a)
             continue
@@ -490,11 +681,16 @@ def quantize(wav: Path, notes, bpm=None, y=None, sr=None, beat_cache=None, grid=
         if k not in extra or floja[3] > extra[k][3]:
             extra[k] = floja
     if not raw:
-        return est, {}, {}, first, step
-    offset = min(raw)  # el compás 1 empieza en la primera nota; la página permite alinear las barras a mano
+        return (est, {}, {}, first, step, mapa) if return_map else (est, {}, {}, first, step)
+    offset = min(raw)  # sin primer tiempo, el compás 1 empieza en la primera nota
+    golpes_w = None if golpes is None else (np.array([warp(x, mapa) for x in golpes[0]]), golpes[1])
+    barra = downbeat_offset([(warp(n[0], mapa),) + tuple(n[1:]) for n in notes], first, step, golpes=golpes_w)
+    if barra is not None:
+        offset -= (offset - barra) % SLOTS          # último primer tiempo en o antes de la primera nota
     t0 = first + offset * step
-    return (est, {k - offset: v for k, v in raw.items()},
-            {k - offset: v for k, v in extra.items() if k in raw}, t0, step)
+    out = (est, {k - offset: v for k, v in raw.items()},
+           {k - offset: v for k, v in extra.items() if k in raw}, t0, step)
+    return out + (mapa,) if return_map else out
 
 
 def grid_losses(notes, slots, extras) -> int:
@@ -685,7 +881,7 @@ def build_times(slots, n_measures):
 FIN_ADELANTO = 0.25      # semicorcheas que se corre el fin real antes de redondearlo
 
 
-def build_rhythm(slots, n_measures, t0, step):
+def build_rhythm(slots, n_measures, t0, step, barras=None):
     """Ritmo de la voz principal, compas a compas: [[inicio, duracion, tipo], ...] en semicorcheas.
 
     tipo: "nota" (ataque), "liga" (sigue sonando la nota del compas anterior) o "silencio".
@@ -697,7 +893,7 @@ def build_rhythm(slots, n_measures, t0, step):
     orden = sorted(k for k in slots if 0 <= k < total)
     for i, k in enumerate(orden):
         tope = orden[i + 1] if i + 1 < len(orden) else total
-        fin = tope if slots[k][1] is None else int(round((slots[k][1] - t0) / step + FIN_ADELANTO))
+        fin = tope if slots[k][1] is None else int(round(grid_pos(slots[k][1], t0, step, barras) + FIN_ADELANTO))
         fin = min(max(fin, k + 1), tope)
         sonido[k] = "nota"
         for h in range(k + 1, fin):
@@ -715,8 +911,8 @@ def build_rhythm(slots, n_measures, t0, step):
     return out
 
 
-def rhythm_from_tab(measures, times, t0, step):
-    """build_rhythm a partir de la tab guardada (measures + times, con t0 y step del resultado).
+def rhythm_from_tab(measures, times, t0, step, barras=None):
+    """build_rhythm a partir de la tab guardada (measures + times, con t0, step y barras del resultado).
     Sirve tambien para la tab editada en la web: una nota sin tiempo real (times null, o sin times,
     t0 o step) suena hasta el ataque siguiente."""
     reales = times is not None and t0 is not None and step is not None
@@ -727,7 +923,7 @@ def rhythm_from_tab(measures, times, t0, step):
                 continue
             tt = times[m][k] if reales and m < len(times) and k < len(times[m]) else None
             slots[m * SLOTS + k] = (tt[0], tt[1]) if tt else (None, None)
-    return build_rhythm(slots, len(measures), t0, step)
+    return build_rhythm(slots, len(measures), t0, step, barras)
 
 
 def split_figures(start, length):
@@ -756,7 +952,7 @@ def split_figures(start, length):
 
 
 def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, already_bass=False,
-               clean="normal", auto_improve=False, title="", consensus=False):
+               clean="normal", auto_improve=False, title="", consensus=False, drums=None):
     def stage(name):
         log.info("=== Etapa: %s", name)
         on_stage(name)
@@ -783,12 +979,20 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
     else:
         raw = detect_notes(bass)
     y, sr = load_mono(bass)
+    golpes = None
+    if drums is not None and Path(drums).exists():          # stem de bateria (n8n): tempo por tramos
+        try:
+            golpes = drum_hits(drums)
+            log.info("Golpes de bateria: %d (%s)", len(golpes[0]), drums)
+        except Exception as e:                              # sin bateria se sigue con las notas del bajo
+            log.warning("No se pudo leer la bateria %s: %s", drums, e)
     if auto_improve:
         import selfimprove  # import tardio: selfimprove importa este modulo
         result, _info = selfimprove.improve(bass, raw, y, sr, bpm=bpm, title=title, on_stage=on_stage,
-                                            runs=runs)
+                                            runs=runs, golpes=golpes)
     else:
-        result = build_result(bass, raw, y, sr, bpm=bpm, clean=clean, on_stage=on_stage, t_start=t0)
+        result = build_result(bass, raw, y, sr, bpm=bpm, clean=clean, on_stage=on_stage, t_start=t0,
+                              golpes=golpes)
     if cstats:
         result["consenso"] = cstats
     return result
@@ -796,9 +1000,10 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
 
 def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legato_ratio=None,
                  min_len=0.0, on_stage=lambda _t: None, t_start=None, beat_cache=None,
-                 simul_min_rel=SIMUL_MIN_REL, merge_window=MERGE_WINDOW, grid=None):
+                 simul_min_rel=SIMUL_MIN_REL, merge_window=MERGE_WINDOW, grid=None, golpes=None, mapa=None):
     """Todo lo que va despues de Basic Pitch. Es barato: el bucle de auto-mejora lo repite
-    con otros parametros sin volver a detectar notas."""
+    con otros parametros sin volver a detectar notas. golpes: drum_hits del stem de bateria (o None);
+    mapa: tempo_map ya calculado (la auto-mejora lo fija una vez por cancion)."""
     def stage(name):
         log.info("=== Etapa: %s", name)
         on_stage(name)
@@ -820,9 +1025,10 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
         raise RuntimeError("No se detectaron notas en el stem de bajo.")
 
     stage("Ajustando al ritmo")
-    est, slots, extras, t0_grid, step = quantize(bass, notes, bpm, y=y, sr=sr, beat_cache=beat_cache, grid=grid)
-    log.info("BPM usado: %.2f, notas en rejilla: %d, hueco 0 en %.3f s, semicorchea %.4f s",
-             est, len(slots), t0_grid, step)
+    est, slots, extras, t0_grid, step, mapa = quantize(bass, notes, bpm, y=y, sr=sr, beat_cache=beat_cache,
+                                                        grid=grid, golpes=golpes, mapa=mapa, return_map=True)
+    log.info("BPM usado: %.2f, notas en rejilla: %d, hueco 0 en %.3f s, semicorchea %.4f s, tempo por "
+             "tramos: %s", est, len(slots), t0_grid, step, "si" if mapa is not None else "no")
 
     stage("Asignando cuerdas y trastes")
     legato = legato_flags(y, sr, slots, legato_ratio)
@@ -833,18 +1039,27 @@ def build_result(bass, raw, y, sr, bpm=None, clean="normal", min_amp=0.25, legat
     n_p = sum(a == "p" for ms in arts for a in ms)
     log.info("Compases generados: %d | dobles cuerdas: %d | hammer-on: %d, pull-off: %d | "
              "tiempo total: %.1f s", len(measures), len(extras), n_h, n_p, time.time() - t0)
-    return {
+    barras = None
+    if mapa is not None:              # instante real de cada barra (tempo por tramos)
+        barras = [round(unwarp(t0_grid + m * SLOTS * step, mapa), 4) for m in range(len(measures) + 1)]
+        t0_grid = barras[0]
+        step = (barras[-1] - barras[0]) / (len(measures) * SLOTS)
+    res = {
         "bpm": round(est, 1),
         "measures": measures,
         "note_count": len(slots),
         "t0": round(t0_grid, 4),      # instante del hueco 0 (s)
-        "step": round(step, 5),       # duración de una semicorchea (s)
+        "step": round(step, 5),       # duración de una semicorchea (s); con barras, la media
         "times": build_times(slots, len(measures)),
         "extras": extra_pos,
         "arts": arts,
         "audit": audit,
         "perdidas_rejilla": grid_losses(notes, slots, extras),   # notas que no cupieron en su hueco
     }
+    if barras:
+        res["barras"] = barras        # instante real de cada barra: el hueco k del compas m suena en
+                                      # barras[m] + k/SLOTS*(barras[m+1]-barras[m]) (grid_time)
+    return res
 
 
 # ---------------------------------------------------------------- 5. PDF
@@ -1037,7 +1252,7 @@ def _tempo_mark(c, x, y, bpm):
 
 
 def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=None,
-               times=None, t0=None, step=None) -> bytes:
+               times=None, t0=None, step=None, barras=None) -> bytes:
     """Tab en PDF con el ritmo debajo (plicas, barras, banderas, puntillos), silencios en la tab,
     ligaduras y la marca de tempo. Las duraciones salen de times/t0/step (rhythm_from_tab); sin
     ellos, cada nota dura hasta la siguiente."""
@@ -1053,7 +1268,7 @@ def render_pdf(measures, title="Tablatura de bajo", bpm=None, extras=None, arts=
     x0 = margin + 18
     sys_h = 3 * gap + 60
     rows = layout_rows(measures, extras, arts, W - x0 - margin)
-    ritmo = rhythm_from_tab(measures, times, t0, step)
+    ritmo = rhythm_from_tab(measures, times, t0, step, barras)
 
     c.setTitle(title)
     c.setFont("Helvetica-Bold", 14)

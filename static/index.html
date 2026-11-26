@@ -1099,10 +1099,14 @@ function shiftGrid(n) {
   let exs = data.extras ? data.extras.flat() : arr.map(() => null);
   let ars = data.arts ? data.arts.flat() : arr.map(() => null);
   let t0 = data.t0;
+  // con tempo por tramos, la barra m nueva cae donde caía el hueco m*SLOTS - corrimiento de la rejilla vieja
+  const viejo = { t0: data.t0, step: data.step, barras: data.barras };
+  let corrido = 0;                                        // huecos que se corre la rejilla (todo junto)
   const blank = (len) => Array(len).fill(null);
   if (n < 0 && arr.slice(0, -n).some(Boolean)) {          // no hay hueco libre al inicio: se antepone un compás vacío
     arr = blank(SLOTS).concat(arr); tms = blank(SLOTS).concat(tms);
     exs = blank(SLOTS).concat(exs); ars = blank(SLOTS).concat(ars); t0 -= SLOTS * data.step;
+    corrido += SLOTS;
   }
   if (n > 0) {
     arr = blank(n).concat(arr); tms = blank(n).concat(tms);
@@ -1111,11 +1115,16 @@ function shiftGrid(n) {
     arr = arr.slice(-n); tms = tms.slice(-n); exs = exs.slice(-n); ars = ars.slice(-n);
   }
   t0 -= n * data.step;
+  corrido += n;
   while (arr.length % SLOTS) { arr.push(null); tms.push(null); exs.push(null); ars.push(null); }
   const chunk = (a) => Array.from({ length: a.length / SLOTS }, (_, i) => a.slice(i * SLOTS, (i + 1) * SLOTS));
   let ms = chunk(arr), ts = chunk(tms), xs = chunk(exs), as_ = chunk(ars);
-  while (ms.length > 1 && ms[0].every((x) => !x)) { ms.shift(); ts.shift(); xs.shift(); as_.shift(); t0 += SLOTS * data.step; }
+  while (ms.length > 1 && ms[0].every((x) => !x)) { ms.shift(); ts.shift(); xs.shift(); as_.shift(); t0 += SLOTS * data.step; corrido -= SLOTS; }
   while (ms.length > 1 && ms[ms.length - 1].every((x) => !x)) { ms.pop(); ts.pop(); xs.pop(); as_.pop(); }
+  if (viejo.barras) {
+    data.barras = Array.from({ length: ms.length + 1 }, (_, m) => TabCore.gridTime(viejo, m * SLOTS - corrido));
+    t0 = data.barras[0];
+  }
   data.measures = ms; data.times = ts; data.extras = xs; data.arts = as_; data.t0 = t0;
   $("loopA").max = ms.length; $("loopB").max = ms.length;
   edited();
@@ -1139,7 +1148,8 @@ async function downloadTab(ext, name) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, bpm: data.bpm, measures: data.measures,
                            extras: data.extras || null, arts: data.arts || null,
-                           times: data.times || null, t0: data.t0 ?? null, step: data.step ?? null }),
+                           times: data.times || null, t0: data.t0 ?? null, step: data.step ?? null,
+                           barras: data.barras || null }),
   });
   if (!r.ok) { setStatus("No se pudo generar el " + name + ".", true); return; }
   const url = URL.createObjectURL(await r.blob());

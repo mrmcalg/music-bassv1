@@ -33,7 +33,33 @@ const TabCore = (() => {
   }
 
   /* ---------- tiempos y eventos ---------- */
-  const slotTime = (data, m, k) => data.t0 + (m * SLOTS + k) * data.step;
+  // Igual que pipeline.grid_pos / grid_time: con data.barras (instante real de cada barra, tempo por
+  // tramos) se interpola compás a compás; fuera de ellas, o sin ellas, paso fijo t0 + h*step.
+  function gridPos(data, t) {
+    const b = data.barras;
+    if (b && b.length >= 2) {
+      const n = b.length - 1;
+      if (t < b[0]) return (t - b[0]) / data.step;
+      if (t > b[n]) return n * SLOTS + (t - b[n]) / data.step;
+      let lo = 0, hi = n;                                    // b[lo] <= t <= b[hi]
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (b[mid] <= t) lo = mid; else hi = mid; }
+      const d = b[hi] - b[lo];
+      return lo * SLOTS + (d > 0 ? (t - b[lo]) / d * SLOTS : 0);
+    }
+    return (t - data.t0) / data.step;
+  }
+  function gridTime(data, h) {
+    const b = data.barras;
+    if (b && b.length >= 2) {
+      const n = b.length - 1;
+      if (h < 0) return b[0] + h * data.step;
+      if (h >= n * SLOTS) return b[n] + (h - n * SLOTS) * data.step;
+      const m = Math.floor(h / SLOTS);
+      return b[m] + (h - m * SLOTS) / SLOTS * (b[m + 1] - b[m]);
+    }
+    return data.t0 + h * data.step;
+  }
+  const slotTime = (data, m, k) => gridTime(data, m * SLOTS + k);
 
   function buildEvents(data) {
     const events = [];
@@ -53,7 +79,7 @@ const TabCore = (() => {
   // primera / después de la última se usa la rejilla. Así el cursor pasa justo por la nota que suena.
   function posAtTime(data, events, t) {
     const n = events.length;
-    if (!n) return (t - data.t0) / data.step;
+    if (!n) return gridPos(data, t);
     if (t <= events[0].t) return events[0].pos - (events[0].t - t) / data.step;
     if (t >= events[n - 1].t) return events[n - 1].pos + (t - events[n - 1].t) / data.step;
     let lo = 0, hi = n - 1;                                  // events[lo].t <= t < events[hi].t
@@ -64,7 +90,7 @@ const TabCore = (() => {
 
   function timeAtPos(data, events, p) {                      // inversa de posAtTime
     const n = events.length;
-    if (!n) return data.t0 + p * data.step;
+    if (!n) return gridTime(data, p);
     if (p <= events[0].pos) return events[0].t - (events[0].pos - p) * data.step;
     if (p >= events[n - 1].pos) return events[n - 1].t + (p - events[n - 1].pos) * data.step;
     let lo = 0, hi = n - 1;                                  // events[lo].pos <= p < events[hi].pos
@@ -99,7 +125,7 @@ const TabCore = (() => {
       if (!n) return;
       const h = m * SLOTS + k, tt = reales && data.times[m] && data.times[m][k];
       ks.push(h);
-      fin[h] = tt ? Math.round((tt[1] - data.t0) / data.step + FIN_ADELANTO) : null;
+      fin[h] = tt ? Math.round(gridPos(data, tt[1]) + FIN_ADELANTO) : null;
     }));
     ks.sort((a, b) => a - b);
     const sonido = new Array(total).fill(null);           // "nota", "liga", "sigue" o null (silencio)
@@ -371,7 +397,7 @@ const TabCore = (() => {
 
   return {
     SLOTS, STRING_ROWS, THICKNESS, OPEN, NAMES, MAXF, JUMP, GAP, TOP, MEASURE_W, LEFT, BOTTOM_PAD, ROW_H,
-    MARCAR_LIGADOS, perRow, origin, cellX, jumpSet, slotTime, buildEvents, posAtTime, timeAtPos, lastEventAtOrBefore,
+    MARCAR_LIGADOS, perRow, origin, cellX, jumpSet, gridPos, gridTime, slotTime, buildEvents, posAtTime, timeAtPos, lastEventAtOrBefore,
     buildRhythm, splitFigures, rhythmFigures, beamGroups,
     renderTab, updateCursor, makeSynth,
   };

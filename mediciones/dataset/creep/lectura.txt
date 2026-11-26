@@ -1,0 +1,2 @@
+compases 91, eventos 785, ataques 388 (X 0), posiciones con dobles cuerdas 0, slides 2, avisos 1
+  aviso: c.67: glifo no reconocido '?' en la cuerda 0

@@ -12,9 +12,12 @@ Notacion que entiende (ver `recursos online/recursos tab teoria.md` y `como leer
 - Ritmo bajo la tab: plica alta = negra; con 1 barra o bandera = corchea; con 2 = semicorchea;
   plica corta = blanca; sin plica = redonda; punto a la derecha = puntillo (x1.5).
 - Plica sin cifra encima: continuacion ligada de la nota anterior (ataque False).
-- Silencios dentro de la tab: de negra y de corchea.
+- Silencios dentro de la tab: de negra, de corchea y de semicorchea (dos puntos apilados), con
+  puntillo (x1.5).
 - Rayas diagonales entre dos notas: slide (`tecnica: "slide"` en la nota de llegada).
-Compas: 4/4 (8 corcheas). Si un compas no suma 8 corcheas, va a "avisos".
+Compas: el de la indicacion de la tab (cifras grandes sobre el pentagrama, `ug_compases.npz`); 4/4 hasta
+la primera. `pos` cuenta corcheas desde el principio con el largo real de cada compas; fuera de 4/4 cada
+evento lleva `largo_compas`. Si un compas no suma su largo, va a "avisos".
 
 Salida: lista de eventos {compas, pos (corcheas desde el compas 1), dur (corcheas), ataque, cuerda,
 traste, midi, silencio, tecnica}. `cuerda` 0 = la mas grave. Compatible con
@@ -34,10 +37,13 @@ from scipy import ndimage
 
 PPP = 200                         # el banco de plantillas esta hecho a esta resolucion
 PLANTILLAS = Path(__file__).parent / "ug_plantillas.npz"
+PLANTILLAS_COMPAS = Path(__file__).parent / "ug_compases.npz"   # cifras de la indicacion de compas
+DENOMINADORES = {"1", "2", "4", "8", "16", "32"}
 NOTAS = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
 OCTAVA_BAJO = {"E": 1, "F": 1, "F#": 1, "G": 1, "D": 1, "D#": 1, "C": 1, "C#": 1, "B": 0, "A": 1, "A#": 1, "G#": 1}
 NEGRO, TINTA = 110, 200           # umbrales de gris: cifras (negro) y trazos del ritmo (una plica
                                   # entre dos columnas de pixeles queda gris claro en las dos)
+SILENCIOS = {"r4": 2.0, "r8": 1.0, "r16": 0.5}   # silencios dentro de la tab y su duracion en corcheas
 DIST_MAX = 0.45                   # distancia maxima a una plantilla; mas lejos: glifo desconocido
 
 
@@ -135,7 +141,7 @@ def glifos(g, L, xbarras, clasif):
     for x in xbarras:
         banda[:, max(0, x - 1):x + 2] = False
     lab, _n = ndimage.label(banda)
-    simbolos, trazos, finos, puntos = [], [], [], []
+    simbolos, trazos, finos, puntos, pequenos = [], [], [], [], []
     for i, sl in enumerate(ndimage.find_objects(lab), 1):
         ys, xs = sl
         h, w = ys.stop - ys.start, xs.stop - xs.start
@@ -152,6 +158,8 @@ def glifos(g, L, xbarras, clasif):
             finos.append(caja)                         # parentesis finos (gris: solo el centro pasa)
         elif 5 <= h <= 9 and 6 <= w <= 14 and m[:, :8].mean() >= 0.55:
             puntos.append(caja)                        # punto de un silencio de corchea
+        elif 3 <= h <= 6 and 3 <= w <= 6 and m.mean() >= 0.6:
+            pequenos.append(caja)                      # puntillo de un silencio (Hotel California: 4x4 px)
         elif w > 18 and h >= 3:
             trazos.append(dict(caja, relleno=float(m.mean()), fila_max=float(m.mean(1).max()),
                                grueso=int((m.mean(1) > 0.9).sum())))
@@ -161,18 +169,34 @@ def glifos(g, L, xbarras, clasif):
     for q in puntos:
         if not any(o["etq"] == "r8" and o["x0"] - 4 <= q["x0"] <= o["x1"] for o in simbolos):
             s = int(np.argmin([abs(q["cy"] - l) for l in L]))
-            simbolos.append(dict(q, x1=q["x1"] + 5, linea=s, etq="r8", dist=0.0))
+            simbolos.append(dict(q, x1=q["x1"] + 5, linea=s, etq="r8", dist=0.0, punto=True))
+    # silencio de semicorchea: como el de corchea pero con dos puntos, uno debajo y algo a la izquierda
+    # del otro (Hotel California: 12-13 px de alto entre puntos, 3 px a la izquierda). Un silencio con
+    # dos puntos a 9-18 px en vertical es de semicorchea. El punto de arriba puede quedar pegado al palo:
+    # entonces la plantilla ve un r8 entero y su punto esta arriba de la caja (y0 + 4).
+    for o in simbolos:
+        if o["etq"] != "r8":
+            continue
+        cerca = [q["cy"] for q in puntos if o["x0"] - 8 <= q["x0"] <= o["x1"] + 4]
+        if not o.get("punto"):
+            cerca.append(o["y0"] + 4)
+        if any(9 <= abs(a - b) <= 18 for i, a in enumerate(cerca) for b in cerca[i + 1:]):
+            o["etq"] = "r16"
     simbolos.sort(key=lambda s: s["x0"])
     # unir piezas de la misma linea separadas por <= 7 px: "1"+"0" = 10, "(" + "5" + ")" = (5)
     out = []
     for s in simbolos:
-        if s["etq"] in ("r4", "r8"):
-            if out and out[-1]["etq"] == s["etq"] and s["x0"] - out[-1]["x1"] <= 6:
-                out[-1]["x1"] = s["x1"]                 # silencio partido en dos trozos
+        if s["etq"] in SILENCIOS:
+            if out and out[-1]["etq"] in SILENCIOS and s["x0"] - out[-1]["x1"] <= 6:
+                out[-1]["x1"] = max(out[-1]["x1"], s["x1"])   # silencio partido en dos trozos
+                # un trozo visto como r8 (el palo) y otro como r16 (los dos puntos): vale el mas corto
+                if SILENCIOS[s["etq"]] < SILENCIOS[out[-1]["etq"]]:
+                    out[-1]["etq"] = s["etq"]
+                    out[-1]["partes"] = [s["etq"]]
                 continue
             out.append(dict(s, partes=[s["etq"]]))
             continue
-        prev = next((o for o in reversed(out) if o["linea"] == s["linea"] and o["etq"] not in ("r4", "r8")), None)
+        prev = next((o for o in reversed(out) if o["linea"] == s["linea"] and o["etq"] not in SILENCIOS), None)
         if prev and s["x0"] - prev["x1"] <= 7:
             prev["x1"] = s["x1"]
             prev["partes"].append(s["etq"])
@@ -183,8 +207,10 @@ def glifos(g, L, xbarras, clasif):
     for o in out:
         p = o["partes"]
         x = (o["x0"] + o["x1"]) / 2
-        if p[0] in ("r4", "r8"):
-            notas.append(dict(x=x, silencio=p[0], linea=o["linea"]))
+        if p[0] in SILENCIOS:
+            # puntillo: mancha pequena a 3-12 px a la derecha del silencio, a su altura
+            pt = any(3 <= q["x0"] - o["x1"] <= 12 and o["y0"] - 4 <= q["cy"] <= o["y1"] + 4 for q in pequenos)
+            notas.append(dict(x=x, silencio=p[0], linea=o["linea"], puntillo=pt))
             continue
         cuerpo = [c for c in p if c not in "()"]
         if not cuerpo:                                 # parentesis alto que abarca un acorde ligado
@@ -339,13 +365,41 @@ def plicas(g, L):
         madre = next((o for o in reversed(out) if o["alta"] and 4 <= c["x"] - o["x"] <= 18), None)
         if madre and largo < 0.75 * alto:
             continue
-        out.append(dict(x=c["x"], top=c["top"], bot=c["bot"], alta=largo >= 0.75 * alto))
+        alta = largo >= 0.75 * alto
+        # nota de adorno (Sparks): plica corta cruzada por una raya diagonal que la parte en dos trozos.
+        # Fila con un tramo seguido de >= 8 px que toca la plica, lejos de su final (no es una barra).
+        # El adorno no dura nada en el compas: su plica no cuenta.
+        if not alta:
+            x = int(round(c["x"]))
+            for y in range(max(0, c["top"]), max(0, c["bot"] - 6)):
+                fila = z[y, max(0, x - 12):min(W, x + 13)]
+                xs_ = np.where(fila)[0]
+                if len(xs_) and any(len(r) >= 8 and r[0] <= 12 + 2 and r[-1] >= 12 - 2
+                                    for r in _grupos(list(xs_))):
+                    c["adorno"] = True
+                    break
+            if c.get("adorno") or any(o.get("adorno") and abs(o["x"] - c["x"]) <= 12 for o in out):
+                out.append(dict(x=c["x"], top=c["top"], bot=c["bot"], alta=False, adorno=True))
+                continue
+        out.append(dict(x=c["x"], top=c["top"], bot=c["bot"], alta=alta))
     for p in out:
         x, b, t = int(round(p["x"])), p["bot"], p["top"]
         # barras de agrupacion: bandas abajo que siguen al menos 16 px hacia otra plica
         barr = 0
         for a, c in ((max(0, x - 24), max(0, x - 4)), (min(W, x + 4), min(W, x + 24))):
             filas = [y for y in range(max(0, b - 16), min(H, b + 1)) if z[y, a:c].sum() >= 16]
+            barr = max(barr, len(_grupos(filas)))
+        # barra corta de semicorchea pegada a esta plica (Scar Tissue: 14 px, 10 px encima de la barra
+        # principal): tramo seguido de >= 8 px que sale de la plica. Solo suma un nivel si la plica ya
+        # tiene la barra principal.
+        if barr == 1:
+            def tramo(y, paso):
+                n, xx = 0, x + 3 * paso
+                while 0 <= xx < W and z[y, xx]:
+                    n += 1
+                    xx += paso
+                return n
+            filas = [y for y in range(max(0, b - 16), min(H, b + 1)) if max(tramo(y, -1), tramo(y, 1)) >= 8]
             barr = max(barr, len(_grupos(filas)))
         p["barras"] = barr
         # banderas (sin barras): cada una cruza una vez la columna a 5 px de la plica (ni la curva de
@@ -355,17 +409,83 @@ def plicas(g, L):
         # puntillo: mancha pequena a la derecha, sin tocar la plica
         zona = z[max(0, p["top"]):min(H, b + 1), x + 4:x + 22]
         lab, n = ndimage.label(zona)
-        p["puntillo"] = any(12 <= (lab == i).sum() <= 45 and not (lab == i)[:, -2:].any()
-                            and 4 <= (lab == i).any(1).sum() <= 8 and 4 <= (lab == i).any(0).sum() <= 8
-                            for i in range(1, n + 1)) \
-            and not p["banderas"] and not barr
+        def es_punto(i):
+            m = lab == i
+            return (12 <= m.sum() <= 45 and not m[:, -2:].any()
+                    and 4 <= m.any(1).sum() <= 8 and 4 <= m.any(0).sum() <= 8)
+        # con barras, el punto va encima de ellas (Scar Tissue: 25 px por encima de la barra principal):
+        # solo vale una mancha que acaba antes de la zona de las barras (16 px sobre el final de la plica)
+        fin_zona = b - 16 - max(0, p["top"])
+        p["puntillo"] = any(es_punto(i) and (not barr or np.where((lab == i).any(1))[0].max() < fin_zona)
+                            for i in range(1, n + 1)) and not p["banderas"]
         if not p["alta"]:
             d = 4.0
         else:
             k = max(p["banderas"], barr)
             d = {0: 2.0, 1: 1.0, 2: 0.5}.get(k, 0.25)
         p["corcheas"] = d * (1.5 if p["puntillo"] else 1.0)
-    return out
+    return [p for p in out if not p.get("adorno")]          # los adornos no duran nada
+
+
+# ---------------------------------------------------------------- indicacion de compas
+class CifrasCompas:
+    """Cifras grandes de la indicacion de compas (otra fuente que los trastes). Banco hecho a ojo con las
+    tabs de 2026-11-25 (1, 2, 4, 6, 8); una cifra que no se parece a ninguna no se adivina."""
+    def __init__(self, ruta=PLANTILLAS_COMPAS):
+        z = np.load(ruta)
+        self.m, self.e, self.w = z["masks"], z["etiquetas"], z["anchos"]
+
+    def __call__(self, mask):
+        r, c = np.where(mask.any(1))[0], np.where(mask.any(0))[0]
+        if not len(r):
+            return None
+        mask = mask[r[0]:r[-1] + 1, c[0]:c[-1] + 1]
+        t = np.array(Image.fromarray((mask * 255).astype(np.uint8)).resize((16, 24))) > 127
+        cand = np.abs(self.w - mask.shape[1]) <= 4
+        if not cand.any():
+            return None
+        d = (self.m[cand] != t[None]).mean((1, 2))
+        i = int(np.argmin(d))
+        return str(self.e[cand][i]) if d[i] <= 0.15 else None
+
+
+def indicaciones(g, L, xbarras, cifras):
+    """Indicaciones de compas del renglon: [(x, num, den)] (num/den None si no se reconocen). Son cifras
+    que ocupan todo el pentagrama (40-60 px de alto) justo despues de una barra (o de la clave TAB al
+    empezar el renglon): numerador arriba, denominador abajo; "11/16" son dos columnas."""
+    y0 = L[0] - 6
+    banda = g[y0:L[3] + 6, :] < NEGRO
+    lab, _n = ndimage.label(banda)
+    mid = (L[0] + L[3]) / 2 - y0
+    cols = []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        ys, xs = sl
+        h, w = ys.stop - ys.start, xs.stop - xs.start
+        if not (40 <= h <= 60 and 8 <= w <= 30):
+            continue
+        if not any(4 <= xs.start - xb <= 50 for xb in xbarras):
+            continue
+        m = lab[ys, xs] == i
+        filas = m.sum(1)
+        c = int(mid - ys.start)
+        lo, hi = max(1, c - 6), min(h - 1, c + 6)
+        corte = lo + int(np.argmin(filas[lo:hi]))
+        cols.append(dict(x0=xs.start, x1=xs.stop, num=cifras(m[:corte]), den=cifras(m[corte:])))
+    cols.sort(key=lambda c: c["x0"])
+    out = []
+    for c in cols:
+        if out and c["x0"] - out[-1]["x1"] <= 8:
+            out[-1]["cols"].append(c)
+            out[-1]["x1"] = c["x1"]
+        else:
+            out.append(dict(x0=c["x0"], x1=c["x1"], cols=[c]))
+    res = []
+    for o in out:
+        num = [c["num"] for c in o["cols"]]
+        den = [c["den"] for c in o["cols"]]
+        ok = all(num) and all(den) and "".join(den) in DENOMINADORES
+        res.append((o["x0"], int("".join(num)) if ok else None, int("".join(den)) if ok else None))
+    return res
 
 
 # ---------------------------------------------------------------- compases
@@ -377,7 +497,10 @@ def leer(pdf: Path, afinacion=("E", "A", "D", "G")):
             base += 12
         abiertas.append(base)
     clasif = Clasificador()
+    cifras = CifrasCompas()
     eventos, avisos, compas = [], [], 1
+    largo, inicio = 8.0, 0.0               # corcheas por compas (4/4 hasta que la tab diga otra cosa)
+    metros = {}
     pendientes = set()                     # cuerdas con un slide que sigue en el renglon siguiente
     with tempfile.TemporaryDirectory(prefix="ug_") as tmp:
         for pag in render(pdf, Path(tmp)):
@@ -394,15 +517,28 @@ def leer(pdf: Path, afinacion=("E", "A", "D", "G")):
                         b["tecnica"] = "slide"
                 pendientes = _raya_al_final(g, L, xb, notas)
                 pls = plicas(g, L)
+                ind = indicaciones(g, L, xb, cifras)
                 for a, b in zip(xb[:-1], xb[1:]):
-                    ev, av = _compas(compas, a, b, notas, pls, trazos, L, abiertas)
+                    for x, num, den in ind:
+                        if a <= x < b:
+                            if num is None:
+                                avisos.append(f"c.{compas}: indicacion de compas no reconocida; sigue {largo:g} corcheas")
+                            else:
+                                largo = num * 8.0 / den
+                    ev, av = _compas(compas, a, b, notas, pls, trazos, L, abiertas, inicio, largo)
                     eventos += ev
                     avisos += av
+                    metros[largo] = metros.get(largo, 0) + 1
                     compas += 1
+                    inicio += largo
+    leer.metros = metros
     return eventos, avisos, compas - 1
 
 
-def _compas(compas, xa, xb, notas, pls, trazos, L, abiertas):
+def _compas(compas, xa, xb, notas, pls, trazos, L, abiertas, inicio=None, largo=8.0):
+    """Eventos de un compas que empieza en la corchea `inicio` y dura `largo` corcheas."""
+    if inicio is None:
+        inicio = (compas - 1) * 8.0
     avisos = []
     ns = [n for n in notas if xa < n["x"] < xb]
     ps = [p for p in pls if xa < p["x"] < xb]
@@ -410,7 +546,8 @@ def _compas(compas, xa, xb, notas, pls, trazos, L, abiertas):
     tiempos = [dict(x=p["x"], dur=p["corcheas"], notas=[], plica=True) for p in ps]
     for n in ns:
         if "silencio" in n:
-            tiempos.append(dict(x=n["x"], dur=2.0 if n["silencio"] == "r4" else 1.0, notas=[], plica=False,
+            tiempos.append(dict(x=n["x"], dur=SILENCIOS[n["silencio"]] * (1.5 if n.get("puntillo") else 1.0),
+                                notas=[], plica=False,
                                 silencio=True))
     tiempos.sort(key=lambda t: t["x"])
     for n in ns:
@@ -428,7 +565,7 @@ def _compas(compas, xa, xb, notas, pls, trazos, L, abiertas):
         else:                                            # compas sin plicas: redonda
             t = next((t for t in tiempos if not t["plica"] and not t.get("silencio") and abs(t["x"] - n["x"]) <= 14), None)
             if t is None:
-                t = dict(x=n["x"], dur=8.0, notas=[], plica=False)
+                t = dict(x=n["x"], dur=largo, notas=[], plica=False)
                 tiempos.append(t)
                 tiempos.sort(key=lambda t: t["x"])
             t["notas"].append(n)
@@ -437,10 +574,13 @@ def _compas(compas, xa, xb, notas, pls, trazos, L, abiertas):
         avisos.append(f"c.{compas}: silencio de varios compases (barra gruesa); el numero de encima no se lee "
                       f"y cuenta como 1 compas: los siguientes quedan corridos")
     if not tiempos:
-        return [dict(compas=compas, pos=(compas - 1) * 8.0, dur=8.0, ataque=False, silencio=True)], avisos
-    if abs(total - 8.0) > 1e-6:
-        avisos.append(f"c.{compas}: suma {total:g} corcheas en vez de 8 ({len(tiempos)} tiempos)")
-    eventos, pos = [], (compas - 1) * 8.0
+        ev = dict(compas=compas, pos=inicio, dur=largo, ataque=False, silencio=True)
+        if largo != 8.0:
+            ev["largo_compas"] = largo
+        return [ev], avisos
+    if abs(total - largo) > 1e-6:
+        avisos.append(f"c.{compas}: suma {total:g} corcheas en vez de {largo:g} ({len(tiempos)} tiempos)")
+    eventos, pos = [], inicio
     for t in tiempos:
         if t.get("silencio"):
             eventos.append(dict(compas=compas, pos=pos, dur=t["dur"], ataque=False, silencio=True))
@@ -459,6 +599,9 @@ def _compas(compas, xa, xb, notas, pls, trazos, L, abiertas):
         for k in range(1, int(np.ceil(t["dur"] - 1e-9))):
             eventos.append(dict(compas=compas, pos=pos + k, dur=0.0, ataque=False, silencio=bool(t.get("silencio"))))
         pos += t["dur"]
+    if largo != 8.0:                     # solo fuera de 4/4: las tabs en 4/4 salen igual que antes
+        for e in eventos:
+            e["largo_compas"] = largo
     return eventos, avisos
 
 
@@ -474,6 +617,7 @@ def main():
     print(f"compases {n}, eventos {len(eventos)}, ataques {len(at)} (X {sum(e.get('traste') == 'X' for e in at)}), "
           f"posiciones con dobles cuerdas {sum(1 for v in np.unique([e['pos'] for e in at], return_counts=True)[1] if v > 1)}, "
           f"slides {sum(e.get('tecnica') == 'slide' for e in eventos)}, avisos {len(avisos)}")
+    print("  compases por largo (corcheas):", {f"{k:g}": v for k, v in sorted(leer.metros.items())})
     for x in avisos:
         print("  aviso:", x)
 

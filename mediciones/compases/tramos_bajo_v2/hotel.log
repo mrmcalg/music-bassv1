@@ -1,0 +1,37 @@
+historial: 1 entradas con 'Hotel' fuera de learned_params (copia temporal); parametros de partida: {'clean': 'agresiva', 'bpm': None, 'min_amp': 0.25, 'legato_ratio': 1.3, 'min_len': 0.08, 'consensus_tol': 0.11, 'consensus_votes': 2, 'merge_window': 0.045, 'simul_min_rel': 0.7}
+  [     0 s] Preparando el audio del bajo
+  [     0 s] Detectando notas
+  [     0 s] Consenso: detectando notas a 1x
+WARNING:root:Coremltools is not installed. If you plan to use a CoreML Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[coreml]'`
+WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+WARNING:root:onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
+2026-11-25 22:13:55.969621: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\user\Desktop\M03 bass-tab-local\bass-tab\.venv\Lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+C:\Users\user\Desktop\M03 bass-tab-local\bass-tab\.venv\Lib\site-packages\resampy\filters.py:50: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-11-25 22:14:00.854875: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE SSE2 SSE3 SSE4.1 SSE4.2 AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Predicting MIDI for C:\Users\user\AppData\Local\Temp\ciegas_nn0xp9hc\work\bass_isolated.wav...
+  [    11 s] Consenso: detectando notas a 0.8x
+Predicting MIDI for C:\Users\user\AppData\Local\Temp\ciegas_nn0xp9hc\work\bass_x0.8.wav...
+  [    16 s] Consenso: detectando notas a 0.5x
+Predicting MIDI for C:\Users\user\AppData\Local\Temp\ciegas_nn0xp9hc\work\bass_x0.5.wav...
+  [    25 s] Consenso: votando notas
+  [    26 s] Auto-mejora: puntaje inicial
+  [    41 s] Auto-mejora: probando tempo
+  [    41 s] Auto-mejora: ajustando consensus_tol
+  [    65 s] Auto-mejora: ajustando consensus_votes
+  [    74 s] Auto-mejora: ajustando clean
+  [   115 s] Auto-mejora: ajustando min_amp
+  [   143 s] Auto-mejora: ajustando min_len
+  [   170 s] Auto-mejora: ajustando merge_window
+  [   215 s] Auto-mejora: ajustando simul_min_rel
+alineacion: 73.65 bpm, compas 1 en 75.315 s, votos 221; segundo pico 74.55 bpm con 131
+auto-mejora eligio: {'clean': 'suave', 'bpm': None, 'min_amp': 0.25, 'legato_ratio': 1.3, 'min_len': 0.08, 'consensus_tol': 0.11, 'consensus_votes': 2, 'merge_window': 0.06, 'simul_min_rel': 0.7, 'tempo_pico': 0} puntaje 0.8203
+      notas   coinciden otra_octava   otra_nota      faltan      sobran  x_con_nota
+        883         212         101          95         513         475           0
+sobran: {'ligadura, misma altura (nota partida)': 12, 'ligadura, otra altura': 71, 'silencio': 49, 'posicion ya ocupada (ataque doble)': 21, 'fuera de la rejilla': 243, 'fuera de la tab': 79} | faltan: {'corchea': 513, 'semicorchea': 0}
+faltan donde el stem calla (< -20 dB): 324; faltan con sonido: 189
+rejilla: {'deriva': 0, 'misma_posicion_pct': 100.0, 'por_tramo': [368, 368, 368, 368, 368, 368], 'notas': 425}
+app: 245 s. Detalle en mediciones\compases\tramos_bajo_v2\hotel.json

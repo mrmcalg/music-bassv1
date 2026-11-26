@@ -1,12 +1,14 @@
 """Evalua la app a ciegas: corre el flujo completo como con una cancion nueva y solo despues
 compara la tab obtenida con una tab de referencia. Solo mide; no cambia la app ni el proyecto.
 
-    .venv\\Scripts\\python.exe herramientas/evaluar_a_ciegas.py <audio> <referencia.json> <salida.json> --excluir TEXTO [--mezcla] [--sin-consenso] [--sin-auto-mejora]
+    .venv\\Scripts\\python.exe herramientas/evaluar_a_ciegas.py <audio> <referencia.json> <salida.json> --excluir TEXTO [--mezcla] [--sin-consenso] [--sin-auto-mejora] [--bateria drums.mp3]
 
 <audio>: stem de bajo, como lo entrega el flujo n8n (M02). Con --mezcla, la cancion completa (M01):
          la app separa el bajo con su propio Demucs.
 <referencia.json>: tab oficial por posiciones (formato de herramientas/validar_umbral_ataque.py).
 --excluir TEXTO: obligatorio. Las entradas de learned_params.json cuyo titulo contiene TEXTO no se usan.
+--bateria: stem de bateria de M02 (como lo guarda el flujo n8n): la app lo usa para el tempo por tramos.
+          Sin el, el tempo por tramos sale de las notas del bajo.
 
 Por defecto usa los mismos ajustes que el flujo n8n: bass_only (salvo --mezcla), consenso y auto-mejora.
 
@@ -138,6 +140,7 @@ def main():
     ap.add_argument("--mezcla", action="store_true")
     ap.add_argument("--sin-consenso", action="store_true")
     ap.add_argument("--sin-auto-mejora", action="store_true")
+    ap.add_argument("--bateria", type=Path)
     a = ap.parse_args()
     logging.basicConfig(level=logging.WARNING)
 
@@ -147,6 +150,10 @@ def main():
         tmp = Path(tmp)
         src = tmp / ("entrada" + a.audio.suffix.lower())
         shutil.copyfile(a.audio, src)
+        drums = None
+        if a.bateria:
+            drums = tmp / ("bateria" + a.bateria.suffix.lower())
+            shutil.copyfile(a.bateria, drums)
         work = tmp / "work"
         work.mkdir()
         selfimprove.LEARNED_FILE = tmp / "learned_params.json"
@@ -159,7 +166,7 @@ def main():
 
         result = pipeline.transcribe(src, work, None, on_stage=etapa, already_bass=not a.mezcla,
                                      clean="normal", auto_improve=not a.sin_auto_mejora, title="entrada",
-                                     consensus=not a.sin_consenso)
+                                     consensus=not a.sin_consenso, drums=drums)
         y, sr = pipeline.load_mono(src)
         dur = len(y) / sr
     t_app = time.time() - t_inicio
@@ -178,6 +185,7 @@ def main():
     salida = {
         "audio": str(a.audio), "sha256": sha256(a.audio), "modo": "mezcla" if a.mezcla else "stem",
         "consenso": not a.sin_consenso, "auto_mejora": not a.sin_auto_mejora,
+        "bateria": str(a.bateria) if a.bateria else None,
         "historial_excluido": {"texto": a.excluir, "entradas": quitadas},
         "segundos_app": round(t_app, 1),
         "alineacion": {"bpm": bpm, "T_compas1": T, "votos": votos,

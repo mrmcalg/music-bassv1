@@ -1,0 +1,15 @@
+compases 122, eventos 1423, ataques 921 (X 0), posiciones con dobles cuerdas 32, slides 8, avisos 14
+  aviso: c.2: glifo no reconocido '??' en la cuerda 1
+  aviso: c.33: glifo no reconocido '?' en la cuerda 1
+  aviso: c.35: suma 8.5 corcheas en vez de 8 (13 tiempos)
+  aviso: c.36: glifo no reconocido '?' en la cuerda 1
+  aviso: c.36: suma 8.5 corcheas en vez de 8 (13 tiempos)
+  aviso: c.47: glifo no reconocido '?' en la cuerda 1
+  aviso: c.60: glifo no reconocido '?' en la cuerda 1
+  aviso: c.63: suma 8.5 corcheas en vez de 8 (13 tiempos)
+  aviso: c.74: glifo no reconocido '?' en la cuerda 1
+  aviso: c.93: glifo no reconocido '?' en la cuerda 1
+  aviso: c.94: glifo no reconocido '?' en la cuerda 1
+  aviso: c.96: suma 8.5 corcheas en vez de 8 (12 tiempos)
+  aviso: c.105: suma 7 corcheas en vez de 8 (12 tiempos)
+  aviso: c.120: glifo no reconocido '?' en la cuerda 1

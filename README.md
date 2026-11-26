@@ -276,13 +276,14 @@ basta borrar la carpeta. `iniciar.bat` también instala `setuptools<81`: con uno
 - Duraciones solo en el PDF; tienden a salir 1 semicorchea cortas (más silencios cortos de la cuenta).
 - No detecta slides.
 - Errores de octava y notas falsas son esperables; por eso la edición manual.
-- Si el BPM detectado es incorrecto (mitad o doble), escríbelo a mano.
-- La rejilla tiene paso fijo (un solo tempo). El tempo de `beat_track` se afina con los ataques
-  detectados para que las notas no se vayan corriendo de hueco a lo largo de la canción. Si el tempo
-  cambia durante la canción (grabación en vivo), la rejilla solo puede seguir uno. Compases impares,
-  cambios de compás y tresillos tampoco están resueltos: ver `MEJORAS_FUTURAS.md`.
-- El compás 1 empieza en la primera nota detectada, no en el tiempo fuerte real: usa los
-  botones de alineación si hace falta.
+- En canciones de semicorcheas el BPM puede salir al doble del de la tab oficial (cada compás de la
+  tab son dos); se puede escribir a mano.
+- El pulso se busca entre 40 y 260 bpm con los ataques detectados (`pipeline.grid_candidates`) y la
+  rejilla sigue los cambios lentos de tempo por tramos de 16 s (`pipeline.tempo_map`), con los golpes
+  del stem de batería si n8n lo manda y si no con las notas del bajo. Compases impares, cambios de
+  compás y tresillos no están resueltos: ver `MEJORAS_FUTURAS.md`.
+- El compás 1 empieza en el primer tiempo estimado por los cambios de nota del bajo
+  (`pipeline.downbeat_offset`); si falla, usa los botones de alineación.
 - El audio original solo suena si el navegador soporta el formato subido.
 - La digitación real del bajista no se puede deducir del audio (solo se conoce la altura).
 - Con Docker, tras actualizar estos archivos hay que reconstruir: `docker compose up --build`.

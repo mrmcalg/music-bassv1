@@ -14,3 +14,5 @@ learned_params.json
 Grabacion bajo real/
 mediciones/**/cortes/
 mediciones/**/_trabajo_*/
+# tabs oficiales (PDF comerciales): no van al repositorio
+tabs oficiales/

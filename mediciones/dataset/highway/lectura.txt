@@ -1,0 +1,3 @@
+compases 115, eventos 1001, ataques 619 (X 0), posiciones con dobles cuerdas 0, slides 0, avisos 2
+  aviso: c.2: glifo no reconocido '??' en la cuerda 1
+  aviso: c.2: silencio de varios compases (barra gruesa); el numero de encima no se lee y cuenta como 1 compas: los siguientes quedan corridos

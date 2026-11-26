@@ -55,7 +55,7 @@ def tab_events(result):
             for k, note in enumerate(row or []):
                 if not note:
                     continue
-                start = t0 + (m * pipeline.SLOTS + k) * step
+                start = pipeline.grid_time(m * pipeline.SLOTS + k, t0, step, result.get("barras"))
                 real = times[m][k] if m < len(times) and times[m][k] else None
                 dur = (real[1] - real[0]) if real else step
                 dur = float(np.clip(dur, 0.5 * step, 8 * step))
@@ -234,16 +234,19 @@ def prior_params(history=None, top=20):
 
 
 # ------------------------------------------------------------ bucle de mejora
-def improve(bass, raw, y, sr, bpm=None, title="", max_evals=18, on_stage=lambda _t: None, runs=None):
+def improve(bass, raw, y, sr, bpm=None, title="", max_evals=18, on_stage=lambda _t: None, runs=None,
+            golpes=None):
     """Busca parametros que suban el puntaje. Devuelve (result, info).
 
     Reutiliza las notas crudas de Basic Pitch (lo caro): solo repite auditoria,
-    rejilla y digitacion. Si bpm es None prueba tambien x1/2 y x2 del tempo estimado.
+    rejilla y digitacion. No prueba x1/2 ni x2 del tempo: la octava la fija pipeline.grid_candidates
+    (con el puntaje, Creep pasaba de 92.6 a 185 bpm; ver "Compases: pulso y primer tiempo" en
+    mediciones/bucle/registro.md).
     runs: corridas de pipeline.detect_consensus(return_runs=True). Con ellas tambien prueba otra
     tolerancia y minimo de votos del consenso (repite solo la votacion). Sin ellas, raw se usa tal cual.
     Rejilla: sin bpm manual, el tempo se fija UNA vez por cancion con los ataques de raw
-    (pipeline.tempo_peaks) y todos los intentos usan la misma; el puntaje elige entre los dos mejores
-    picos. Recalcularlo en cada intento hacia saltar el tempo segun los parametros (ver
+    (pipeline.grid_candidates: pulso amplio afinado) y todos los intentos usan la misma; el puntaje
+    elige entre los dos mejores picos. Recalcularlo en cada intento hacia saltar el tempo segun los parametros (ver
     mediciones/bucle/registro.md, investigacion de 003).
     """
     history = []
@@ -252,9 +255,10 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=18, on_stage=lambda 
     vote_cache = {}                  # (tol, votos) -> notas del consenso
     peaks = []                       # [(bpm, fase, coherencia)] de la rejilla, una vez por cancion
     if bpm is None:
-        tempo, _beats = pipeline.beat_tempo(y, sr, 120.0, beat_cache)
-        peaks = pipeline.tempo_peaks([n[0] for n in raw], float(np.atleast_1d(tempo)[0]))
+        peaks = pipeline.grid_candidates([n[0] for n in raw])
         log.info("Auto-mejora: tempos candidatos de la rejilla %s", [round(p[0], 2) for p in peaks])
+    # tempo por tramos: un mapa por pico, tambien una vez por cancion (golpes de bateria o notas de raw)
+    maps = [pipeline.tempo_map([n[0] for n in raw], b, fase, golpes) for b, fase, _r in peaks]
 
     def raw_for(params):
         key = (params["consensus_tol"], params["consensus_votes"])
@@ -270,13 +274,16 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=18, on_stage=lambda 
         b, fase, _r = peaks[params["tempo_pico"]]
         return b, fase
 
+    def map_for(params):
+        return maps[params["tempo_pico"]] if params["bpm"] is None and peaks else None
+
     def run(params):
         nonlocal ref
         res = pipeline.build_result(bass, raw_for(params), y, sr, bpm=params["bpm"], clean=params["clean"],
                                     min_amp=params["min_amp"], legato_ratio=params["legato_ratio"],
                                     min_len=params["min_len"], beat_cache=beat_cache,
                                     merge_window=params["merge_window"], simul_min_rel=params["simul_min_rel"],
-                                    grid=grid_for(params))
+                                    grid=grid_for(params), mapa=map_for(params), golpes=golpes)
         if ref is None:
             ref = reference_features(y, sr)
         total, parts = score_result(res, y, sr, ref=ref)
@@ -315,17 +322,12 @@ def improve(bass, raw, y, sr, bpm=None, title="", max_evals=18, on_stage=lambda 
 
     if bpm is None:
         on_stage("Auto-mejora: probando tempo")
-        for i in range(1, len(peaks)):           # otro pico de la rejilla (tempo cercano)
+        # otro pico de la rejilla (tempo cercano). Con tempo por tramos no: el mapa ya sigue el tempo y
+        # el segundo pico solo cambiaba la tab por ruido del puntaje (Odisseo: el mapa se resbalaba).
+        for i in range(1, len(peaks) if maps and maps[0] is None else 1):
             try_candidate("tempo_pico", i)
-        # doble/medio tempo es el fallo mas comun (ver logs). El puntaje no castiga que dos notas caigan
-        # en el mismo hueco y se pierda una (pasa a medio tempo): un tempo que pierde mas notas asi
-        # que el tempo base de esta cancion no se acepta.
-        est = 60.0 / best_res["step"] / 4        # tempo exacto de la rejilla ("bpm" va redondeado a 0.1)
-        base_perdidas = best_res.get("perdidas_rejilla", 0)
-        for cand_bpm in (est / 2, est * 2):
-            if 40 <= cand_bpm <= 240:
-                try_candidate("bpm", round(cand_bpm, 2),
-                              ok=lambda res: res.get("perdidas_rejilla", 0) <= base_perdidas)
+        # Sin pruebas de doble/medio tempo: el puntaje no es verdad de terreno y elegia la octava mal
+        # (Creep a 185 bpm). La octava sale del pulso (grid_candidates).
     for key, values in SEARCH.items():
         if key in CONSENSUS_KEYS and runs is None:
             continue

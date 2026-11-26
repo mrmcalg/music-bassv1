@@ -1,0 +1,18 @@
+sparks: histograma 68.95 bpm (votos 80; segundo pico 69.55 bpm, 31); recta 68.956 bpm, compas 1 en 0.981 s (33 parejas)
+totales: {'grupos': 1027, 'grupos_consenso': 479, 'ataques_tab': 200, 'coincide': 82, 'octava': 6, 'muerta': 0, 'otra_nota': 68, 'sobra': 871, 'faltante': 44, 'compases_no_fiables': [9, 69, 71, 79], 'filas_que_entran': 0}
+deriva histograma: None
+deriva recta: None
+deriva final: None
+compases no fiables (lector): 4; filas que entran: 0 de 1071
+seccion       tab    alin   dHist  dRecta    dFin     mad    emp%   cons%   otra%    oct%   mudo%    sobr   entra  altura
+c001-008       12 no_fiab   -33.5   -42.9   -42.9    12.5    66.7    33.3    25.0     0.0     0.0      98   False   False  | f 1.000 desv -60.7 cob 33.3 contr 0.8 ritmo 41.7 vlej -
+c009-016       15 no_fiab     1.8    -6.7    -6.7    38.7    86.7    60.0    53.8     0.0     0.0      76   False   False  | f 0.992 desv -5180.7 cob 40.0 contr 1.5 ritmo 60.0 vlej -
+c017-024       16 no_fiab    55.1    50.2    50.2     6.7    81.2    56.2    23.1     7.7     0.0      60   False   False  | f 1.002 desv 49.1 cob 56.2 contr 1.8 ritmo 75.0 vlej -
+c025-032       18 no_fiab    14.0     9.4     9.4    16.3    66.7    61.1    41.7     8.3     0.0      74   False   False  | f 1.000 desv -0.7 cob 33.3 contr 2.0 ritmo 66.7 vlej -
+c033-040       22 no_fiab     3.2    12.7    12.7    30.1    77.3    54.5    35.3    11.8     0.0      78   False   False  | f 1.002 desv -26.7 cob 45.5 contr 2.0 ritmo 77.3 vlej -
+c041-048       19 no_fiab   -34.6   -36.7   -36.7    15.0   100.0   100.0    63.2     5.3     0.0      78   False   False  | f 1.000 desv -0.7 cob 36.8 contr 1.0 ritmo 100.0 vlej -
+c049-056       16 no_fiab   -17.5   -16.6   -16.6    11.4    75.0    75.0    25.0     0.0     0.0      46   False   False  | f 0.999 desv -6.0 cob 56.2 contr 1.8 ritmo 75.0 vlej -
+c057-064       19 no_fiab   -33.2   -31.4   -31.4    15.0    89.5    68.4    47.1     0.0     0.0      74   False   False  | f 0.992 desv -58.8 cob 47.4 contr 3.0 ritmo 78.9 vlej -
+c065-072       14 no_fiab   -35.3   -30.9   -30.9    21.0    42.9    21.4    33.3    16.7     0.0      69   False   False  | f 1.004 desv -80.7 cob 50.0 contr 1.75 ritmo 64.3 vlej -
+c073-080       20 no_fiab    37.6    42.5    42.5    24.1    85.0    45.0    52.9     0.0     0.0      80   False   False  | f 1.000 desv 19.3 cob 35.0 contr 0.875 ritmo 40.0 vlej -
+c081-088       13 no_fiab    24.4    31.5    31.5    17.0    92.3    84.6    58.3     0.0     0.0      61   False   False  | f 1.000 desv -0.7 cob 38.5 contr 1.0 ritmo 92.3 vlej -

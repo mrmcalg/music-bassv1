@@ -1,0 +1,74 @@
+puppets: histograma 213.75 bpm (votos 75; segundo pico 220.75 bpm, 63); recta 213.750 bpm, compas 1 en 0.465 s (28 parejas)
+totales: {'grupos': 4160, 'grupos_consenso': 1874, 'ataques_tab': 2344, 'coincide': 104, 'octava': 185, 'muerta': 0, 'otra_nota': 1378, 'sobra': 2493, 'faltante': 677, 'compases_no_fiables': [1, 4, 7, 8, 11, 12, 15, 16, 20, 24, 45, 46, 52, 57, 58, 60, 61, 62, 67, 70, 71, 72, 74, 78, 80, 83, 86, 89, 92, 93, 95, 96, 97, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 129, 130, 132, 134, 135, 136, 143, 144, 149, 151, 152, 165, 169, 175, 179, 181, 182, 183, 187, 188, 189, 191, 197, 200, 217, 218, 222, 227, 230, 231, 234, 236, 237, 239, 240, 242, 243, 245, 247, 248, 251, 254, 257, 258, 260, 263, 264, 266, 272, 278, 281, 282, 285, 286, 287, 288, 291, 292, 293, 294, 298, 305, 312, 317, 341, 347, 351, 353, 354, 355, 359, 363, 370, 399, 403, 414, 415, 416, 418, 420, 423, 424, 425, 427, 436, 437, 445, 462, 463, 465, 466, 467, 470, 471, 472, 477, 478, 479, 482, 485, 486, 490, 492, 493, 500, 506, 512, 515, 519], 'filas_que_entran': 0}
+deriva histograma: None
+deriva recta: None
+deriva final: None
+compases no fiables (lector): 167; filas que entran: 0 de 4837
+seccion       tab    alin   dHist  dRecta    dFin     mad    emp%   cons%   otra%    oct%   mudo%    sobr   entra  altura
+c001-008        3 pocas_n   -51.0   -46.3   -46.3     0.5   100.0   100.0     0.0     0.0     0.0      23   False   False
+c009-016        6 pocas_n   -21.0   -16.2   -16.2    26.0   100.0    83.3     0.0    33.3     0.0      30   False   False
+c017-024       27 no_fiab    20.8    25.5    25.5     0.5    66.7    37.0    83.3     5.6    22.2      32   False   False  | f 1.000 desv 4.4 cob 11.1 contr 1.0 ritmo 37.0 vlej -
+c025-032       47 no_fiab    30.2    35.0    35.0    27.1    89.4    55.3    78.6    19.0     0.0      41   False   False  | f 1.018 desv 151.9 cob 27.7 contr 1.625 ritmo 55.3 vlej -
+c033-040       63 no_fiab    55.7    12.7    12.7    49.4    79.4    49.2    80.0    20.0     0.0      43   False   False  | f 0.992 desv 213.1 cob 19.0 contr 1.333 ritmo 52.4 vlej -
+c041-048       47 no_fiab    23.1    -9.1    -9.1    23.8    74.5    40.4    74.3    25.7     0.0      15   False   False  | f 0.985 desv 351.9 cob 17.0 contr 1.333 ritmo 51.1 vlej -
+c049-056       29 no_fiab   -17.0   -12.3   -12.3    40.0    96.6    44.8    82.1    17.9     0.0      37   False   False  | f 1.008 desv -1515.6 cob 13.8 contr 1.333 ritmo 55.2 vlej -
+c057-064        5 pocas_n       -       -       -       -    80.0    20.0    75.0    25.0     0.0      15   False   False
+c065-072       15 no_fiab       -       -       -       -    73.3    20.0   100.0     0.0     0.0      19   False   False  | f 1.000 desv -295.6 cob 6.7 contr 0.5 ritmo 20.0 vlej -
+c073-080       15 no_fiab       -       -       -       -    73.3    33.3   100.0     0.0     0.0      40   False   False  | f 1.000 desv 4.4 cob 0.0 contr 0.0 ritmo 40.0 vlej -
+c081-088       36 no_fiab    32.6    37.3    37.3     0.0    83.3    50.0    93.3     3.3     0.0      29   False   False  | f 0.992 desv 984.4 cob 13.9 contr 1.25 ritmo 66.7 vlej -
+c089-096        0 pocas_n       -       -       -       -       -       -       -       -       -       0   False   False
+c097-104        5 pocas_n    28.2    32.9    32.9    35.5    80.0    40.0    75.0     0.0     0.0      24   False   False
+c105-112        0 pocas_n       -       -       -       -       -       -       -       -       -       0   False   False
+c113-120        0 pocas_n       -       -       -       -       -       -       -       -       -       0   False   False
+c121-128        5 pocas_n    68.0    44.8    44.8     0.0     0.0     0.0       -       -    60.0       6   False   False
+c129-136        6 pocas_n   -10.6    -6.0    -6.0     0.0    33.3     0.0   100.0     0.0     0.0       0   False   False
+c137-144       11 no_fiab       -       -       -       -    54.5     9.1    83.3    16.7    18.2      29   False   False  | f 1.008 desv -645.6 cob 9.1 contr 0.5 ritmo 18.2 vlej -
+c145-152       16 no_fiab       -       -       -       -    75.0    31.2    91.7     8.3     0.0      32   False   False  | f 1.000 desv 1084.4 cob 18.8 contr 0.75 ritmo 62.5 vlej -
+c153-160       63 no_fiab   -43.3   -44.2   -44.2    13.0    87.3    54.0    83.6    14.5     0.0      30   False   False  | f 1.009 desv -80.0 cob 12.7 contr 0.889 ritmo 50.8 vlej -
+c161-168       36 no_fiab    -8.2    -3.6    -3.6     0.0    72.2    55.6    92.3     7.7     0.0      36   False   False  | f 1.000 desv 114.4 cob 11.1 contr 0.8 ritmo 61.1 vlej -
+c169-176       27 no_fiab     5.5   -54.1   -54.1     0.0    88.9    55.6    95.8     4.2     0.0      38   False   False  | f 1.000 desv 14.4 cob 7.4 contr 0.667 ritmo 51.9 vlej -
+c177-184        8 no_fiab    10.5    15.1    15.1    31.0    87.5    50.0   100.0     0.0     0.0      19   False   False  | f 1.000 desv 4.4 cob 0.0 contr None ritmo 50.0 vlej -
+c185-192        5 pocas_n       -       -       -       -    80.0    60.0   100.0     0.0     0.0      25   False   False
+c193-200       28 no_fiab    -4.3     0.3     0.3    10.3    82.1    35.7    78.3    17.4     3.6      30   False   False  | f 0.984 desv 2224.4 cob 14.3 contr 1.333 ritmo 35.7 vlej -
+c201-208       42 no_fiab    -9.1    -4.5    -4.5    57.9    71.4    42.9    83.3     3.3     0.0      47   False   False  | f 1.012 desv 4.4 cob 11.9 contr 1.0 ritmo 50.0 vlej -
+c209-216       42 no_fiab   -11.8    -7.2    -7.2    25.8    69.0    35.7    65.5    10.3     9.5      46   False   False  | f 1.000 desv -237.8 cob 21.4 contr 1.0 ritmo 47.6 vlej -
+c217-224       23 no_fiab       -       -       -       -    43.5    17.4    90.0    10.0    56.5       8   False   False  | f 1.000 desv 1744.4 cob 4.3 contr 0.5 ritmo 26.1 vlej -
+c225-232       14 no_fiab   -56.5   -51.9   -51.9     0.0    64.3    35.7    88.9     0.0    14.3      14   False   False  | f 1.000 desv 4.4 cob 7.1 contr 1.0 ritmo 35.7 vlej -
+c233-240        5 pocas_n       -       -       -       -     0.0     0.0       -       -     0.0       7   False   False
+c241-248       12 no_fiab    52.3    56.8    56.8    12.0    91.7    75.0    63.6     0.0     0.0      10   False   False  | f 0.996 desv -2005.6 cob 33.3 contr 0.8 ritmo 66.7 vlej -
+c257-264        3 pocas_n    29.5    34.1    34.1     0.0    66.7    66.7    50.0     0.0     0.0      17   False   False
+c265-272       25 no_fiab    13.8    18.3    18.3    23.0    80.0    60.0    85.0     5.0     0.0      22   False   False  | f 0.987 desv 1550.5 cob 36.0 contr 1.286 ritmo 52.0 vlej -
+c273-280       40 no_fiab   -55.0   -50.4   -50.4     3.5    52.5    40.0    81.0     4.8     2.5      26   False   False  | f 1.000 desv -375.6 cob 17.5 contr 0.875 ritmo 37.5 vlej -
+c281-288        4 pocas_n   -34.7   -30.1   -30.1     0.0   100.0    75.0   100.0     0.0     0.0       8   False   False
+c289-296        8 no_fiab    51.5    12.3    12.3    43.7    62.5    62.5   100.0     0.0     0.0       9   False   False  | f 1.000 desv -1675.6 cob 25.0 contr 0.667 ritmo 25.0 vlej -
+c297-304       25 no_fiab    46.3    50.9    50.9     0.0    84.0    48.0   100.0     0.0     0.0      57   False   False  | f 0.984 desv -965.6 cob 16.0 contr 0.8 ritmo 52.0 vlej -
+c305-312       24 no_fiab   -20.6   -16.0   -16.0    16.9    70.8    45.8    94.1     5.9     0.0      33   False   False  | f 0.996 desv -1375.6 cob 25.0 contr 0.857 ritmo 37.5 vlej -
+c313-320       45 no_fiab   -34.1   -29.6   -29.6    26.7    80.0    46.7    77.8     5.6     0.0      32   False   False  | f 1.004 desv -255.6 cob 15.6 contr 0.875 ritmo 48.9 vlej -
+c321-328       68 no_fiab   -20.0   -15.5   -15.5    22.8    66.2    29.4    71.1    26.7     0.0      15   False   False  | f 0.985 desv 1448.3 cob 19.1 contr 1.083 ritmo 32.4 vlej -
+c329-336       57 no_fiab    17.4    21.9    21.9     5.5    57.9    38.6    81.8    18.2     0.0      19   False   False  | f 0.992 desv 292.3 cob 17.5 contr 1.25 ritmo 40.4 vlej -
+c337-344       33 no_fiab    36.3    40.8    40.8     0.0    72.7    42.4    95.8     4.2     0.0      22   False   False  | f 1.000 desv 4.4 cob 3.0 contr 0.5 ritmo 42.4 vlej -
+c345-352       15 no_fiab   -47.9   -43.4   -43.4     0.0    60.0    26.7    88.9    11.1     0.0      30   False   False  | f 0.988 desv -625.6 cob 13.3 contr 0.667 ritmo 46.7 vlej -
+c353-360       12 no_fiab    30.3     2.7     2.7    33.1    83.3    66.7    60.0    40.0     0.0      19   False   False  | f 0.996 desv 4.4 cob 33.3 contr 1.0 ritmo 66.7 vlej -
+c361-368       36 no_fiab    49.4    53.9    53.9     9.5    77.8    30.6    92.9     7.1     0.0      26   False   False  | f 1.000 desv 944.4 cob 8.3 contr 0.75 ritmo 36.1 vlej -
+c369-376       44 no_fiab    34.7    39.2    39.2     0.0    68.2    40.9    93.3     6.7     0.0      31   False   False  | f 1.016 desv -2105.6 cob 20.5 contr 1.125 ritmo 56.8 vlej -
+c377-384       60 no_fiab    14.1    18.6    18.6     0.0    78.3    48.3    93.6     6.4     0.0      26   False   False  | f 0.988 desv -875.6 cob 10.0 contr 0.857 ritmo 45.0 vlej -
+c385-392       60 no_fiab    12.0    16.5    16.5    27.8    73.3    35.0    88.6     6.8     0.0      30   False   False  | f 1.000 desv -265.6 cob 11.7 contr 1.167 ritmo 40.0 vlej -
+c393-400       41 no_fiab    10.3    14.8    14.8    15.6    70.7    41.5    75.9    17.2     0.0      42   False   False  | f 0.999 desv -910.1 cob 24.4 contr 1.25 ritmo 48.8 vlej -
+c401-408       32 no_fiab   -35.5   -31.0   -31.0     0.0    53.1    43.8    94.1     5.9    31.2      34   False   False  | f 1.000 desv 4.4 cob 3.1 contr 0.5 ritmo 43.8 vlej -
+c409-416       20 no_fiab    12.4    16.9    16.9     4.9    45.0    20.0    77.8    11.1    25.0      25   False   False  | f 1.000 desv 4.4 cob 5.0 contr 0.5 ritmo 20.0 vlej -
+c417-424        5 pocas_n    -8.2    -3.7    -3.7     5.7    80.0    60.0    75.0    25.0     0.0      21   False   False
+c425-432       28 no_fiab       -       -       -       -    78.6    50.0    95.5     0.0     0.0      28   False   False  | f 1.000 desv -645.6 cob 7.1 contr 0.667 ritmo 53.6 vlej -
+c433-440       36 no_fiab    50.0    -7.3    -7.3    61.7    94.4    55.6    85.3    14.7     0.0      36   False   False  | f 0.988 desv 154.4 cob 16.7 contr 1.0 ritmo 61.1 vlej -
+c441-448       35 no_fiab   -54.1   -49.6   -49.6     9.0    85.7    40.0    76.7     6.7     0.0      65   False   False  | f 1.004 desv 950.0 cob 22.9 contr 1.333 ritmo 40.0 vlej -
+c449-456       42 no_fiab   -40.4   -43.8   -43.8    17.3    83.3    57.1    42.9    17.1     0.0      59   False   False  | f 1.001 desv -42.9 cob 38.1 contr 1.231 ritmo 66.7 vlej -
+c457-464       32 no_fiab    21.5    25.0    25.0    28.9    78.1    40.6    52.0    24.0     0.0      39   False   False  | f 1.008 desv 4.4 cob 40.6 contr 1.182 ritmo 59.4 vlej -
+c465-472       16 no_fiab   -43.8   -39.4   -39.4     0.0    31.2    18.8   100.0     0.0     0.0       3   False   False  | f 1.000 desv -1645.6 cob 31.2 contr 0.833 ritmo 37.5 vlej -
+c473-480       14 no_fiab    59.8    64.2    64.2     0.0    64.3    28.6    88.9     0.0     0.0      20   False   False  | f 1.000 desv 4.4 cob 7.1 contr 0.5 ritmo 35.7 vlej -
+c481-488       11 no_fiab   -26.4   -21.9   -21.9     0.0    81.8    27.3    77.8     0.0     0.0      23   False   False  | f 1.000 desv -25.6 cob 18.2 contr 0.667 ritmo 45.5 vlej -
+c489-496       31 no_fiab       -       -       -       -    80.6    35.5    96.0     4.0     0.0      28   False   False  | f 0.996 desv 1664.4 cob 12.9 contr 1.333 ritmo 48.4 vlej -
+c497-504       25 no_fiab       -       -       -       -    72.0    56.0    94.4     5.6    12.0      36   False   False  | f 1.000 desv 94.4 cob 12.0 contr 0.75 ritmo 56.0 vlej -
+c505-512       21 no_fiab   -15.1   -10.6   -10.6    12.6    61.9    19.0    46.2    53.8    38.1      27   False   False  | f 1.000 desv 204.4 cob 23.8 contr 0.833 ritmo 28.6 vlej -
+c513-520       28 no_fiab       -       -       -       -    25.0     7.1    71.4    28.6    75.0       2   False   False  | f 0.984 desv -645.6 cob 10.7 contr 0.75 ritmo 10.7 vlej -
+c521-528        1 pocas_n       -       -       -       -     0.0     0.0       -       -   100.0       0   False   False
+c529-536        5 pocas_n       -       -       -       -     0.0     0.0       -       -   100.0       0   False   False
+c537-544        6 pocas_n       -       -       -       -     0.0     0.0       -       -   100.0       0   False   False

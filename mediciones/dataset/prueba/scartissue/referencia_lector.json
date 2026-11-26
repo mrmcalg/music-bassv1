@@ -1,0 +1,7958 @@
+[
+{
+"compas": 1,
+"pos": 0.0,
+"dur": 8.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 2,
+"pos": 8.0,
+"dur": 8.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 3,
+"pos": 16.0,
+"dur": 2.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 3,
+"pos": 17.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 3,
+"pos": 18.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "12",
+"midi": 45
+},
+{
+"compas": 3,
+"pos": 19.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 4,
+"pos": 24.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 4,
+"pos": 25.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 4,
+"pos": 25.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 4,
+"pos": 26.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 4,
+"pos": 27.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 4,
+"pos": 27.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 4,
+"pos": 28.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 4,
+"pos": 28.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 4,
+"pos": 29.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 4,
+"pos": 30.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 4,
+"pos": 30.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 4,
+"pos": 31.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 5,
+"pos": 32.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 5,
+"pos": 32.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 5,
+"pos": 33.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 5,
+"pos": 34.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 5,
+"pos": 35.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 5,
+"pos": 35.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 5,
+"pos": 36.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 5,
+"pos": 36.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 5,
+"pos": 37.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 5,
+"pos": 38.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 5,
+"pos": 39.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 6,
+"pos": 40.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 6,
+"pos": 41.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 6,
+"pos": 41.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 6,
+"pos": 42.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 6,
+"pos": 43.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 6,
+"pos": 43.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 6,
+"pos": 44.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 6,
+"pos": 44.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 6,
+"pos": 45.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 6,
+"pos": 46.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 6,
+"pos": 46.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 6,
+"pos": 47.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 7,
+"pos": 48.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 7,
+"pos": 48.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 7,
+"pos": 49.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 7,
+"pos": 50.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 7,
+"pos": 51.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 7,
+"pos": 51.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 7,
+"pos": 52.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 7,
+"pos": 53.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 7,
+"pos": 53.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 7,
+"pos": 54.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 7,
+"pos": 54.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 7,
+"pos": 55.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 8,
+"pos": 56.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 8,
+"pos": 57.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 8,
+"pos": 57.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 8,
+"pos": 58.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 8,
+"pos": 59.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 8,
+"pos": 59.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 8,
+"pos": 60.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 8,
+"pos": 60.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 8,
+"pos": 61.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 8,
+"pos": 62.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 8,
+"pos": 62.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 8,
+"pos": 63.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 9,
+"pos": 64.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 65.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 9,
+"pos": 65.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 66.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 67.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 67.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 68.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 9,
+"pos": 68.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 69.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 9,
+"pos": 70.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 9,
+"pos": 71.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 10,
+"pos": 72.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 10,
+"pos": 73.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 10,
+"pos": 73.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 10,
+"pos": 74.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 10,
+"pos": 75.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 10,
+"pos": 75.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 10,
+"pos": 76.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 10,
+"pos": 76.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 10,
+"pos": 77.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 10,
+"pos": 78.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 10,
+"pos": 78.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 10,
+"pos": 79.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 11,
+"pos": 80.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 81.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 11,
+"pos": 81.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 82.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 83.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 83.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 84.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 11,
+"pos": 84.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 85.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 11,
+"pos": 86.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 11,
+"pos": 87.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 12,
+"pos": 88.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 12,
+"pos": 89.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 12,
+"pos": 89.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 12,
+"pos": 90.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 12,
+"pos": 91.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 12,
+"pos": 91.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 12,
+"pos": 92.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 12,
+"pos": 92.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 12,
+"pos": 93.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 12,
+"pos": 94.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 12,
+"pos": 94.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 12,
+"pos": 95.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 13,
+"pos": 96.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 13,
+"pos": 96.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 13,
+"pos": 97.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 13,
+"pos": 98.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 13,
+"pos": 99.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 13,
+"pos": 99.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 13,
+"pos": 100.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 13,
+"pos": 100.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 13,
+"pos": 101.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 13,
+"pos": 102.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 13,
+"pos": 103.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 14,
+"pos": 104.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 14,
+"pos": 105.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 14,
+"pos": 105.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 14,
+"pos": 106.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 14,
+"pos": 107.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 14,
+"pos": 107.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 14,
+"pos": 108.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 14,
+"pos": 108.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 14,
+"pos": 109.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 14,
+"pos": 110.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 14,
+"pos": 110.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 14,
+"pos": 111.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 15,
+"pos": 112.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 15,
+"pos": 112.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 15,
+"pos": 113.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 15,
+"pos": 114.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 15,
+"pos": 115.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 15,
+"pos": 115.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 15,
+"pos": 116.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 15,
+"pos": 117.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 15,
+"pos": 117.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 15,
+"pos": 118.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 15,
+"pos": 118.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 15,
+"pos": 119.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 16,
+"pos": 120.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 16,
+"pos": 121.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 16,
+"pos": 121.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 16,
+"pos": 122.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 16,
+"pos": 123.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 16,
+"pos": 123.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 16,
+"pos": 124.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 16,
+"pos": 124.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 16,
+"pos": 125.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 16,
+"pos": 126.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 16,
+"pos": 126.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 16,
+"pos": 127.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 17,
+"pos": 128.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 129.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 17,
+"pos": 129.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 130.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 131.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 131.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 132.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 17,
+"pos": 132.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 133.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 17,
+"pos": 134.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 17,
+"pos": 135.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 18,
+"pos": 136.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 18,
+"pos": 137.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 18,
+"pos": 137.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 18,
+"pos": 138.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 18,
+"pos": 139.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 18,
+"pos": 139.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 18,
+"pos": 140.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 18,
+"pos": 140.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 18,
+"pos": 141.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 18,
+"pos": 142.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 18,
+"pos": 142.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 18,
+"pos": 143.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 19,
+"pos": 144.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 145.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 19,
+"pos": 145.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 146.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 147.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 147.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 148.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 19,
+"pos": 148.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 149.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 19,
+"pos": 150.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 19,
+"pos": 151.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 20,
+"pos": 152.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 20,
+"pos": 153.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 20,
+"pos": 153.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 20,
+"pos": 154.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 20,
+"pos": 155.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 20,
+"pos": 155.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 20,
+"pos": 156.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 20,
+"pos": 156.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 20,
+"pos": 157.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 20,
+"pos": 158.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 20,
+"pos": 159.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 21,
+"pos": 160.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 21,
+"pos": 161.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 21,
+"pos": 161.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 21,
+"pos": 162.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 21,
+"pos": 163.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 21,
+"pos": 164.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 21,
+"pos": 165.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 21,
+"pos": 166.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 21,
+"pos": 167.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 22,
+"pos": 168.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 22,
+"pos": 168.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 22,
+"pos": 169.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 22,
+"pos": 170.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 22,
+"pos": 170.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 22,
+"pos": 171.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 22,
+"pos": 171.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 22,
+"pos": 171.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 22,
+"pos": 172.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 22,
+"pos": 173.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 22,
+"pos": 173.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 22,
+"pos": 174.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 22,
+"pos": 174.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 22,
+"pos": 174.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 22,
+"pos": 175.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 23,
+"pos": 176.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 23,
+"pos": 176.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 23,
+"pos": 177.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 23,
+"pos": 178.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 23,
+"pos": 178.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 23,
+"pos": 179.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 23,
+"pos": 179.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 23,
+"pos": 179.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 23,
+"pos": 180.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 23,
+"pos": 181.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 23,
+"pos": 181.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 23,
+"pos": 182.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 23,
+"pos": 182.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 23,
+"pos": 182.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 23,
+"pos": 183.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 24,
+"pos": 184.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 24,
+"pos": 185.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 24,
+"pos": 186.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 24,
+"pos": 187.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 24,
+"pos": 187.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 24,
+"pos": 188.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 24,
+"pos": 189.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 24,
+"pos": 189.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 24,
+"pos": 190.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 24,
+"pos": 191.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 24,
+"pos": 191.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 24,
+"pos": 192.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 25,
+"pos": 192.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 25,
+"pos": 193.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 25,
+"pos": 193.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "12",
+"midi": 45
+},
+{
+"compas": 25,
+"pos": 194.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 25,
+"pos": 195.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "12",
+"midi": 45
+},
+{
+"compas": 25,
+"pos": 196.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 25,
+"pos": 197.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 25,
+"pos": 198.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "0",
+"midi": 28
+},
+{
+"compas": 25,
+"pos": 198.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "7",
+"midi": 40
+},
+{
+"compas": 25,
+"pos": 199.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 26,
+"pos": 200.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 26,
+"pos": 201.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 26,
+"pos": 201.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 26,
+"pos": 202.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 26,
+"pos": 203.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 26,
+"pos": 203.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 26,
+"pos": 204.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 26,
+"pos": 204.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 26,
+"pos": 205.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 26,
+"pos": 206.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 26,
+"pos": 206.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 26,
+"pos": 207.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 27,
+"pos": 208.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 27,
+"pos": 208.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 27,
+"pos": 209.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 27,
+"pos": 210.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 27,
+"pos": 211.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 27,
+"pos": 211.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 27,
+"pos": 212.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 27,
+"pos": 212.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 27,
+"pos": 213.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 27,
+"pos": 214.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 27,
+"pos": 215.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 28,
+"pos": 216.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 28,
+"pos": 217.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 28,
+"pos": 217.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 28,
+"pos": 218.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 28,
+"pos": 219.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 28,
+"pos": 219.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 28,
+"pos": 220.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 28,
+"pos": 220.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 28,
+"pos": 221.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 28,
+"pos": 222.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 28,
+"pos": 222.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 28,
+"pos": 223.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 29,
+"pos": 224.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 29,
+"pos": 224.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 225.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 226.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 227.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 227.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 228.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 29,
+"pos": 229.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 29,
+"pos": 229.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 29,
+"pos": 230.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 29,
+"pos": 230.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 231.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 29,
+"pos": 231.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 29,
+"pos": 232.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 30,
+"pos": 232.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 30,
+"pos": 233.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 30,
+"pos": 233.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 30,
+"pos": 234.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 30,
+"pos": 235.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 30,
+"pos": 235.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 30,
+"pos": 236.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 30,
+"pos": 236.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 30,
+"pos": 237.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 30,
+"pos": 238.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 30,
+"pos": 238.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 30,
+"pos": 239.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 31,
+"pos": 240.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 241.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 31,
+"pos": 241.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 242.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 243.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 243.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 244.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 31,
+"pos": 244.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 245.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 31,
+"pos": 246.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 31,
+"pos": 247.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 32,
+"pos": 248.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 32,
+"pos": 249.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 32,
+"pos": 249.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 32,
+"pos": 250.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 32,
+"pos": 251.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 32,
+"pos": 251.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 32,
+"pos": 252.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 32,
+"pos": 252.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 32,
+"pos": 253.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 32,
+"pos": 254.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 32,
+"pos": 254.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 32,
+"pos": 255.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 33,
+"pos": 256.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 257.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 33,
+"pos": 257.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 258.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 259.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 259.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 260.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 33,
+"pos": 260.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 261.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 33,
+"pos": 262.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 33,
+"pos": 263.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 34,
+"pos": 264.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 34,
+"pos": 265.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 34,
+"pos": 266.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 34,
+"pos": 267.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 34,
+"pos": 267.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "7",
+"midi": 45
+},
+{
+"compas": 34,
+"pos": 268.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 34,
+"pos": 268.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 34,
+"pos": 269.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "7",
+"midi": 45
+},
+{
+"compas": 34,
+"pos": 270.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 34,
+"pos": 270.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 34,
+"pos": 271.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "10",
+"midi": 43
+},
+{
+"compas": 34,
+"pos": 271.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "10",
+"midi": 48
+},
+{
+"compas": 35,
+"pos": 272.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 35,
+"pos": 272.5,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 35,
+"pos": 273.5,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 35,
+"pos": 274.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 35,
+"pos": 275.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 35,
+"pos": 275.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 35,
+"pos": 276.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 35,
+"pos": 276.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 35,
+"pos": 277.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 35,
+"pos": 277.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 35,
+"pos": 278.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 35,
+"pos": 278.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 35,
+"pos": 279.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 36,
+"pos": 280.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 36,
+"pos": 281.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 36,
+"pos": 281.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 36,
+"pos": 282.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 36,
+"pos": 283.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 36,
+"pos": 283.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 36,
+"pos": 284.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 36,
+"pos": 284.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 36,
+"pos": 285.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 36,
+"pos": 286.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 36,
+"pos": 286.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 36,
+"pos": 287.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 37,
+"pos": 288.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 37,
+"pos": 288.5,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 37,
+"pos": 289.5,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 37,
+"pos": 290.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 37,
+"pos": 291.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 37,
+"pos": 291.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 37,
+"pos": 292.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 37,
+"pos": 292.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "10",
+"midi": 48
+},
+{
+"compas": 37,
+"pos": 293.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 37,
+"pos": 293.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "12",
+"midi": 45
+},
+{
+"compas": 37,
+"pos": 294.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 37,
+"pos": 295.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 37,
+"pos": 295.5,
+"dur": 1.0,
+"ataque": false
+},
+{
+"compas": 38,
+"pos": 296.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 38,
+"pos": 297.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 38,
+"pos": 297.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 38,
+"pos": 298.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 38,
+"pos": 299.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 38,
+"pos": 299.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 38,
+"pos": 300.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 38,
+"pos": 300.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 38,
+"pos": 301.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 38,
+"pos": 302.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 38,
+"pos": 302.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 38,
+"pos": 303.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 39,
+"pos": 304.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 305.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 39,
+"pos": 305.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 306.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 307.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 307.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 308.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 39,
+"pos": 308.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 309.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 39,
+"pos": 310.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 39,
+"pos": 311.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 40,
+"pos": 312.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 40,
+"pos": 313.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 40,
+"pos": 313.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 40,
+"pos": 314.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 40,
+"pos": 315.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 40,
+"pos": 315.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 40,
+"pos": 316.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 40,
+"pos": 317.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 40,
+"pos": 317.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 40,
+"pos": 318.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 40,
+"pos": 319.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 40,
+"pos": 319.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 41,
+"pos": 320.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 321.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 41,
+"pos": 321.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 322.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 323.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 323.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 324.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 41,
+"pos": 324.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 325.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 41,
+"pos": 326.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 41,
+"pos": 327.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 42,
+"pos": 328.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 42,
+"pos": 329.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 42,
+"pos": 329.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 42,
+"pos": 330.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 42,
+"pos": 331.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 42,
+"pos": 331.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 42,
+"pos": 332.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 42,
+"pos": 332.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 42,
+"pos": 333.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 42,
+"pos": 334.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 42,
+"pos": 335.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 43,
+"pos": 336.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 43,
+"pos": 337.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 43,
+"pos": 337.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 43,
+"pos": 338.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 43,
+"pos": 339.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 43,
+"pos": 340.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 43,
+"pos": 341.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 43,
+"pos": 342.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 43,
+"pos": 343.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 44,
+"pos": 344.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 44,
+"pos": 344.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 44,
+"pos": 345.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 44,
+"pos": 346.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 44,
+"pos": 346.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 44,
+"pos": 347.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 44,
+"pos": 347.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 44,
+"pos": 347.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 44,
+"pos": 348.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 44,
+"pos": 349.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 44,
+"pos": 349.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 44,
+"pos": 350.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 44,
+"pos": 350.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 44,
+"pos": 350.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 44,
+"pos": 351.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 45,
+"pos": 352.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 45,
+"pos": 352.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 45,
+"pos": 353.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 45,
+"pos": 354.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 45,
+"pos": 354.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 45,
+"pos": 355.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 45,
+"pos": 355.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 45,
+"pos": 355.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 45,
+"pos": 356.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 45,
+"pos": 357.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 45,
+"pos": 357.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 45,
+"pos": 358.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 45,
+"pos": 358.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 45,
+"pos": 358.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 45,
+"pos": 359.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 46,
+"pos": 360.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 46,
+"pos": 361.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 46,
+"pos": 362.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 46,
+"pos": 363.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 46,
+"pos": 363.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 46,
+"pos": 364.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 46,
+"pos": 365.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 46,
+"pos": 365.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 46,
+"pos": 366.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 46,
+"pos": 367.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 46,
+"pos": 367.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 46,
+"pos": 368.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 47,
+"pos": 368.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 47,
+"pos": 369.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 47,
+"pos": 369.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 47,
+"pos": 370.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 47,
+"pos": 371.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 47,
+"pos": 371.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 47,
+"pos": 372.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 47,
+"pos": 372.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 47,
+"pos": 373.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 47,
+"pos": 374.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 47,
+"pos": 374.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 47,
+"pos": 375.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 48,
+"pos": 376.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 48,
+"pos": 376.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 48,
+"pos": 377.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 48,
+"pos": 378.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 48,
+"pos": 378.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 48,
+"pos": 379.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 48,
+"pos": 379.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 48,
+"pos": 379.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 48,
+"pos": 380.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 48,
+"pos": 381.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 48,
+"pos": 381.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "21",
+"midi": 64
+},
+{
+"compas": 48,
+"pos": 382.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 48,
+"pos": 382.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 48,
+"pos": 382.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 48,
+"pos": 383.5,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 49,
+"pos": 384.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 384.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 49,
+"pos": 385.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 49,
+"pos": 386.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 386.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 49,
+"pos": 386.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 386.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 49,
+"pos": 387.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 387.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 49,
+"pos": 388.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 49,
+"pos": 388.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 388.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 49,
+"pos": 389.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 389.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 49,
+"pos": 390.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 49,
+"pos": 390.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 49,
+"pos": 390.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 49,
+"pos": 391.5,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 50,
+"pos": 392.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 50,
+"pos": 393.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 50,
+"pos": 394.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 50,
+"pos": 395.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 50,
+"pos": 395.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 50,
+"pos": 396.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 50,
+"pos": 397.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 50,
+"pos": 397.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 50,
+"pos": 398.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 50,
+"pos": 399.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 50,
+"pos": 399.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 50,
+"pos": 400.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 51,
+"pos": 400.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 51,
+"pos": 401.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 51,
+"pos": 401.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 51,
+"pos": 402.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 51,
+"pos": 403.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 51,
+"pos": 404.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 51,
+"pos": 405.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 51,
+"pos": 405.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "7",
+"midi": 40
+},
+{
+"compas": 51,
+"pos": 406.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 52,
+"pos": 408.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 52,
+"pos": 409.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 52,
+"pos": 409.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 52,
+"pos": 410.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 52,
+"pos": 411.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 52,
+"pos": 411.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 52,
+"pos": 412.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 52,
+"pos": 412.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 52,
+"pos": 413.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 52,
+"pos": 414.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 52,
+"pos": 414.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 52,
+"pos": 415.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 53,
+"pos": 416.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 53,
+"pos": 416.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 53,
+"pos": 417.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 53,
+"pos": 418.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 53,
+"pos": 419.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 53,
+"pos": 419.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 53,
+"pos": 420.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 53,
+"pos": 420.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 53,
+"pos": 421.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 53,
+"pos": 422.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 53,
+"pos": 423.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 54,
+"pos": 424.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 54,
+"pos": 425.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 54,
+"pos": 425.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 54,
+"pos": 426.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 54,
+"pos": 427.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 54,
+"pos": 427.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 54,
+"pos": 428.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 54,
+"pos": 428.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 54,
+"pos": 429.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 54,
+"pos": 430.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 54,
+"pos": 430.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 54,
+"pos": 431.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 55,
+"pos": 432.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 55,
+"pos": 432.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 55,
+"pos": 433.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 55,
+"pos": 434.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 55,
+"pos": 435.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 55,
+"pos": 435.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 55,
+"pos": 436.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 55,
+"pos": 436.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "7",
+"midi": 45
+},
+{
+"compas": 55,
+"pos": 437.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 55,
+"pos": 437.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "5",
+"midi": 43
+},
+{
+"compas": 55,
+"pos": 438.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 55,
+"pos": 438.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 55,
+"pos": 439.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 56,
+"pos": 440.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 56,
+"pos": 441.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 56,
+"pos": 441.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 56,
+"pos": 442.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 56,
+"pos": 443.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 56,
+"pos": 443.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 56,
+"pos": 444.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 56,
+"pos": 444.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 56,
+"pos": 445.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 56,
+"pos": 446.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 56,
+"pos": 446.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 56,
+"pos": 447.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 57,
+"pos": 448.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 449.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 57,
+"pos": 449.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 450.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 451.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 451.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 452.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 57,
+"pos": 452.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 453.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 57,
+"pos": 454.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 57,
+"pos": 455.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 58,
+"pos": 456.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 58,
+"pos": 457.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 58,
+"pos": 457.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 58,
+"pos": 458.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 58,
+"pos": 459.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 58,
+"pos": 459.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 58,
+"pos": 460.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 58,
+"pos": 460.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 58,
+"pos": 461.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 58,
+"pos": 462.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 58,
+"pos": 462.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 58,
+"pos": 463.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 59,
+"pos": 464.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 465.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 59,
+"pos": 465.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 466.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 467.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 467.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 468.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 59,
+"pos": 468.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 469.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 59,
+"pos": 470.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 59,
+"pos": 471.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 60,
+"pos": 472.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 60,
+"pos": 473.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 60,
+"pos": 473.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 60,
+"pos": 474.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 60,
+"pos": 475.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 60,
+"pos": 475.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 60,
+"pos": 476.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 60,
+"pos": 476.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 60,
+"pos": 477.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "5",
+"midi": 33
+},
+{
+"compas": 60,
+"pos": 478.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 60,
+"pos": 478.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "X",
+"midi": null
+},
+{
+"compas": 60,
+"pos": 479.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 61,
+"pos": 480.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "3",
+"midi": 36
+},
+{
+"compas": 61,
+"pos": 480.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38,
+"tecnica": "hammer-on"
+},
+{
+"compas": 61,
+"pos": 481.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 61,
+"pos": 482.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 61,
+"pos": 483.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 61,
+"pos": 483.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 61,
+"pos": 484.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 61,
+"pos": 484.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 61,
+"pos": 485.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "8",
+"midi": 41
+},
+{
+"compas": 61,
+"pos": 486.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 1,
+"traste": "5",
+"midi": 38
+},
+{
+"compas": 61,
+"pos": 487.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 62,
+"pos": 488.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 62,
+"pos": 488.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 62,
+"pos": 489.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 62,
+"pos": 490.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 62,
+"pos": 490.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 62,
+"pos": 491.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 62,
+"pos": 491.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 62,
+"pos": 491.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 62,
+"pos": 492.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 62,
+"pos": 493.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 62,
+"pos": 493.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 62,
+"pos": 494.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 62,
+"pos": 494.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 62,
+"pos": 494.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 62,
+"pos": 495.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 63,
+"pos": 496.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 63,
+"pos": 496.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 63,
+"pos": 497.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 63,
+"pos": 498.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 63,
+"pos": 498.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 63,
+"pos": 499.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 63,
+"pos": 499.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 63,
+"pos": 499.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 63,
+"pos": 500.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 63,
+"pos": 501.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 63,
+"pos": 501.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 63,
+"pos": 502.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 63,
+"pos": 502.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 63,
+"pos": 502.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 63,
+"pos": 503.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 64,
+"pos": 504.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 64,
+"pos": 505.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 64,
+"pos": 506.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 64,
+"pos": 507.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 64,
+"pos": 507.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 64,
+"pos": 508.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 64,
+"pos": 509.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 64,
+"pos": 509.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 64,
+"pos": 510.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 64,
+"pos": 511.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 64,
+"pos": 511.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 64,
+"pos": 512.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 65,
+"pos": 512.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 65,
+"pos": 513.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 65,
+"pos": 513.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 65,
+"pos": 514.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 65,
+"pos": 515.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 65,
+"pos": 515.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 65,
+"pos": 516.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 65,
+"pos": 516.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 65,
+"pos": 517.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 65,
+"pos": 518.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 65,
+"pos": 518.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 65,
+"pos": 519.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 66,
+"pos": 520.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 66,
+"pos": 520.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 66,
+"pos": 521.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 66,
+"pos": 522.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 66,
+"pos": 522.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 66,
+"pos": 523.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 66,
+"pos": 523.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 66,
+"pos": 523.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 66,
+"pos": 524.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 66,
+"pos": 525.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 66,
+"pos": 525.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "21",
+"midi": 64
+},
+{
+"compas": 66,
+"pos": 526.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 66,
+"pos": 526.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 66,
+"pos": 526.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 66,
+"pos": 527.5,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 67,
+"pos": 528.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 67,
+"pos": 528.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 67,
+"pos": 529.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 67,
+"pos": 530.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 67,
+"pos": 530.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 67,
+"pos": 530.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 67,
+"pos": 530.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 67,
+"pos": 531.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 67,
+"pos": 531.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 67,
+"pos": 532.0,
+"dur": 1.0,
+"ataque": false
+},
+{
+"compas": 67,
+"pos": 533.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 67,
+"pos": 533.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 67,
+"pos": 534.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 67,
+"pos": 534.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 67,
+"pos": 535.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 68,
+"pos": 536.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 68,
+"pos": 537.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 68,
+"pos": 538.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 68,
+"pos": 539.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 68,
+"pos": 539.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 68,
+"pos": 540.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 68,
+"pos": 541.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 68,
+"pos": 541.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 68,
+"pos": 542.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 68,
+"pos": 543.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 68,
+"pos": 543.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 68,
+"pos": 544.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 69,
+"pos": 544.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 69,
+"pos": 545.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 69,
+"pos": 545.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 69,
+"pos": 546.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 69,
+"pos": 547.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 69,
+"pos": 547.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 69,
+"pos": 548.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 69,
+"pos": 548.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 69,
+"pos": 549.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 69,
+"pos": 550.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 69,
+"pos": 550.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 69,
+"pos": 551.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 70,
+"pos": 552.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 70,
+"pos": 552.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 70,
+"pos": 553.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 70,
+"pos": 554.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 70,
+"pos": 554.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 70,
+"pos": 555.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 70,
+"pos": 555.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 70,
+"pos": 555.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 70,
+"pos": 556.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 70,
+"pos": 557.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 70,
+"pos": 557.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "21",
+"midi": 64
+},
+{
+"compas": 70,
+"pos": 558.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 70,
+"pos": 558.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 70,
+"pos": 558.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 70,
+"pos": 559.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 71,
+"pos": 560.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 560.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 71,
+"pos": 561.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 71,
+"pos": 562.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 562.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 71,
+"pos": 562.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 562.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 71,
+"pos": 563.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 563.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 71,
+"pos": 564.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 71,
+"pos": 564.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 564.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 71,
+"pos": 565.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 565.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 71,
+"pos": 566.0,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 71,
+"pos": 566.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 566.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 71,
+"pos": 567.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 71,
+"pos": 567.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 72,
+"pos": 568.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 72,
+"pos": 569.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 72,
+"pos": 570.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 72,
+"pos": 571.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 72,
+"pos": 571.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 72,
+"pos": 572.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 72,
+"pos": 573.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 72,
+"pos": 573.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 72,
+"pos": 574.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 72,
+"pos": 575.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 72,
+"pos": 575.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 72,
+"pos": 576.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 73,
+"pos": 576.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 73,
+"pos": 577.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 73,
+"pos": 577.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 73,
+"pos": 578.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 73,
+"pos": 579.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 73,
+"pos": 579.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 73,
+"pos": 580.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 73,
+"pos": 580.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 73,
+"pos": 581.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 73,
+"pos": 581.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 73,
+"pos": 581.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 73,
+"pos": 582.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 73,
+"pos": 582.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 73,
+"pos": 582.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "12",
+"midi": 50
+},
+{
+"compas": 73,
+"pos": 583.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 74,
+"pos": 584.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 74,
+"pos": 584.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 74,
+"pos": 585.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 74,
+"pos": 586.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 74,
+"pos": 586.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 74,
+"pos": 587.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 74,
+"pos": 587.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 74,
+"pos": 587.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 74,
+"pos": 588.0,
+"dur": 1.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 74,
+"pos": 589.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 74,
+"pos": 589.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 74,
+"pos": 590.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 74,
+"pos": 590.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 74,
+"pos": 590.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 74,
+"pos": 591.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 75,
+"pos": 592.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 592.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 75,
+"pos": 593.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 75,
+"pos": 594.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 594.0,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "14",
+"midi": 57
+},
+{
+"compas": 75,
+"pos": 594.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 594.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 75,
+"pos": 595.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 595.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 75,
+"pos": 596.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 75,
+"pos": 596.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 596.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 75,
+"pos": 597.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 597.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "19",
+"midi": 62
+},
+{
+"compas": 75,
+"pos": 598.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 75,
+"pos": 598.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "0",
+"midi": 38
+},
+{
+"compas": 75,
+"pos": 598.5,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "17",
+"midi": 60
+},
+{
+"compas": 75,
+"pos": 599.5,
+"dur": 0.5,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 76,
+"pos": 600.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 76,
+"pos": 601.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 76,
+"pos": 601.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 76,
+"pos": 602.0,
+"dur": 1.5,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 76,
+"pos": 603.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 76,
+"pos": 603.5,
+"dur": 0.5,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 76,
+"pos": 604.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "10",
+"midi": 53
+},
+{
+"compas": 76,
+"pos": 605.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "8",
+"midi": 36
+},
+{
+"compas": 76,
+"pos": 605.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 3,
+"traste": "9",
+"midi": 52
+},
+{
+"compas": 76,
+"pos": 606.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 2,
+"traste": "10",
+"midi": 48
+},
+{
+"compas": 76,
+"pos": 607.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 77,
+"pos": 608.0,
+"dur": 1.0,
+"ataque": false,
+"cuerda": 2,
+"traste": "10",
+"midi": 48
+},
+{
+"compas": 77,
+"pos": 609.0,
+"dur": 2.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 77,
+"pos": 610.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 77,
+"pos": 611.0,
+"dur": 2.0,
+"ataque": false
+},
+{
+"compas": 77,
+"pos": 612.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 77,
+"pos": 613.0,
+"dur": 2.0,
+"ataque": false
+},
+{
+"compas": 77,
+"pos": 614.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": false
+},
+{
+"compas": 77,
+"pos": 615.0,
+"dur": 1.0,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 616.0,
+"dur": 1.0,
+"ataque": true,
+"cuerda": 0,
+"traste": "10",
+"midi": 38
+},
+{
+"compas": 78,
+"pos": 617.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 617.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 618.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 618.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 619.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 619.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 620.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 620.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 621.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 621.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 622.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 622.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 623.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 623.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 624.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 624.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 625.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 625.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 626.0,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 626.5,
+"dur": 0.5,
+"ataque": false
+},
+{
+"compas": 78,
+"pos": 627.0,
+"dur": 2.0,
+"ataque": false,
+"silencio": true
+},
+{
+"compas": 78,
+"pos": 628.0,
+"dur": 0.0,
+"ataque": false,
+"silencio": true
+}
+]

@@ -304,7 +304,8 @@ def _write_offline(pid: str):
         pdf_name = (_safe_name(project.get("title")) or "tablatura-bajo") + ".pdf"
         (pdir / pdf_name).write_bytes(pipeline.render_pdf(r["measures"], project.get("title") or "Tablatura de bajo",
                                                          r.get("bpm"), r.get("extras"), r.get("arts"),
-                                                         r.get("times"), r.get("t0"), r.get("step")))
+                                                         r.get("times"), r.get("t0"), r.get("step"),
+                                                         r.get("barras")))
     except Exception as e:
         log.warning("No se pudo generar el PDF offline de %s: %s", pid, e)
         pdf_name = ""
@@ -395,11 +396,15 @@ def _run_project(pid: str, audio: Path, workdir: Path, bpm, bass_only, clean, au
                  stems=None):
     job = PROJ_JOBS[pid]
     try:
+        drums = None
         if stems:
             stems = _save_stems(pid, stems, lambda s: job.update(stage=s))
+            rel = stems.get("drums")
+            if isinstance(rel, str) and not rel.startswith("http"):
+                drums = PROJECTS_DIR / pid / rel        # bateria de M02: tempo por tramos con sus golpes
         result = pipeline.transcribe(
             audio, workdir, bpm, on_stage=lambda t: job.update(stage=t), already_bass=bass_only,
-            clean=clean, auto_improve=auto_improve, title=title, consensus=consensus)
+            clean=clean, auto_improve=auto_improve, title=title, consensus=consensus, drums=drums)
         audio_rel = _dedupe_audio(pid, audio, stems) if stems else audio.name
         project = {"id": pid, "title": title, "audio": audio_rel, "result": result, "saved": time.time()}
         if stems:
@@ -595,7 +600,8 @@ def project_pdf(pid: str):
     p = json.loads(f.read_text(encoding="utf-8"))
     r = p["result"]
     data = pipeline.render_pdf(r["measures"], p.get("title") or "Tablatura de bajo", r.get("bpm"),
-                               r.get("extras"), r.get("arts"), r.get("times"), r.get("t0"), r.get("step"))
+                               r.get("extras"), r.get("arts"), r.get("times"), r.get("t0"), r.get("step"),
+                               r.get("barras"))
     return Response(data, media_type="application/pdf",
                     headers=_pdf_headers(p.get("title")))
 
@@ -629,12 +635,13 @@ class PdfRequest(BaseModel):
     times: Optional[List[List[Optional[List[float]]]]] = None   # inicio y fin reales: dan el ritmo
     t0: Optional[float] = None
     step: Optional[float] = None
+    barras: Optional[List[float]] = None   # instante real de cada barra (tempo por tramos)
 
 
 @app.post("/api/pdf")
 def make_pdf(req: PdfRequest):
     data = pipeline.render_pdf(req.measures, req.title, req.bpm, req.extras, req.arts,
-                               req.times, req.t0, req.step)
+                               req.times, req.t0, req.step, req.barras)
     return Response(
         data,
         media_type="application/pdf",

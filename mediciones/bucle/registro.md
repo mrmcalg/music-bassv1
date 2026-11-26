@@ -445,3 +445,206 @@ Siguiente, en este orden (acordado con el usuario):
    slides: hace falta una señal de ataque mejor y una tercera canción para validarla),
    segunda voz y digitación en el evaluador. ("h"/"p" que toca la barra en el PDF: ya no aplica, las h/p
    están apagadas.)
+
+## Conjunto de datos de entrenamiento: piloto con las tres canciones (2026-11-25)
+
+Pedido del usuario: una fila por nota detectada con sus rasgos y su etiqueta según la tab oficial, para
+entrenar después un filtro. Herramienta `herramientas/construir_dataset.py` (solo mide). Detalle,
+columnas y umbrales en `../dataset/informe.md`; separación de prueba en `../dataset/separacion.md`.
+
+- Las corridas a 1.0x/0.8x/0.5x desde `stems/bass.mp3` son deterministas: The Strokes da las mismas
+  1365/1522/1960 notas y 1509 aceptadas que el `corridas.json` antiguo.
+- Unidad: grupo del consenso con 1-3 votos (no la tab final). Muchas más `sobra` que en el evaluador.
+- Alineación: el tempo del histograma (`validar_umbral_ataque.ajustar`, paso 0.05 bpm) deja deriva en
+  The Strokes (11.7 ms/min, de -15 a +41 ms). Una recta por mínimos cuadrados sobre las coincidencias la
+  quita (0.5 ms/min). Metric y Odisseo no derivan: saltan +-15 a 37 ms entre bloques de 8 compases; un
+  desfase local por sección (10-60 ms) los corrige.
+- Umbrales del control de calidad propuestos (stem mudo <= 5 %, emparejadas >= 70 %, MAD <= 35 ms,
+  otra nota <= 15 % para la altura). Entran 22/25, 16/16 y 17/18 secciones; altura fiable en Odisseo
+  solo 3/18.
+- Fallo propio corregido: en dobles cuerdas, una duplicada con la altura de la otra voz salía como
+  `otra_nota`; ahora es `sobra`. El final de The Strokes (dobles cuerdas en trastes 14-20 y fade out)
+  está bien leído (mirado a ojo en el PDF).
+- Bloqueo: solo hay 3 canciones con tab, ya usadas para ajustar la app. Hace falta tab oficial de
+  canciones nuevas; 3 de ellas se sortean como prueba final antes de procesarlas (`separacion.md`).
+  El usuario está consiguiendo los PDF.
+
+## Conjunto de datos: 10 canciones nuevas, sorteo de prueba y alineación por secciones (2026-11-25)
+
+Detalle en `../dataset/informe.md` y `../dataset/separacion.md`.
+
+- 10 tabs nuevas en `tabs oficiales/` (PDF de Ultimate Guitar; en `.gitignore`) con su proyecto en
+  `projects/`. Sorteo con `random.Random(20261125)` ANTES de leerlas. Ilegibles: Sparks (6/8), Give It
+  Away (108 glifos desconocidos, 18 % de compases fiables), Master of Puppets (reserva; cambia a 11/16).
+  Prueba final definitiva, siguiendo el orden del sorteo: No Surprises, Yellow, Scar Tissue.
+  Entrenamiento: The Strokes, Metric, Odisseo, I Am the Highway, Creep, Dark Necessities, Hotel California.
+- `leer_tab_ug.py`: silencios de semicorchea y con puntillo, barras cortas de semicorchea y puntillo en
+  grupos con barra. Las tres tabs anteriores salen idénticas. Compases que no suman 8: Hotel 83 -> 5,
+  Dark Necessities 44 -> 12, Scar Tissue 59 -> 15. Hallazgo: el lector antiguo leía mal 85 compases
+  de I Am the Highway que sumaban 8 por casualidad (corchea con puntillo + semicorchea como dos
+  corcheas). La suma de 8 no garantiza una lectura correcta.
+- `preparar_referencia.py`: marca `compas_fiable` con los avisos del lector y corrige silencios de varios
+  compases a mitad de canción (Dark Necessities c.66 = 4, leído en el PDF).
+- Alineación por secciones con continuidad (`colocar_secciones`): necesaria en Hotel California (tempo
+  73-74 que cambia por secciones; con tempo constante las secciones quedaban una semicorchea corridas y
+  salían como `otra_nota` +5/+7). En las tres de desarrollo da lo mismo que el tempo constante.
+  Fallido: buscar una sección que no encaja en toda la canción; con estribillos repetidos se va a otra
+  repetición (Hotel a 52 s, Dark Necessities a 31 s). Se limita a +-8 compases.
+- Dark Necessities: alineación buena, altura no (la tab simplifica el riff: c.23 comprobado en el PDF).
+  Creep: desde c.41 la tab y la grabación no tienen la misma estructura.
+- Resultado: 13176 filas que entran (90 de 117 secciones), 68 secciones con altura fiable.
+
+# Estado al cierre de la sesión (2026-11-25, conjunto de datos)
+
+- Hecho: conjunto de entrenamiento con 7 canciones (`mediciones/dataset/<clave>/notas.csv`), separación
+  de prueba fijada (`mediciones/dataset/separacion.md`). Las 3 de prueba solo están leídas.
+- Siguiente (pendiente de decisión del usuario): modelo simple (regresión logística o árbol) que decida
+  si una nota del consenso es real, validado dejando una canción fuera cada vez; después, evaluación
+  única en las 3 de prueba. No tocar `pipeline.py` hasta entonces.
+
+## Compases: lector de indicaciones de compás y primera medida de las barras de la app (2026-11-25)
+
+- `leer_tab_ug.py` lee la indicación de compás (cifras grandes; banco `herramientas/ug_compases.npz`,
+  hecho a ojo: 1, 2, 4, 6, 8; sin 3, 5, 7, 9) y usa compases de largo real (`pos` acumulada,
+  `largo_compas` fuera de 4/4). Ignora las plicas de notas de adorno (raya diagonal). Las 11 tabs en 4/4
+  salen idénticas (Odisseo 1024/1024 ataques), salvo Metric c.11: el `(0)` de la Intro se leía con las
+  letras de la canción como plicas; ahora es una redonda (bien).
+- Sparks (6/8): 4 de 82 compases mal (antes 81). Master of Puppets: lee 2/4, 11/16 y 4/4; 167 de 543
+  compases no fiables (silencios de blanca/redonda y acentos sin leer). Silencios largos leídos en el PDF.
+- `construir_dataset.py` y `preparar_referencia.py` con compases de largo variable (clase `Rejilla`):
+  las 7 canciones de entrenamiento dan el mismo `notas.csv`. `calidad.json` guarda el instante alineado
+  de cada barra de la tab ("compases").
+- Sparks y Master of Puppets no alinean (no es el compás): Sparks tiene 32 de 120 notas un semitono
+  arriba (grabación desafinada respecto a La 440: afinación, aplazado); en Master of Puppets la app oye
+  sobre todo +12 y +19 semitonos (armónicos/guitarra en el stem).
+- `herramientas/medir_compases.py` (nuevo): barras de la app frente a las de la tab alineada.
+
+| | app actual | bpm app / tab | compases exactos | barras de la tab con barra de la app |
+|---|---|---|---|---|
+| The Strokes | ciegas | 165.0 / 165.0 | 99.4 % | 99.4 % |
+| Metric | ciegas | 124.0 / 123.9 | 97.6 % | 97.6 % |
+| Odisseo | ciegas | 161.5 / 160.0 | 9.6 % | 11.0 % (tempo 0.9 % corto: las barras se corren) |
+| I Am the Highway | project.json | 175.0 / 87.5 | 0 % | 99.1 % (doble tempo: cada compás de la tab son dos) |
+| Creep | project.json | 202.2 / 91.8 | 0 % | 15.0 % |
+| Dark Necessities | project.json | 120.7 / 92.0 | 0 % | 10.6 % (4:3) |
+| Hotel California | project.json | 147.1 / 73.7 | 0 % | 0 % (doble tempo y fase) |
+
+- Problemas de la app con el compás, medidos: tempo al doble (Highway, Hotel), tempo en otra relación
+  (Creep x2.2, Dark Necessities 4:3), tempo 1 % corto (Odisseo) y fase del primer tiempo (Hotel).
+  Un solo tempo por canción no sirve para Hotel ni Creep (sus tabs se alinean con tempo por sección).
+
+## Compases: pulso y primer tiempo (2026-11-25)
+
+Cambio en `pipeline.py` (primer cambio de comportamiento de este trabajo) y en `selfimprove.py`:
+
+- Tempo: `pulse_tempo` busca en 40-260 bpm la rejilla de corcheas que mejor encaja con los ataques
+  (coherencia de fase por tramos de 20 s, promediada) y `grid_candidates` la afina con `tempo_peaks`
+  sobre corcheas. Ya no se usa `beat_track` (solo con menos de 32 notas). Antes: `beat_track` + afinado
+  de +-3 % sobre semicorcheas.
+- Primer tiempo: `downbeat_offset`. El bajo cambia de nota sobre todo en la barra. Explorado con las 7
+  canciones: el máximo de cambios por corchea del compás de la tab cae en la corchea 1 en las 7. El
+  compás 1 empieza en el último primer tiempo antes de la primera nota (antes: en la primera nota).
+- Auto-mejora: sin pruebas de doble y medio tempo. Su puntaje llevaba Creep de 92.6 a 185 bpm; en las
+  otras 6 no actuaba.
+
+Exploración (scripts en el scratchpad, solo miden):
+- Repetición del patrón de notas (autocorrelación de alturas): no sirve para el largo del compás. Los
+  picos más altos están en 1 negra (notas repetidas) o en 4 compases, y la deriva de tempo hunde los
+  retardos largos (Hotel).
+- Pulso en rango amplio: el máximo es el tempo de la tab (5 de 7) o su doble (Dark Necessities, Hotel:
+  canciones de semicorcheas). Afinar sobre semicorcheas saltaba a 93.5 en Creep; sobre corcheas, no.
+- Octava sin resolver: los cambios de nota no la deciden (Strokes y Odisseo cambian de acorde cada 2
+  compases y se ven igual que Dark Necessities y Hotel a medio tempo). Bombo/caja del stem de batería
+  (`drums.mp3` de n8n) con la tab alineada: acierta 5 de 7 y falla en Metric (caja en todos los tiempos)
+  y Dark Necessities (funk). No se usa.
+- Largo del compás con los mismos cambios de nota (6 u 8 corcheas): Sparks (6/8, fuera del
+  entrenamiento) da 2.41 para 6 frente a 1.42 para 8, y su pulso sale a 68.7 (tab: 69). Las 7 en 4/4
+  dan más para 8. Master of Puppets no da señal (la app oye armónicos). No implementado: la app tiene
+  16 huecos por compás fijos (`SLOTS`, también en `static/tabcore.js`).
+
+A ciegas, mismo stem (`herramientas/evaluar_a_ciegas.py` + `herramientas/medir_compases.py`). Línea
+base con el código anterior: `mediciones/compases/linea_base/`; nuevo: `mediciones/compases/pulso_v2/`
+(`pulso_v1/`: con la prueba de doble tempo todavía).
+
+| | bpm app antes / ahora / tab | compases exactos | barras de la tab con barra de la app | coinciden | sobran |
+|---|---|---|---|---|---|
+| The Strokes | 165.0 / 165.0 / 165.0 | 99.4 / 99.4 | 99.4 / 99.4 | 884 / 887 | 159 / 154 |
+| Metric | 124.0 / 124.0 / 123.9 | 97.6 / 99.2 | 97.6 / 99.2 | 431 / 431 | 249 / 241 |
+| I Am the Highway | 174.9 / 87.5 / 87.5 | 0 / 100 | 99.1 / 99.1 | 382 / 382 | 322 / 307 |
+| Creep | 202.2 / 92.6 / 91.8 | 0 / 0 | 15.0 / 0 | 84 / 84 | 318 / 291 |
+| Odisseo | 160.0 / 160.0 / 160.0 | 94.7 / 94.7 | 95.8 / 95.8 | 484 / 484 | 98 / 98 |
+| Dark Necessities | 120.7 / 184.0 / 92.0 | 0 / 0 | 10.6 / 100 | 400 / 406 | 379 / 402 |
+| Hotel California | 147.1 / 147.2 / 73.7 | 0 / 0 | 0 / 100 | 212 / 211 | 481 / 456 |
+
+- Dark Necessities y Hotel: pulso y primer tiempo bien; la octava, no (cada compás de la tab son 2 de
+  la app). `misma_posicion_pct` pasa de 0.6 y 61.6 a 100.
+- Creep: tempo en su familia, pero un solo tempo no le sirve (la tab va a 91.8 y baja a 90.7 al final;
+  la app elige 92.6). Necesita tempo por tramos.
+- Odisseo ya iba bien con el código anterior en el stem (la tabla de "Compases" usaba la corrida a
+  ciegas del 2026-11-21, más vieja).
+- Notas: `coinciden` igual (+-6); `sobran` baja en 6 de 7 y sube en Dark Necessities (+23).
+- Validación: el pulso y el primer tiempo se exploraron con las 7 canciones de entrenamiento a la vez;
+  no hay canción reservada dentro del entrenamiento para validar estas reglas. Las de prueba final no
+  se tocaron. Sparks (fuera) solo se usó para el largo del compás, que no está en la app.
+- Siguiente (pendiente de decisión del usuario): tempo por tramos (Creep), compases de otro largo en la
+  app (6/8 detectado en Sparks), octava. Afinación, aplazada por el usuario.
+
+## Compases: tempo por tramos (2026-11-25)
+
+Cambio en `pipeline.py`, `selfimprove.py`, `app.py`, `static/tabcore.js` y `static/index.html`:
+
+- `tempo_map`: desfase de la rejilla de corcheas respecto a la de paso fijo, por ventanas de 16 s (paso
+  1 s), desenrollado. Con el stem de batería de n8n (`drum_hits`: picos de `onset_strength`) se ancla
+  después a las notas del bajo; sin batería (YouTube, `evaluar_a_ciegas` sin `--bateria`) sale de las
+  notas del bajo. `quantize` cuantiza en el tiempo de la rejilla (`warp`) y el resultado lleva `barras`
+  (instante real de cada barra). `grid_pos` / `grid_time` (y `gridPos` / `gridTime` en JS) pasan de
+  instante a hueco con esas barras: duraciones del ritmo, síntesis del puntaje, PDF, cursor y botones
+  de correr la rejilla. Sin `barras` (proyectos viejos, bpm manual) todo sigue con t0 + h*step.
+- Primer tiempo con batería: solo las corcheas de la paridad (pares o impares) con más fuerza de
+  batería. Medido en las 7 con la fase real: la batería marca la paridad buena en todas (1.8 a 8 veces
+  más fuerza). Sin batería, igual que antes.
+- Auto-mejora: con mapa no prueba el segundo pico de tempo (el mapa ya sigue el tempo).
+
+Exploración (scratchpad):
+- Creep: las notas del bajo encajan poco en cualquier rejilla (coherencia 0.2-0.5, la app da ~4 notas
+  por nota de la tab); la batería, 0.8. La batería confirma la alineación de la tab (fase estable frente
+  a la rejilla de la tab) y un tempo de 95.8 a 90.8 bpm según el tramo.
+- Ventana de 8 s: más ruido (Dark Necessities 83 % de barras, primer tiempo de Creep en otra corchea).
+- Exigir una coherencia mínima por ventana (3 veces la del azar) empeoraba Creep (59 a 8 %): quitado.
+- Pesar por amplitud: igual.
+- Primer tiempo por "par de corcheas" (cambios en la corchea y en la anterior): arregla Odisseo y rompe
+  Dark Necessities; no se usa.
+
+A ciegas (`mediciones/compases/tramos_bajo_v2/` y `tramos_bateria_v2/`; `tramos_bajo/` y
+`tramos_bateria/`: sin la paridad de batería ni el cambio del segundo pico):
+
+| | compases exactos: un tempo (`pulso_v2`) / tramos con bajo / tramos con batería |
+|---|---|
+| The Strokes | 99.4 / 99.4 / 99.4 |
+| Metric | 99.2 / 99.2 / 97.6 |
+| I Am the Highway | 100 / 100 / 100 |
+| Creep | 0 / 56.4 / 82.1 |
+| Odisseo | 94.7 / 94.7 / 95.6 |
+| Dark Necessities, Hotel | 0 / 0 / 0 (barras de la tab con barra de la app: 100 en las tres; octava) |
+
+- Primera versión: Odisseo con batería 0 % (primer tiempo una corchea tarde: el bajo adelanta el
+  cambio, 59 frente a 60) y con bajo 22.8 % (la auto-mejora eligió el segundo pico y el mapa se
+  resbaló 2 corcheas); Creep con bajo 94.9 % (con el segundo pico: suerte, con el primero 56.4 %).
+- Notas (suma de las 7, batería frente a `pulso_v2`): coinciden 2885 a 2853, sobran 1949 a 1936,
+  faltan 1598 a 1609. La auto-mejora elige otros parámetros (diferencias de puntaje de 0.002, el ruido
+  conocido): Strokes +15 coinciden y +67 sobran; Metric -32 y -73.
+- Validación: las reglas se exploraron con las 7 de entrenamiento a la vez (sin canción reservada).
+  Las de prueba final no se tocaron. La página web solo se comprobó con `node --check` y los tests de
+  ritmo JS frente a Python; no se abrió en el navegador.
+- Siguiente: octava (Dark Necessities, Hotel), compases de otro largo (6/8), afinación (aplazada).
+
+# Estado al cierre de la sesión (2026-11-25, compases)
+
+- Hecho: pulso amplio, primer tiempo por cambios de nota (con paridad de batería), sin pruebas de
+  doble/medio tempo en la auto-mejora, tempo por tramos (`barras` en el resultado, página y PDF).
+  Mediciones a ciegas en `mediciones/compases/` (tablas arriba).
+- Pendiente, por orden propuesto: octava (Dark Necessities, Hotel salen al doble), compases de otro largo
+  (6/8 detectado en Sparks, falta que la app acepte compases que no sean de 16 huecos), batería con el
+  Demucs propio de la app (flujo de YouTube), afinación (aplazada por el usuario), modelo de filtro de
+  notas con el conjunto de datos y evaluación única en las 3 de prueba.
+- Sin comprobar: la página web abierta en el navegador con un proyecto con `barras`.

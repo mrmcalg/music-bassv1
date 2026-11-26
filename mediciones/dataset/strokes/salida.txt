@@ -1,0 +1,32 @@
+strokes: histograma 165.05 bpm (votos 1081; segundo pico 164.50 bpm, 784); recta 165.016 bpm, compas 1 en 2.668 s (851 parejas)
+totales: {'grupos': 2284, 'grupos_consenso': 1509, 'ataques_tab': 1106, 'coincide': 977, 'octava': 4, 'muerta': 0, 'otra_nota': 51, 'sobra': 1252, 'faltante': 74, 'compases_no_fiables': [], 'filas_que_entran': 2029}
+deriva histograma: {'ms_por_minuto': 11.7, 'secciones': 23, 'primera_ms': -15.1, 'ultima_ms': 23.6, 'rango_ms': 56.8}
+deriva recta: {'ms_por_minuto': 0.48, 'secciones': 23, 'primera_ms': -2.7, 'ultima_ms': -5.3, 'rango_ms': 21.9}
+deriva final: {'ms_por_minuto': -0.44, 'secciones': 23, 'primera_ms': -2.0, 'ultima_ms': -5.3, 'rango_ms': 12.4}
+compases no fiables (lector): 0; filas que entran: 2029 de 2358
+seccion       tab    alin   dHist  dRecta    dFin     mad    emp%   cons%   otra%    oct%   mudo%    sobr   entra  altura
+c001-008       42 continu   -15.1    -2.7    -2.0    13.4    97.6    90.5     4.9     0.0     0.0      40    True    True  | f 1.000 desv 1.1 cob 85.7 contr 1.44 ritmo 92.9 vlej 1.0
+c009-016       44 continu   -13.3    -1.3    -0.3    12.5    95.5    88.6     7.1     0.0     0.0      40    True    True  | f 1.000 desv 4.0 cob 81.8 contr 1.241 ritmo 88.6 vlej 1.0
+c017-024       64 continu   -16.2    -4.9     2.0    10.6    98.4    96.9     0.0     0.0     0.0      38    True    True  | f 1.000 desv 10.2 cob 96.9 contr 1.069 ritmo 96.9 vlej 1.0
+c025-032       37 continu   -15.6    -7.7     7.1     7.7   100.0    97.3     0.0     0.0     0.0      61    True    True  | f 1.000 desv 11.3 cob 97.3 contr 1.333 ritmo 97.3 vlej 1.0
+c033-040       47 continu   -10.4    -4.9    -1.8    10.1    93.6    91.5     0.0     0.0     0.0      46    True    True  | f 1.001 desv -3.6 cob 91.5 contr 1.194 ritmo 91.5 vlej 1.0
+c041-048       59 continu    -1.0     3.1     0.8    12.5    96.6    93.2     0.0     0.0     0.0      38    True    True  | f 1.000 desv 3.0 cob 93.2 contr 1.078 ritmo 93.2 vlej 1.0
+c049-056       23 continu     1.2     3.1    -1.2    21.9    91.3    91.3     0.0     0.0     0.0      49    True    True  | f 1.000 desv -14.7 cob 95.7 contr 1.692 ritmo 91.3 vlej 1.0
+c057-064       48 continu    15.5    14.2    -4.1    12.5   100.0    95.8     8.3     0.0     0.0      47    True    True  | f 1.000 desv -1.3 cob 87.5 contr 1.235 ritmo 97.9 vlej 1.0
+c065-072       49 continu    11.9     7.7    -1.5     9.5   100.0    98.0     8.2     0.0     0.0      52    True    True  | f 0.999 desv 30.1 cob 89.8 contr 1.294 ritmo 98.0 vlej 1.0
+c073-080       64 continu     8.6     2.5    -1.2     6.2    98.4    98.4     0.0     0.0     0.0      45    True    True  | f 1.001 desv -16.1 cob 98.4 contr 1.068 ritmo 98.4 vlej 1.0
+c081-088       59 continu    12.1     2.9    -0.2     9.0   100.0    98.3     0.0     0.0     0.0      44    True    True  | f 0.999 desv -0.0 cob 98.3 contr 1.094 ritmo 98.3 vlej 1.0
+c089-096       47 continu     9.4    -0.6    -1.5     9.7   100.0   100.0     0.0     0.0     0.0      39    True    True  | f 1.000 desv 13.1 cob 100.0 contr 1.205 ritmo 100.0 vlej 1.0
+c097-104       59 continu    12.2    -1.3    -3.3    10.7   100.0    96.6     0.0     0.0     0.0      47    True    True  | f 1.001 desv -5.5 cob 96.6 contr 1.096 ritmo 96.6 vlej 1.0
+c105-112       23 continu    11.4    -5.3    -2.7    11.8   100.0    95.7     0.0     0.0     0.0      46    True    True  | f 1.000 desv 2.1 cob 95.7 contr 2.0 ritmo 95.7 vlej 1.0
+c113-120       48 continu    18.8     1.0    -1.6    15.1    91.7    83.3     9.1     0.0     0.0      48    True    True  | f 1.000 desv -25.4 cob 77.1 contr 1.156 ritmo 83.3 vlej 1.0
+c121-128       48 continu    21.8     0.9     0.1    15.0    97.9    95.8     8.5     0.0     0.0      45    True    True  | f 0.999 desv 8.2 cob 87.5 contr 1.2 ritmo 95.8 vlej 1.0
+c129-136       48   ancla    19.7    -3.7    -2.0    13.3    95.8    89.6     6.5     0.0     0.0      37    True    True  | f 1.000 desv -0.5 cob 85.4 contr 1.367 ritmo 89.6 vlej -
+c137-144       47 continu    29.4     4.5    -1.9    14.6   100.0    91.5     6.4     0.0     0.0      46    True    True  | f 1.002 desv 2.3 cob 87.2 contr 1.171 ritmo 93.6 vlej 1.0
+c145-152       48 continu    30.1     6.6    -1.2    16.3    95.8    93.8     8.7     0.0     0.0      47    True    True  | f 0.999 desv -8.1 cob 85.4 contr 1.281 ritmo 95.8 vlej 1.0
+c153-160       46 continu    30.1     3.1     0.7    13.7    97.8    93.5     8.9     0.0     0.0      49    True    True  | f 1.001 desv -6.0 cob 84.8 contr 1.182 ritmo 93.5 vlej 1.0
+c161-168       45 continu    27.7    -4.7    -1.5    13.4   100.0    91.1     6.7     0.0     0.0      40    True    True  | f 1.000 desv -9.4 cob 84.4 contr 1.462 ritmo 93.3 vlej 1.0
+c169-176       22 continu    40.6     6.8     3.8    17.3    86.4    63.6    10.5     5.3     0.0      68    True    True  | f 1.000 desv 1.5 cob 63.6 contr 1.75 ritmo 86.4 vlej 1.0
+c177-184       11 continu    33.8    -3.6    27.1    31.2    45.5    36.4    40.0    20.0    36.4      63   False   False  | f 0.984 desv 0.0 cob 27.3 contr 1.0 ritmo 63.6 vlej 1.0
+c185-192       49 no_fiab    23.6    -5.3    -5.3    17.4    59.2    36.7    27.6     3.4    38.8      44   False   False  | f 1.003 desv 163.3 cob 30.6 contr 1.25 ritmo 55.1 vlej 1.364
+c193-200       29 no_fiab    30.4   -11.7   -11.7    22.9    20.7    17.2    16.7    16.7    79.3       6   False   False  | f 1.008 desv 290.0 cob 13.8 contr 1.0 ritmo 24.1 vlej 4.0

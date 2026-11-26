@@ -75,3 +75,38 @@ def test_figuras_y_barras_igual_que_python():
              "return { figs: f, beams: TabCore.beamGroups(f) }; })", d)
     assert [g["figs"] for g in got] == figs
     assert [g["beams"] for g in got] == [pipeline.beam_groups(f) for f in figs]
+
+
+def tab_con_barras():
+    """La misma tab con tempo por tramos: el compas 1 dura 1.8 s y el 2, 1.4 s (la media sigue en STEP)."""
+    d = tab()
+    barras = [T0, T0 + 1.8, T0 + 3.2, T0 + 4.8]
+    for m in range(3):
+        for k in range(16):
+            if d["times"][m][k]:
+                ini = barras[m] + k / 16 * (barras[m + 1] - barras[m])
+                dur = d["times"][m][k][1] - d["times"][m][k][0]
+                d["times"][m][k] = [ini, ini + dur * (barras[m + 1] - barras[m]) / 1.6]
+    d["barras"] = barras
+    return d
+
+
+def test_build_rhythm_con_barras_igual_que_python():
+    d = tab_con_barras()
+    esperado = pipeline.rhythm_from_tab(d["measures"], d["times"], d["t0"], d["step"], d["barras"])
+    assert js("TabCore.buildRhythm(data)", d) == esperado
+    # sin barras, la rejilla fija lee mal las duraciones del compas rapido
+    assert pipeline.rhythm_from_tab(d["measures"], d["times"], d["t0"], d["step"]) != esperado
+
+
+def test_grid_pos_y_time_igual_que_python():
+    d = tab_con_barras()
+    ts = [0.2, 0.5, 1.0, 2.3, 3.2, 4.0, 4.8, 6.0]
+    hs = [-3, 0, 5.5, 16, 23, 40, 48, 60]
+    got = js("[data.ts.map((t) => TabCore.gridPos(data, t)), data.hs.map((h) => TabCore.gridTime(data, h))]",
+             dict(d, ts=ts, hs=hs))
+    py_pos = [pipeline.grid_pos(t, d["t0"], d["step"], d["barras"]) for t in ts]
+    py_time = [pipeline.grid_time(h, d["t0"], d["step"], d["barras"]) for h in hs]
+    assert got[0] == pytest.approx(py_pos) and got[1] == pytest.approx(py_time)
+    assert all(abs(pipeline.grid_time(pipeline.grid_pos(t, d["t0"], d["step"], d["barras"]), d["t0"], d["step"],
+                                      d["barras"]) - t) < 1e-9 for t in ts)

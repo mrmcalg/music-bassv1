@@ -5,6 +5,19 @@ Historial de lo ya hecho: `mediciones/bucle/registro.md`.
 
 ## Ritmo y compás (math rock, grabaciones en vivo)
 
+Medido el 2026-11-25 (`herramientas/medir_compases.py`, ver `mediciones/bucle/registro.md`, "Compases" y
+"Compases: pulso y primer tiempo"). Con el pulso amplio y el primer tiempo por cambios de nota: compases
+exactos 99-100 % en The Strokes, Metric e I Am the Highway, 95 % en Odisseo. Pendiente:
+- Octava: Dark Necessities y Hotel salen al doble de la tab (cada compás de la tab son 2 de la app, con
+  las barras en su sitio). Ni los cambios de nota ni bombo/caja la deciden en las 7 canciones; la tab
+  elige una convención. Medir con más canciones de semicorcheas antes de tocarlo.
+- Tempo por tramos: hecho (`pipeline.tempo_map`). Creep pasa de 0 a 82 % de compases exactos con el
+  stem de batería de n8n y a 56 % sin él (notas del bajo, flujo de YouTube). Pendiente: que la app
+  separe también la batería con su Demucs (hoy `--two-stems=bass`) para tenerla sin n8n.
+- Largo del compás: los cambios de nota distinguen 6 de 8 corcheas (Sparks 6/8 sí; las 7 en 4/4 sí).
+  Falta que la app acepte compases de otro largo (`SLOTS = 16` fijo en `pipeline.py` y
+  `static/tabcore.js`).
+
 La app solo está probada con grabaciones de estudio en 4/4 y con tempo estable (Odisseo). El formulario
 de n8n lo avisa. Lo siguiente sale de cómo está hecho el código, no de haberlo probado con math rock.
 
@@ -13,7 +26,7 @@ de n8n lo avisa. Lo siguiente sale de cómo está hecho el código, no de haberl
 | Altura y momento de cada nota | Bien: Basic Pitch y los tiempos reales no dependen del compás. |
 | Compás impar con tempo fijo (7/8, 5/4) | La rejilla de semicorcheas sirve, pero los compases se parten cada 16 (`SLOTS = 16`, 4/4): las barras quedan mal. |
 | Cambios de compás | Igual, peor: las barras se descuadran en cada cambio. |
-| Cambios de tempo | La rejilla tiene un solo tempo (`tempo_peaks` elige el dominante): las demás secciones se corren. |
+| Cambios de tempo | Tempo por tramos (`tempo_map`, ventanas de 16 s): sigue derivas lentas (Creep). Un cambio brusco de tempo no está medido. |
 | Tresillos y quintillos | No caben en la rejilla de semicorcheas: se redondean o chocan con la vecina. |
 
 Ni el puntaje de la auto-mejora ni las métricas por tiempo real lo ven: cada nota queda a menos de media
@@ -105,6 +118,39 @@ anterior, ~0.12-0.17 s después): misma familia que las notas partidas. Ver "Not
   compás 17 de The Strokes: solo sirven para esa canción.
 - El puntaje casi no ve la octava: `chroma` (0.35), `onset_f1` (0.35) y `envelope` (0.15) no distinguen
   octavas; solo `cqt` (0.15). Los errores de octava dependen de `clean`, que se elige por ritmo.
+
+## Conjunto de datos de entrenamiento (2026-11-25: 7 canciones de entrenamiento y 3 de prueba, `mediciones/dataset/`)
+
+- Lector sin resolver (esos compases quedan fuera, no se arreglan a mano): corchea con bandera y
+  puntillo (Scar Tissue c.51), compases distintos de 4/4 (Sparks 6/8, Master of Puppets 11/16), los
+  glifos de Give It Away (108 desconocidos), el número de un silencio de varios compases (se pasa a mano
+  con `preparar_referencia.py --silencio`).
+- Alineación: una sección se recoloca como mucho +-8 compases; Creep desde c.41 queda fuera (estructura
+  distinta de la grabación). Buscar en toda la canción no sirve (va a otra repetición del estribillo).
+
+### Notas de la revisión inicial (2026-11-25, antes de tener las tabs nuevas)
+
+Idea: una fila por nota detectada (duración, amplitud, ataque, votos en las corridas 1.0/0.8/0.5) con su
+etiqueta según la tab oficial (coincide / sobra / otra octava) y las notas de la tab no detectadas como
+faltantes; 3 canciones apartadas como prueba final.
+
+- Bloqueo: solo hay 3 canciones con tab oficial (The Strokes, Odisseo, Metric), las 3 en PDF de Ultimate
+  Guitar. Ningún Guitar Pro ni MusicXML en el proyecto, Descargas, Escritorio ni Documentos. Las otras 7
+  carpetas de `projects/` solo tienen la tab que genera la app. Apartar 3 de prueba deja 0 para entrenar.
+- Las 3 ya no sirven como prueba final limpia: con ellas se fijaron y validaron umbrales (`FIN_ADELANTO`,
+  slides 2.6 st, `faltan_stem_mudo` -20 dB, decisiones de h/p).
+- La altura de la tab de Odisseo no es fiable en varios tramos: ahí la etiqueta "otra octava" no vale.
+- Lo que sí hay: `corridas.json` guarda cada velocidad por separado (inicio, fin, midi, amplitud) para
+  The Strokes y Odisseo; `pipeline.detect_consensus(..., return_runs=True)` lo da para las demás;
+  `pipeline.attack_ratio` da el ataque; `leer_tab_ug.py` da cuerda/traste/posición. Las 3 alinean con
+  tempo constante sin deriva. `leer_tab_ug.py` no expande repeticiones y solo lee 4/4; no hace falta
+  `pyguitarpro` mientras no haya archivos Guitar Pro.
+- Para que sea viable hacen falta más canciones con tab oficial (mejor en Guitar Pro), que nunca se
+  hayan usado para ajustar nada.
+- Pendiente para canciones nuevas: la alineación por secciones solo corrige desfases de hasta 60 ms;
+  no busca una sección en otro sitio (repeticiones escritas una vez) ni cambios de tempo grandes. Esas
+  secciones quedarían fuera por el control de calidad. Si una canción nueva lo necesita, buscar cada
+  sección en toda la canción con el tempo local.
 
 ## Seguridad (solo si deja de ser local)
 

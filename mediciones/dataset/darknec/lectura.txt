@@ -1,0 +1,21 @@
+compases 113, eventos 1482, ataques 1327 (X 302), posiciones con dobles cuerdas 15, slides 10, avisos 20
+  aviso: c.43: suma 8.5 corcheas en vez de 8 (16 tiempos)
+  aviso: c.65: glifo no reconocido '8?' en la cuerda 0
+  aviso: c.66: silencio de varios compases (barra gruesa); el numero de encima no se lee y cuenta como 1 compas: los siguientes quedan corridos
+  aviso: c.68: glifo no reconocido '?' en la cuerda 1
+  aviso: c.85: glifo no reconocido '?' en la cuerda 1
+  aviso: c.90: glifo no reconocido '?' en la cuerda 1
+  aviso: c.92: suma 3.5 corcheas en vez de 8 (4 tiempos)
+  aviso: c.93: suma 3.5 corcheas en vez de 8 (4 tiempos)
+  aviso: c.94: suma 3.5 corcheas en vez de 8 (4 tiempos)
+  aviso: c.95: suma 4 corcheas en vez de 8 (5 tiempos)
+  aviso: c.96: suma 3.5 corcheas en vez de 8 (4 tiempos)
+  aviso: c.97: suma 3.5 corcheas en vez de 8 (4 tiempos)
+  aviso: c.98: suma 3.5 corcheas en vez de 8 (4 tiempos)
+  aviso: c.99: suma 4 corcheas en vez de 8 (6 tiempos)
+  aviso: c.101: glifo no reconocido '?' en la cuerda 1
+  aviso: c.101: suma 8.5 corcheas en vez de 8 (16 tiempos)
+  aviso: c.108: suma 7.5 corcheas en vez de 8 (5 tiempos)
+  aviso: c.109: glifo no reconocido '?' en la cuerda 1
+  aviso: c.110: suma 7.5 corcheas en vez de 8 (5 tiempos)
+  aviso: c.111: glifo no reconocido '?' en la cuerda 1
