@@ -114,6 +114,14 @@ anterior, ~0.12-0.17 s después): misma familia que las notas partidas. Ver "Not
 - La mezcla completa no es determinista: el Demucs de la app (`htdemucs`) aplica un desplazamiento al
   azar y la misma configuración da tabs distintas. Fijar la semilla permitiría evaluar también el camino
   de la mezcla (`--mezcla`). Además el flujo n8n separa con `htdemucs_ft` (M02) y la app con `htdemucs`.
+- El stem tampoco es determinista entre procesos (2026-11-28): `selfimprove.prior_params` desempata la
+  moda de `clean` (cadenas) por el orden de un `set`, que cambia con el hash de cada proceso.
+  Arreglo propuesto, sin aplicar porque cambia los parámetros de partida: desempatar con un orden fijo
+  (p. ej. el más reciente). Mientras tanto, para comparar versiones, fijar `PYTHONHASHSEED`.
+- Rendimiento (2026-11-28, tras quitar los 2 cuellos de botella, ver "Rendimiento" en el registro): lo
+  que queda es de librerías. Posibles ahorros sin cambiar de lenguaje y sin medir aún: guardar los
+  espectros de `audit_notes` entre intentos de la auto-mejora (mismas notas y mismo audio; unos 6 s), y
+  repartir las 3 corridas de Basic Pitch del consenso en paralelo (unos 30 s, más memoria).
 - `herramientas/rastrear_notas.py` y `herramientas/medir_estribillos.py` tienen fijados 165 bpm y el
   compás 17 de The Strokes: solo sirven para esa canción.
 - El puntaje casi no ve la octava: `chroma` (0.35), `onset_f1` (0.35) y `envelope` (0.15) no distinguen

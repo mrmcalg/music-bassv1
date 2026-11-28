@@ -248,10 +248,22 @@ def attack_ratio(y, sr, start) -> float:
     del dedo o la pua mete un transitorio brillante que un ligado no tiene.
     Medido en la banda completa la diferencia era minima (1.29 frente a 0.86);
     en agudos se separa mucho mas (1.61 y 9.54 frente a 0.98).
+
+    La diferencia se calcula solo en el trozo que se mide (unos 60 ms), no en toda la cancion: antes
+    se hacia np.diff de la cancion entera en cada nota y era el 43 % del tiempo total de la app
+    (The Strokes, 2026-11-28). Mismos valores y mismos limites que _rms sobre la diferencia completa.
     """
-    agudos = np.diff(np.asarray(y, dtype=float))
-    antes = _rms(agudos, sr, start - 0.035, start - 0.005)
-    despues = _rms(agudos, sr, start + 0.002, start + 0.027)
+    n = max(len(y) - 1, 0)                     # largo de np.diff(y)
+
+    def rms_agudos(t0, t1):
+        a, b = max(0, int(t0 * sr)), min(n, int(t1 * sr))
+        if b - a < 32:
+            return 0.0
+        agudos = np.diff(np.asarray(y[a:b + 1], dtype=float))   # = np.diff(y)[a:b]
+        return float(np.sqrt(np.mean(agudos ** 2)))
+
+    antes = rms_agudos(start - 0.035, start - 0.005)
+    despues = rms_agudos(start + 0.002, start + 0.027)
     return float("inf") if antes <= 1e-6 else despues / antes
 
 
@@ -349,26 +361,36 @@ def audit_notes(y, sr, notes, level="normal"):
         cand.append({"s": start, "e": end, "m": m, "a": amp,
                      "ener": _band(freqs, mag, midi_to_hz(m)) / seg.size})
 
-    for c in cand:                                           # 3. armonico de otra
+    # Para cada nota, las otras (con energia) que suenan a la vez, en el orden de cand. Antes se
+    # recorrian todos los pares (1,9 millones por llamada en The Strokes); solo cuentan las que se
+    # solapan. El recorrido sigue siendo en orden y mirando "fuera" en cada paso: mismo resultado.
+    vivas = [i for i, c in enumerate(cand) if c["ener"] is not None]
+    ini = np.array([cand[i]["s"] for i in vivas], dtype=float)
+    fin = np.array([cand[i]["e"] for i in vivas], dtype=float)
+    a_la_vez = {}
+    for k, i in enumerate(vivas):
+        c = cand[i]
+        sel = np.nonzero(~((fin <= c["s"]) | (ini >= c["e"])))[0]   # negacion exacta de "no suenan a la vez"
+        a_la_vez[i] = [cand[vivas[j]] for j in sel if j != k]
+
+    for i, c in enumerate(cand):                             # 3. armonico de otra
         if c["ener"] is None:
             continue
-        for o in cand:
-            if o is c or o["ener"] is None or o.get("fuera"):
-                continue
-            if o["e"] <= c["s"] or o["s"] >= c["e"]:         # no suenan a la vez
+        for o in a_la_vez[i]:
+            if o.get("fuera"):
                 continue
             if c["m"] - o["m"] in (12, 19, 24) and c["ener"] < cfg["arm"] * o["ener"]:
                 c["fuera"] = "armonico"
                 stats["armonico"] += 1
                 break
 
-    for c in cand:                                           # 3b. duplicadas
+    for i, c in enumerate(cand):                             # 3b. duplicadas
         if c["ener"] is None or c.get("fuera"):
             continue
-        for o in cand:
-            if o is c or o["ener"] is None or o.get("fuera"):
+        for o in a_la_vez[i]:
+            if o.get("fuera"):
                 continue
-            if o["m"] != c["m"] or o["e"] <= c["s"] or o["s"] >= c["e"]:
+            if o["m"] != c["m"]:
                 continue
             # misma nota sonando a la vez: suele ser un armonico ya corregido
             if (c["ener"], c["s"]) < (o["ener"], o["s"]):
