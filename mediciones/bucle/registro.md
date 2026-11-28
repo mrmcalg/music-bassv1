@@ -638,6 +638,40 @@ A ciegas (`mediciones/compases/tramos_bajo_v2/` y `tramos_bateria_v2/`; `tramos_
   ritmo JS frente a Python; no se abrió en el navegador.
 - Siguiente: octava (Dark Necessities, Hotel), compases de otro largo (6/8), afinación (aplazada).
 
+## Rendimiento: perfil y decisión sobre Rust (2026-11-28)
+
+Pregunta: ¿vale la pena llevar a Rust alguna parte? Medido con `herramientas/perfilar.py` (flujo n8n:
+stem de bajo + batería, consenso, auto-mejora; `--excluir Strokes`). Windows, 16 núcleos, Python 3.11.9,
+numpy 1.26.4. Cifras sin cProfile (cProfile encarece el Python puro); medias de 2 corridas.
+
+| The Strokes (stem) | antes | A: `attack_ratio` | A + B: `audit_notes` |
+|---|---|---|---|
+| total `transcribe` | 137.2 s | 80.3 s | 74.0 s |
+| `attack_ratio` (1973 llamadas) | 56.8 s (41 %) | 0.03 s | 0.03 s |
+| `audit_notes` (16-17 llamadas) | 10.9 s (8 %) | 11.0 s | 6.7 s |
+| pico de memoria (working set / privada) | 972 / 1873 MB | igual | igual |
+
+- Odisseo (stem): 165.7 s antes, 60.4 s con A + B.
+- Salidas idénticas byte a byte (tab, puntajes y bloque `selfimprove`), con `PYTHONHASHSEED` 0 y 1 en
+  The Strokes y con 0 en Odisseo. Pruebas aisladas: `attack_ratio` sin diferencias en 1369 ataques
+  (con los bordes de la canción); `audit_notes` sin diferencias en 51 llamadas (suave/normal/agresiva).
+- A: `attack_ratio` hacía `np.diff` de la canción entera (6.85 M muestras) en cada nota para leer
+  60 ms. No era Python lento: era trabajo de numpy repetido. Ahora diferencia solo el trozo.
+- B: las fases de armónico y duplicadas recorrían todos los pares (1.9 M por llamada). Ahora el
+  solape se precalcula con numpy y el bucle sigue en el mismo orden: era la única función de Python
+  puro sobre el 3 % (unos 4 s de 137 s).
+- Después de A + B no queda Python puro de la app sobre el 3 %. La mayor es `selfimprove._onset_f1`
+  (1.3 s de 74 s, 1.8 %). Lo que queda es de librerías compiladas: Basic Pitch (TensorFlow) unos
+  30 s (3 corridas) y el puntaje de la auto-mejora (librosa: CQT, chroma, `estimate_tuning`) unos 33 s.
+- Demucs (modo mezcla; en el flujo n8n separa M02): 134.6 s y 2055 / 2985 MB de pico en su propio
+  proceso (mezcla de los 4 stems de The Strokes).
+- Decisión: Rust no. Numba tampoco hizo falta (ya está instalado, por librosa).
+- Hallazgo: la app no es determinista entre procesos aunque se use el stem. `selfimprove.prior_params`
+  saca la moda de `clean` con `max(set(vals), key=vals.count)`. Con empate, gana el primero del `set`,
+  y ese orden depende del hash aleatorio de cada proceso. Con el `learned_params.json` actual (sin
+  Strokes): `PYTHONHASHSEED=0` da `suave` y 1-5 dan `agresiva`. Cambia el puntaje inicial y los
+  intentos (17 frente a 16). En The Strokes no cambió la tab final, pero podría. Ver `MEJORAS_FUTURAS.md`.
+
 # Estado al cierre de la sesión (2026-11-25, compases)
 
 - Hecho: pulso amplio, primer tiempo por cambios de nota (con paridad de batería), sin pruebas de

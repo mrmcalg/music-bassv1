@@ -15,7 +15,12 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   además el stem de batería, como el flujo n8n (tempo por tramos con sus golpes). La referencia solo se usa
   después, para medir. Detalle en el docstring del script.
   - Usa el stem, no la mezcla (`--mezcla`): el Demucs de la app no es determinista y la misma
-    configuración da tabs distintas en cada corrida. El stem sí es determinista.
+    configuración da tabs distintas en cada corrida. El stem es determinista solo con la misma
+    `PYTHONHASHSEED`: `selfimprove.prior_params` desempata la moda por el orden de un `set` (2026-11-28).
+- Perfilar (tiempo, memoria y salida comparable entre versiones; solo mide):
+  `PYTHONHASHSEED=0 .venv/Scripts/python.exe herramientas/perfilar.py <carpeta con pipeline.py> <stem> <salida> --excluir TEXTO --bateria <drums.mp3> --learned learned_params.json [--sin-perfil]`,
+  y la tabla con `herramientas/perfil_tabla.py <salida>/perfil.pstats`. Comparar versiones con
+  `resultado.json` (byte a byte). Resultados del 2026-11-28 en `mediciones/bucle/registro.md` ("Rendimiento").
   - Métricas: `coinciden`, `faltan`, `sobran` (por tiempo real de cada nota) y `rejilla` (si cada nota
     cae en su hueco del compás: `deriva` y `misma_posicion_pct`). `faltan_stem_mudo`: cuántas `faltan`
     caen donde el stem calla (< -20 dB); no son fallos de la app. `faltan` las sigue incluyendo.
