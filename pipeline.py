@@ -248,10 +248,22 @@ def attack_ratio(y, sr, start) -> float:
     del dedo o la pua mete un transitorio brillante que un ligado no tiene.
     Medido en la banda completa la diferencia era minima (1.29 frente a 0.86);
     en agudos se separa mucho mas (1.61 y 9.54 frente a 0.98).
+
+    La diferencia se calcula solo en el trozo que se mide (unos 60 ms), no en toda la cancion: antes
+    se hacia np.diff de la cancion entera en cada nota y era el 43 % del tiempo total de la app
+    (The Strokes, 2026-11-28). Mismos valores y mismos limites que _rms sobre la diferencia completa.
     """
-    agudos = np.diff(np.asarray(y, dtype=float))
-    antes = _rms(agudos, sr, start - 0.035, start - 0.005)
-    despues = _rms(agudos, sr, start + 0.002, start + 0.027)
+    n = max(len(y) - 1, 0)                     # largo de np.diff(y)
+
+    def rms_agudos(t0, t1):
+        a, b = max(0, int(t0 * sr)), min(n, int(t1 * sr))
+        if b - a < 32:
+            return 0.0
+        agudos = np.diff(np.asarray(y[a:b + 1], dtype=float))   # = np.diff(y)[a:b]
+        return float(np.sqrt(np.mean(agudos ** 2)))
+
+    antes = rms_agudos(start - 0.035, start - 0.005)
+    despues = rms_agudos(start + 0.002, start + 0.027)
     return float("inf") if antes <= 1e-6 else despues / antes
 
 
