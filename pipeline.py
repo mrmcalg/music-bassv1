@@ -361,26 +361,36 @@ def audit_notes(y, sr, notes, level="normal"):
         cand.append({"s": start, "e": end, "m": m, "a": amp,
                      "ener": _band(freqs, mag, midi_to_hz(m)) / seg.size})
 
-    for c in cand:                                           # 3. armonico de otra
+    # Para cada nota, las otras (con energia) que suenan a la vez, en el orden de cand. Antes se
+    # recorrian todos los pares (1,9 millones por llamada en The Strokes); solo cuentan las que se
+    # solapan. El recorrido sigue siendo en orden y mirando "fuera" en cada paso: mismo resultado.
+    vivas = [i for i, c in enumerate(cand) if c["ener"] is not None]
+    ini = np.array([cand[i]["s"] for i in vivas], dtype=float)
+    fin = np.array([cand[i]["e"] for i in vivas], dtype=float)
+    a_la_vez = {}
+    for k, i in enumerate(vivas):
+        c = cand[i]
+        sel = np.nonzero(~((fin <= c["s"]) | (ini >= c["e"])))[0]   # negacion exacta de "no suenan a la vez"
+        a_la_vez[i] = [cand[vivas[j]] for j in sel if j != k]
+
+    for i, c in enumerate(cand):                             # 3. armonico de otra
         if c["ener"] is None:
             continue
-        for o in cand:
-            if o is c or o["ener"] is None or o.get("fuera"):
-                continue
-            if o["e"] <= c["s"] or o["s"] >= c["e"]:         # no suenan a la vez
+        for o in a_la_vez[i]:
+            if o.get("fuera"):
                 continue
             if c["m"] - o["m"] in (12, 19, 24) and c["ener"] < cfg["arm"] * o["ener"]:
                 c["fuera"] = "armonico"
                 stats["armonico"] += 1
                 break
 
-    for c in cand:                                           # 3b. duplicadas
+    for i, c in enumerate(cand):                             # 3b. duplicadas
         if c["ener"] is None or c.get("fuera"):
             continue
-        for o in cand:
-            if o is c or o["ener"] is None or o.get("fuera"):
+        for o in a_la_vez[i]:
+            if o.get("fuera"):
                 continue
-            if o["m"] != c["m"] or o["e"] <= c["s"] or o["s"] >= c["e"]:
+            if o["m"] != c["m"]:
                 continue
             # misma nota sonando a la vez: suele ser un armonico ya corregido
             if (c["ener"], c["s"]) < (o["ener"], o["s"]):
