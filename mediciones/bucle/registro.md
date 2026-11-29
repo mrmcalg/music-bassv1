@@ -672,6 +672,38 @@ numpy 1.26.4. Cifras sin cProfile (cProfile encarece el Python puro); medias de 
   Strokes): `PYTHONHASHSEED=0` da `suave` y 1-5 dan `agresiva`. Cambia el puntaje inicial y los
   intentos (17 frente a 16). En The Strokes no cambió la tab final, pero podría. Ver `MEJORAS_FUTURAS.md`.
 
+## Determinismo de `prior_params` (2026-11-28)
+
+- Fuentes buscadas en `pipeline.py`, `selfimprove.py` y `app.py` (sets iterados, desempates por orden,
+  azar, listados de carpeta, hilos). Solo una depende del hash: `max(set(vals), key=vals.count)` para
+  `clean`. `consensus_votes` son enteros: su orden en un `set` no cambia con el hash.
+- Antes del arreglo, The Strokes con `PYTHONHASHSEED` 0-5 (procesos separados): la tab sale igual en
+  los 6. Solo cambia el bloque `selfimprove`: con 0, partida `suave` (puntaje inicial 0.8516,
+  16 intentos); con 1-5, `agresiva` (0.8415, 17 intentos). Hay empate solo al excluir Strokes
+  (8 `suave`, 8 `agresiva`) o Metric. Con el historial entero, `suave` 9 y `agresiva` 7.
+- Regla nueva (`selfimprove._moda`): gana la moda. En un empate, la limpieza menos destructiva
+  (`ninguna`, `suave`, `normal`, `agresiva`); en `consensus_votes`, el menor (lo que ya pasaba).
+  Ninguna medición registrada compara niveles de `clean` contra una tab oficial. Lo único medido
+  (Odisseo, "Investigación de 003") favorece `suave` por puntaje.
+- Efecto (`evaluar_a_ciegas.py --bateria`, semillas 0 y 1, antes y después):
+
+| | antes, semilla 0 | antes, semilla 1 | después, 0 y 1 |
+|---|---|---|---|
+| The Strokes: coinciden / sobran / faltan | 902 / 221 / 163 | 902 / 221 / 163 | 902 / 221 / 163 |
+| The Strokes: puntaje inicial / final | 0.8516 / 0.853 | 0.8415 / 0.853 | 0.8516 / 0.853 |
+| Odisseo: puntaje inicial / final | 0.8114 / 0.8179 | igual | igual |
+| La Pesca: puntaje inicial / final | 0.6787 / 0.6896 | igual | igual |
+
+  - Tiempo total: The Strokes unos 53 s, Odisseo unos 40 s, La Pesca unos 37 s. Antes y después
+    difieren menos que el ruido (±2 s).
+  - Odisseo y La Pesca no tienen empate al excluirlas: antes y después son idénticos byte a byte.
+  - En The Strokes, después del arreglo las dos semillas dan lo mismo que antes daba la semilla 0.
+- Prueba nueva, `tests/test_determinismo.py` (unos 30 s): `transcribe` sobre un bajo sintético de
+  12 s en dos procesos (semillas 0 y 1) con un historial empatado, y `prior_params` con semillas 0-5.
+  Con el código anterior fallan las dos.
+- Sigue sin ser determinista entre corridas: `learned_params.json`, que cada corrida amplía (es el
+  aprendizaje, no un fallo), y el modo mezcla (Demucs).
+
 # Estado al cierre de la sesión (2026-11-25, compases)
 
 - Hecho: pulso amplio, primer tiempo por cambios de nota (con paridad de batería), sin pruebas de

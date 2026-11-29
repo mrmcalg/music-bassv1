@@ -39,6 +39,9 @@ SEARCH = {
     "merge_window": [0.03, 0.04, 0.06],
     "simul_min_rel": [0.35, 0.5, 0.7],
 }
+# Orden de desempate de `clean` en la moda (de menos a mas destructiva): borrar notas reales es lo
+# que mas dano hizo en las mediciones.
+CLEAN_MENOS_DESTRUCTIVA = ("ninguna", "suave", "normal", "agresiva")
 CONSENSUS_KEYS = ("consensus_tol", "consensus_votes")
 WEIGHTS = {"onset_f1": 0.35, "chroma": 0.35, "cqt": 0.15, "envelope": 0.15}
 
@@ -202,9 +205,25 @@ def save_learned(entry, keep=200):
         LEARNED_FILE.write_text(json.dumps(data[-keep:], ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _moda(key, vals):
+    """Valor mas frecuente. Empate: gana el menos destructivo. `clean` sigue
+    CLEAN_MENOS_DESTRUCTIVA (un valor desconocido va despues, ordenado por str); los demas
+    (consensus_votes), el menor. No depende del orden de `vals` ni del de un set."""
+    cuenta = {}
+    for v in vals:
+        cuenta[v] = cuenta.get(v, 0) + 1
+    if key == "clean":
+        def rango(v):
+            if v in CLEAN_MENOS_DESTRUCTIVA:
+                return (0, CLEAN_MENOS_DESTRUCTIVA.index(v), "")
+            return (1, 0, str(v))
+        return min(cuenta, key=lambda v: (-cuenta[v], rango(v)))
+    return min(cuenta, key=lambda v: (-cuenta[v], v))
+
+
 def prior_params(history=None, top=20):
     """Parametros de partida: mediana (o moda) del mejor intento de cada una de las `top`
-    canciones mas recientes.
+    canciones mas recientes. En un empate de la moda gana el menos destructivo (ver _moda).
 
     El puntaje solo compara intentos de la MISMA cancion: por eso cada cancion aporta un voto
     (su mejor intento) y las canciones no se ordenan entre si por puntaje. Una entrada sin
@@ -229,7 +248,7 @@ def prior_params(history=None, top=20):
     for key in ("clean", "consensus_votes"):          # valores discretos: la moda
         vals = [h["params"].get(key) for h in rows if h["params"].get(key) is not None]
         if vals:
-            out[key] = max(set(vals), key=vals.count)
+            out[key] = _moda(key, vals)
     return out
 
 

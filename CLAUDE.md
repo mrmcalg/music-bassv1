@@ -5,7 +5,7 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 
 ## Comandos
 
-- Tests (unos 20 s, 74 tests): `.venv/Scripts/python.exe -m pytest tests -q`
+- Tests (unos 45 s, 76 tests; `tests/test_determinismo.py` tarda unos 30 s): `.venv/Scripts/python.exe -m pytest tests -q`
   - pytest no está en `requirements.txt`: `.venv/Scripts/python.exe -m pip install pytest`
 - Evaluar a ciegas contra la tab oficial de Odisseo (unos 3 min, solo mide, no cambia nada):
   ```
@@ -15,8 +15,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   además el stem de batería, como el flujo n8n (tempo por tramos con sus golpes). La referencia solo se usa
   después, para medir. Detalle en el docstring del script.
   - Usa el stem, no la mezcla (`--mezcla`): el Demucs de la app no es determinista y la misma
-    configuración da tabs distintas en cada corrida. El stem es determinista solo con la misma
-    `PYTHONHASHSEED`: `selfimprove.prior_params` desempata la moda por el orden de un `set` (2026-11-28).
+    configuración da tabs distintas en cada corrida. El stem es determinista también entre procesos
+    con distinta `PYTHONHASHSEED` desde el 2026-11-28 (`selfimprove._moda`; lo vigila
+    `tests/test_determinismo.py`), siempre que `learned_params.json` sea el mismo: cada corrida lo amplía.
 - Perfilar (tiempo, memoria y salida comparable entre versiones; solo mide):
   `PYTHONHASHSEED=0 .venv/Scripts/python.exe herramientas/perfilar.py <carpeta con pipeline.py> <stem> <salida> --excluir TEXTO --bateria <drums.mp3> --learned learned_params.json [--sin-perfil]`,
   y la tabla con `herramientas/perfil_tabla.py <salida>/perfil.pstats`. Comparar versiones con
