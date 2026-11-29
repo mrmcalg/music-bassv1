@@ -1,0 +1,116 @@
+diff --git a/pipeline.py b/pipeline.py
+index 398edd1..efe8cc5 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -5,6 +5,7 @@ descargan o se leen de disco; el audio nunca se envía a ningún servicio.
+ """
+ import io
+ import logging
++import os
+ import shutil
+ import subprocess
+ import sys
+@@ -96,6 +97,69 @@ CONSENSUS_SPEEDS = (1.0, 0.8, 0.5)   # 1.0 = audio original; <1 = mas lento, mis
+ CONSENSUS_TOL = 0.08                 # s: dos notas son "la misma" si el ataque difiere menos que esto
+ CONSENSUS_MIN_VOTES = 2              # corridas que deben coincidir en altura y ataque
+ 
++# Experimento 005 (copia): filtro aprendido que sustituye a la regla de votos. Solo si BASSTAB_FILTRO
++# apunta a un JSON de pesos (entrenar_filtro.py entrenar). Sin la variable, nada cambia.
++FILTRO = None
++_AUDIO = None            # (y, sr) del bajo; lo fija _detect_consensus / transcribe
++_AUDIO_NIVEL = {}        # id(y) -> (rms, ref p95), una vez por audio
++
++
++def _cargar_filtro(ruta):
++    import json
++    d = json.loads(Path(ruta).read_text(encoding="utf-8"))
++    return {"features": list(d["features"]), "mean": np.asarray(d["mean"], dtype=float),
++            "scale": np.asarray(d["scale"], dtype=float), "coef": np.asarray(d["coef"], dtype=float),
++            "intercept": float(d["intercept"]), "threshold": float(d["threshold"])}
++
++
++if os.environ.get("BASSTAB_FILTRO"):
++    FILTRO = _cargar_filtro(os.environ["BASSTAB_FILTRO"])
++
++
++def _nivel_db(y, sr, t, vent=0.15, hop=512):
++    """Igual que construir_dataset.nivel_db: RMS maximo en los vent s tras t, en dB sobre el p95 del stem."""
++    k = id(y)
++    if k not in _AUDIO_NIVEL:
++        n = len(y) // hop
++        rms = np.sqrt(np.mean(np.asarray(y[:n * hop], dtype=np.float64).reshape(n, hop) ** 2, axis=1))
++        _AUDIO_NIVEL.clear()
++        _AUDIO_NIVEL[k] = (rms, np.percentile(rms, 95) + 1e-12)
++    rms, ref = _AUDIO_NIVEL[k]
++    a = max(0, int(t * sr / hop))
++    b = min(len(rms), int((t + vent) * sr / hop) + 1)
++    nivel = rms[a:b].max() if b > a else 0.0
++    return float(20 * np.log10(nivel / ref + 1e-12))
++
++
++def _rasgos_grupo(c, y, sr):
++    """Rasgos de un grupo del consenso, como construir_dataset.cmd_construir (mismos redondeos del CSV).
++    c: lista de (inicio, fin, midi, amp, corrida)."""
++    mi = {x[4]: x for x in c}
++    starts = sorted(x[0] for x in c)
++    ends = sorted(x[1] for x in c)
++    mid = len(c) // 2
++    ini, fin = starts[mid], max(ends[mid], starts[mid])
++    f = {"duracion": round(fin - ini, 4),
++         "amp_media": round(float(np.mean([x[3] for x in mi.values()])), 4),
++         "amp_max": round(float(max(x[3] for x in mi.values())), 4), "votos": len(mi)}
++    for r, sp in enumerate(CONSENSUS_SPEEDS):   # corrida r = velocidad r (como las claves x10/x08/x05)
++        k = "x" + f"{sp:g}".replace(".", "")[:2].ljust(2, "0") if sp != 1.0 else "x10"
++        x = mi.get(r)
++        f[f"en_{k}"] = int(x is not None)
++        f[f"dur_{k}"] = round(x[1] - x[0], 4) if x else 0.0
++        f[f"amp_{k}"] = round(x[3], 4) if x else 0.0
++    f["ataque"] = round(min(attack_ratio(y, sr, ini), 1e3), 4)
++    f["nivel_db"] = round(_nivel_db(y, sr, ini), 2)
++    return f
++
++
++def _filtro_acepta(c, y, sr):
++    f = _rasgos_grupo(c, y, sr)
++    x = np.array([f[k] for k in FILTRO["features"]], dtype=float)
++    z = float(((x - FILTRO["mean"]) / FILTRO["scale"]) @ FILTRO["coef"] + FILTRO["intercept"])
++    p = 1.0 / (1.0 + np.exp(-z))
++    return p >= FILTRO["threshold"]
++
+ 
+ def slow_down(bass: Path, workdir: Path, speed: float):
+     """Copia del bajo a otra velocidad SIN cambiar el tono (ffmpeg atempo). None si falla."""
+@@ -128,8 +192,12 @@ def consensus_notes(runs, min_votes=CONSENSUS_MIN_VOTES, tol=CONSENSUS_TOL):
+         else:
+             clusters.append([n])
+     out, kept = [], 0
++    usar_filtro = FILTRO is not None and _AUDIO is not None
+     for c in clusters:
+-        if len({x[4] for x in c}) < min_votes:
++        if usar_filtro:
++            if not _filtro_acepta(c, *_AUDIO):
++                continue
++        elif len({x[4] for x in c}) < min_votes:
+             continue
+         kept += 1
+         starts = sorted(x[0] for x in c)
+@@ -167,6 +235,9 @@ def detect_consensus(bass: Path, workdir: Path, on_stage=lambda _t: None, return
+ 
+ 
+ def _detect_consensus(bass: Path, workdir: Path, on_stage):
++    global _AUDIO
++    if FILTRO is not None:
++        _AUDIO = load_mono(bass)     # el filtro necesita el audio antes del primer consensus_notes
+     runs = []
+     for speed in CONSENSUS_SPEEDS:
+         on_stage(f"Consenso: detectando notas a {speed:g}x")
+@@ -1001,6 +1072,9 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
+     else:
+         raw = detect_notes(bass)
+     y, sr = load_mono(bass)
++    if FILTRO is not None:
++        global _AUDIO
++        _AUDIO = (y, sr)
+     golpes = None
+     if drums is not None and Path(drums).exists():          # stem de bateria (n8n): tempo por tramos
+         try:

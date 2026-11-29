@@ -1,0 +1,53 @@
+65a66,68
+> DATOS = RAIZ / "datos"   # carpeta con dataset/<clave>/notas.csv; --datos la cambia
+> 
+> 
+68c71
+<     ruta = RAIZ / "datos" / "dataset" / clave / "notas.csv"
+---
+>     ruta = DATOS / "dataset" / clave / "notas.csv"
+311a315,344
+> def entrenar(sin, salida):
+>     """Vista A, mismo procedimiento que evaluar: logistica + umbral por dejando-una-fuera interno,
+>     con las canciones de entrenamiento menos las de --sin. Escribe los pesos en JSON."""
+>     comprobar_rasgos()
+>     for c in sin:
+>         assert c in ENTRENAMIENTO, f"--sin {c}: no es de entrenamiento"
+>     canciones = [c for c in sorted(ENTRENAMIENTO) if c not in sin]
+>     assert canciones and not set(canciones) & set(PROHIBIDAS)
+>     datos, shas = {}, {}
+>     for c in canciones:
+>         filas, shas[c] = cargar(c)
+>         v = vistas(c, filas)["A"]
+>         datos[c] = (v["X"], v["y"])
+>     Xt = np.vstack([datos[k][0] for k in canciones])
+>     yt = np.concatenate([datos[k][1] for k in canciones])
+>     t = elegir_umbral("logistica", datos)
+>     m = hacer_modelo("logistica").fit(Xt, yt)
+>     sc, lr = m.named_steps["sc"], m.named_steps["lr"]
+>     out = {"features": RASGOS, "mean": sc.mean_.tolist(), "scale": sc.scale_.tolist(),
+>            "coef": lr.coef_[0].tolist(), "intercept": float(lr.intercept_[0]), "threshold": t,
+>            "vista": "A", "modelo": "logistica(StandardScaler, C=1, max_iter=1000)",
+>            "canciones": canciones, "sin": sorted(sin), "filas": int(len(yt)), "positivos": int(yt.sum()),
+>            "procedencia": {"fecha": date.today().isoformat(), "commit": commit(), "sklearn": sklearn.__version__,
+>                            "sha256_notas_csv": shas}}
+>     ruta = Path(salida)
+>     ruta.parent.mkdir(parents=True, exist_ok=True)
+>     ruta.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+>     print(f"pesos: {ruta} | canciones {canciones} | umbral {t:.6f} | filas {len(yt)} pos {int(yt.sum())}")
+> 
+> 
+312a346
+>     global DATOS
+316a351,355
+>     e.add_argument("--datos", default=None, help="carpeta con dataset/<clave>/notas.csv (por defecto datos/)")
+>     t = sub.add_parser("entrenar")
+>     t.add_argument("--sin", action="append", default=[], metavar="CLAVE")
+>     t.add_argument("--datos", default=None)
+>     t.add_argument("--salida", required=True)
+317a357,358
+>     if a.datos:
+>         DATOS = Path(a.datos).resolve()
+319a361,362
+>     else:
+>         entrenar(a.sin, a.salida)

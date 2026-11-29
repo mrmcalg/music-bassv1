@@ -10,6 +10,7 @@ con `--excluir Odisseo` (ver `CLAUDE.md`).
 | 002 | 2026-11-21 | rejilla corrida (tempo 0.9 % alto) | 852 | 463 | 91 | 202 | 140 | 79 | descartado |
 | 003 | 2026-11-21 | medio tempo pierde notas | 921 | 461 | 115 | 220 | 100 | 108 | descartado |
 | 004 | 2026-11-21 | tempo recalculado en cada intento | 913 | 484 | 96 | 217 | 99 | 98 | conservado |
+| 005 | 2026-11-28 | sobran que la regla de votos deja pasar (filtro aprendido) | 843 | 464 | 75 | 207 | 150 | 82 | descartado |
 
 ## Línea base (000)
 
@@ -713,6 +714,38 @@ Fijado ANTES de medir (no se cambia después). Excepción de `CLAUDE.md` para mo
   condiciones.
   - Regresión (`LOOP.md`), en cada una de las 3: `coinciden` no baja y `faltan + sobran` no sube.
   - Éxito: sin regresión en ninguna de las 3 y `faltan + sobran` baja en al menos 2 de 3.
+
+Resultado (medido después; el criterio de arriba no se tocó):
+
+- Paso 2-4 (`herramientas/entrenar_filtro.py evaluar`, `mediciones/filtro/005_evaluacion.json`; mismo
+  resultado en 3 corridas). La regla base la calculé aparte con un script propio y coincide.
+
+| vista | regla votos >= 2: P / R / F1 total | logística | árbol | gana en (log / árbol) |
+|---|---|---|---|---|
+| A, ritmo (7) | 0.484 / 0.894 / 0.628 | 0.725 / 0.720 / 0.723 | 0.746 / 0.715 / 0.730 | 6 de 7 / 6 de 7 (no en Dark Necessities) |
+| B, altura (6) | 0.435 / 0.912 / 0.589 | 0.702 / 0.756 / 0.728 | 0.751 / 0.742 / 0.746 | 6 de 6 / 6 de 6 |
+
+  - Rasgos que más pesan: `amp_x10` (árbol 0.73 de importancia), y en la logística `amp_media` (-1.9)
+    frente a `amp_x10`, `amp_x08`, `amp_x05`, `amp_max` (+1.0 a +1.6): pesa que la nota sea fuerte en
+    cada corrida, no la media. Luego `votos`. `ataque`, `nivel_db` y las duraciones casi no pesan.
+  - Faltantes (aparte, ningún filtro las recupera): 323 en la vista A, 139 en la B.
+- Paso 5 (logística, vista A; copia `../bass-tab-005`, cada canción con el modelo entrenado sin ella;
+  `--bateria`, `learned_params` congelado, `PYTHONHASHSEED` 0). Control: la copia sin filtro da la misma
+  tab y métricas que el código actual.
+
+| | coinciden | faltan | sobran | faltan + sobran | grupos aceptados |
+|---|---|---|---|---|---|
+| Odisseo antes / después | 484 / 464 | 99 / 150 | 99 / 82 | 198 / 232 | 1477 / 885 |
+| The Strokes antes / después | 902 / 883 | 163 / 190 | 221 / 138 | 384 / 328 | 1509 / 1108 |
+| Metric antes / después | 399 / 371 | 139 / 226 | 168 / 121 | 307 / 347 | 1373 / 608 |
+
+  - Regresión en las 3 (`coinciden` baja 19-28). Descartado. El repo no se tocó.
+  - Aprendido: ganar en F1 sobre los grupos del consenso no basta. El umbral maximiza F1 y quita
+    demasiadas notas reales (acepta un 25-55 % menos de grupos); el criterio de la app castiga más perder
+    `coinciden` que dejar `sobran`. Además el modelo se evalúa sobre filas que entran y con tolerancia
+    0.08, y la app lo aplica a toda la canción y a las tolerancias que prueba la auto-mejora.
+  - Si se retoma, fijarlo antes: un umbral elegido para no perder exhaustividad frente a la regla (p. ej.
+    R >= la de votos >= 2) en vez de F1.
 
 ## Determinismo de `prior_params` (2026-11-28)
 
