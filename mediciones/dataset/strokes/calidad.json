@@ -77,7 +77,8 @@
    "sobran_consenso": 12,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c009-016": {
    "ataques_tab": 44,
@@ -114,7 +115,8 @@
    "sobran_consenso": 17,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c017-024": {
    "ataques_tab": 64,
@@ -151,7 +153,8 @@
    "sobran_consenso": 19,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c025-032": {
    "ataques_tab": 37,
@@ -188,7 +191,8 @@
    "sobran_consenso": 35,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c033-040": {
    "ataques_tab": 47,
@@ -225,7 +229,8 @@
    "sobran_consenso": 21,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c041-048": {
    "ataques_tab": 59,
@@ -262,7 +267,8 @@
    "sobran_consenso": 14,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c049-056": {
    "ataques_tab": 23,
@@ -299,7 +305,8 @@
    "sobran_consenso": 26,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c057-064": {
    "ataques_tab": 48,
@@ -336,7 +343,8 @@
    "sobran_consenso": 24,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c065-072": {
    "ataques_tab": 49,
@@ -373,7 +381,8 @@
    "sobran_consenso": 24,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c073-080": {
    "ataques_tab": 64,
@@ -410,7 +419,8 @@
    "sobran_consenso": 17,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c081-088": {
    "ataques_tab": 59,
@@ -447,7 +457,8 @@
    "sobran_consenso": 26,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c089-096": {
    "ataques_tab": 47,
@@ -484,7 +495,8 @@
    "sobran_consenso": 17,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c097-104": {
    "ataques_tab": 59,
@@ -521,7 +533,8 @@
    "sobran_consenso": 16,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c105-112": {
    "ataques_tab": 23,
@@ -558,7 +571,8 @@
    "sobran_consenso": 18,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c113-120": {
    "ataques_tab": 48,
@@ -595,7 +609,8 @@
    "sobran_consenso": 20,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c121-128": {
    "ataques_tab": 48,
@@ -632,7 +647,8 @@
    "sobran_consenso": 25,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c129-136": {
    "ataques_tab": 48,
@@ -668,7 +684,8 @@
    "sobran_consenso": 17,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c137-144": {
    "ataques_tab": 47,
@@ -705,7 +722,8 @@
    "sobran_consenso": 24,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c145-152": {
    "ataques_tab": 48,
@@ -742,7 +760,8 @@
    "sobran_consenso": 20,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c153-160": {
    "ataques_tab": 46,
@@ -779,7 +798,8 @@
    "sobran_consenso": 21,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c161-168": {
    "ataques_tab": 45,
@@ -816,7 +836,8 @@
    "sobran_consenso": 15,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c169-176": {
    "ataques_tab": 22,
@@ -853,7 +874,8 @@
    "sobran_consenso": 24,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 4
   },
   "c177-184": {
    "ataques_tab": 11,
@@ -893,7 +915,8 @@
     "stem mudo 36.4 % > 5.0",
     "emparejadas 45.5 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 4
   },
   "c185-192": {
    "ataques_tab": 49,
@@ -934,7 +957,8 @@
     "stem mudo 38.8 % > 5.0",
     "emparejadas 59.2 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 12
   },
   "c193-200": {
    "ataques_tab": 29,
@@ -975,7 +999,8 @@
     "stem mudo 79.3 % > 5.0",
     "emparejadas 20.7 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 5
   }
  },
  "compases": [
@@ -2463,6 +2488,7 @@
   "sobra": 1252,
   "faltante": 74,
   "compases_no_fiables": [],
-  "filas_que_entran": 2029
+  "filas_que_entran": 2029,
+  "dobles_total": 25
  }
 }

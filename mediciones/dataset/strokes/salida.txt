@@ -1,5 +1,5 @@
 strokes: histograma 165.05 bpm (votos 1081; segundo pico 164.50 bpm, 784); recta 165.016 bpm, compas 1 en 2.668 s (851 parejas)
-totales: {'grupos': 2284, 'grupos_consenso': 1509, 'ataques_tab': 1106, 'coincide': 977, 'octava': 4, 'muerta': 0, 'otra_nota': 51, 'sobra': 1252, 'faltante': 74, 'compases_no_fiables': [], 'filas_que_entran': 2029}
+totales: {'grupos': 2284, 'grupos_consenso': 1509, 'ataques_tab': 1106, 'coincide': 977, 'octava': 4, 'muerta': 0, 'otra_nota': 51, 'sobra': 1252, 'faltante': 74, 'compases_no_fiables': [], 'filas_que_entran': 2029, 'dobles_total': 25}
 deriva histograma: {'ms_por_minuto': 11.7, 'secciones': 23, 'primera_ms': -15.1, 'ultima_ms': 23.6, 'rango_ms': 56.8}
 deriva recta: {'ms_por_minuto': 0.48, 'secciones': 23, 'primera_ms': -2.7, 'ultima_ms': -5.3, 'rango_ms': 21.9}
 deriva final: {'ms_por_minuto': -0.44, 'secciones': 23, 'primera_ms': -2.0, 'ultima_ms': -5.3, 'rango_ms': 12.4}

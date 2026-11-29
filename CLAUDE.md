@@ -45,6 +45,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   Las tabs nuevas están en `tabs oficiales/` (gitignored). Las canciones de prueba final están en
   `mediciones/dataset/separacion.md` (y su lectura en `mediciones/dataset/prueba/`): nunca alinearlas,
   entrenar ni ajustar umbrales con ellas hasta la evaluación final.
+- Verificar la lectura de una tab compás a compás contra el audio (solo mide, unos segundos):
+  `.venv/Scripts/python.exe herramientas/verificar_lectura.py mediciones/dataset/<clave>` (lee `notas.csv`,
+  escribe `lectura_por_compas.csv`). Nunca sobre las canciones de prueba final antes de la evaluación.
 - Barras de compás de la app frente a la tab alineada (solo mide):
   `.venv/Scripts/python.exe herramientas/medir_compases.py <project.json o salida de evaluar_a_ciegas> mediciones/dataset/<clave>/calidad.json`.
   Línea base del 2026-11-25 en `mediciones/bucle/registro.md` ("Compases").

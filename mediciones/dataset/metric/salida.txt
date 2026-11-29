@@ -1,5 +1,5 @@
 metric: histograma 124.00 bpm (votos 589; segundo pico 124.60 bpm, 341); recta 123.993 bpm, compas 1 en 11.775 s (363 parejas)
-totales: {'grupos': 2507, 'grupos_consenso': 1373, 'ataques_tab': 640, 'coincide': 545, 'octava': 18, 'muerta': 2, 'otra_nota': 30, 'sobra': 1912, 'faltante': 45, 'compases_no_fiables': [], 'filas_que_entran': 2320}
+totales: {'grupos': 2507, 'grupos_consenso': 1373, 'ataques_tab': 640, 'coincide': 545, 'octava': 18, 'muerta': 2, 'otra_nota': 30, 'sobra': 1912, 'faltante': 45, 'compases_no_fiables': [], 'filas_que_entran': 2320, 'dobles_total': 0}
 deriva histograma: {'ms_por_minuto': 4.26, 'secciones': 16, 'primera_ms': -15.5, 'ultima_ms': 22.4, 'rango_ms': 37.9}
 deriva recta: {'ms_por_minuto': 2.21, 'secciones': 16, 'primera_ms': -16.7, 'ultima_ms': 18.6, 'rango_ms': 36.7}
 deriva final: {'ms_por_minuto': 0.28, 'secciones': 16, 'primera_ms': 6.1, 'ultima_ms': 3.0, 'rango_ms': 17.2}

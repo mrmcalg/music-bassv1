@@ -1,5 +1,5 @@
 odisseo: histograma 160.00 bpm (votos 694; segundo pico 160.60 bpm, 488); recta 160.003 bpm, compas 1 en 0.324 s (412 parejas)
-totales: {'grupos': 2259, 'grupos_consenso': 1477, 'ataques_tab': 1024, 'coincide': 594, 'octava': 62, 'muerta': 47, 'otra_nota': 230, 'sobra': 1326, 'faltante': 91, 'compases_no_fiables': [], 'filas_que_entran': 2001}
+totales: {'grupos': 2259, 'grupos_consenso': 1477, 'ataques_tab': 1024, 'coincide': 594, 'octava': 62, 'muerta': 47, 'otra_nota': 230, 'sobra': 1326, 'faltante': 91, 'compases_no_fiables': [], 'filas_que_entran': 2001, 'dobles_total': 0}
 deriva histograma: {'ms_por_minuto': -0.64, 'secciones': 17, 'primera_ms': 0.8, 'ultima_ms': 34.1, 'rango_ms': 64.3}
 deriva recta: {'ms_por_minuto': 0.61, 'secciones': 17, 'primera_ms': -8.0, 'ultima_ms': 29.1, 'rango_ms': 65.8}
 deriva final: {'ms_por_minuto': -2.65, 'secciones': 17, 'primera_ms': 6.8, 'ultima_ms': 0.0, 'rango_ms': 23.3}

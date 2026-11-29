@@ -43,6 +43,31 @@ monofonía, cuantización y auto-mejora. Por eso hay muchas más `sobra` que en 
 - `seccion_entra` y `altura_fiable` (control por sección), `compas_fiable` (el lector leyó bien el
   compás) y `entra` = `seccion_entra` y `compas_fiable`. Etiquetas de ritmo: usar filas con `entra`;
   etiquetas de altura (`coincide`/`octava`/`otra_nota`): además `altura_fiable`.
+- `seccion_dobles` (última columna, 2026-11-28): 1 si la sección tiene alguna posición con 2 o más
+  ataques de la tab (dobles cuerdas). No cambia `entra`: la alineación y la etiqueta de la segunda voz no
+  están validadas, así que para entrenar sin esas zonas, filtrar también `seccion_dobles` = 0.
+  `calidad.json` lleva `dobles` por sección y `dobles_total`.
+
+## Verificación de la lectura compás a compás (2026-11-28, medido)
+
+`herramientas/verificar_lectura.py <carpeta>` lee `notas.csv` y escribe `lectura_por_compas.csv`: por
+compás de la tab, cuántas emparejadas dan otra nota y si la diferencia típica es ±5 semitonos (el mismo
+traste en la cuerda de al lado: la confusión D/A de la primera lectura de The Strokes). Un compás es
+dudoso con 3 o más emparejadas y al menos un 50 % de otra nota. Es una lista para mirar el PDF, no un
+veredicto: puede ser un fallo de la app.
+
+| | compases | dudosos | de ellos ±5 | dudosos en secciones con `altura_fiable` |
+|---|---|---|---|---|
+| The Strokes | 194 | 2 (189, 191; secciones que no entran) | 1 | 0 |
+| Metric | 121 | 0 | 0 | 0 |
+| Odisseo | 136 | 24 | 12 | 0 |
+
+- Los dos criterios (sección con hasta un 15 % de otra nota y compás dudoso) coinciden: ningún compás
+  dudoso cae en una sección cuya altura se usa.
+- Odisseo: los ±5 vienen en parejas cada 16 compases (9-10, 25-26, 41-42, 73-74, 89-90, 137-138), con
+  +5 en el 100 % de las emparejadas. Apunta a una confusión de cuerda repetida en la referencia de
+  Odisseo, que se leyó a mano. Sin comprobar en el PDF.
+- Umbrales (3 y 50 %) propuestos con estas 3 canciones de desarrollo. No se han validado en otra.
 
 ## Lectura de las tabs nuevas (medido)
 

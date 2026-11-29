@@ -19,6 +19,9 @@ construir: 1. agrupa las notas de las tres corridas como pipeline.consensus_note
               misma altura, otra octava, nota muerta X, otra nota; desempata por votos y luego por
               distancia. Los ataques de la tab sin ningun grupo salen como filas "faltante";
            5. escribe <carpeta>/notas.csv (una fila por nota) y <carpeta>/calidad.json.
+           Dobles cuerdas: calidad.json lleva `dobles` por seccion (posiciones con >= 2 ataques de la tab)
+           y `dobles_total`; notas.csv, la ultima columna `seccion_dobles` (1 si la seccion tiene dobles).
+           No cambia `entra`: solo marca la seccion para que el entrenamiento pueda excluirla.
 
 La referencia es la de herramientas/leer_tab_ug.py: lista de {compas, pos (corcheas desde el compas 1),
 dur, ataque, silencio, midi, cuerda (0 = E), traste, tecnica, largo_compas fuera de 4/4}. Compases de
@@ -64,6 +67,9 @@ QC_MUDO_MAX_PCT = 5.0          # ataques de la tab donde el stem calla
 QC_EMPAREJADAS_MIN_PCT = 70.0  # ataques de la tab con algun grupo (1-3 votos, cualquier altura) a +-70 ms
 QC_MAD_MAX_MS = 35.0           # dispersion del desfase (media ventana de emparejado)
 QC_OTRA_NOTA_MAX_PCT = 15.0    # emparejadas con otra nota (no octava): por encima, la altura de la tab no vale
+# Dobles cuerdas (>= 2 ataques de la tab en la misma posicion): `dobles` por seccion y columna `seccion_dobles`.
+# NO cambia `entra`; solo marca la seccion para poder excluirla al entrenar (zona con dobles cuerdas: la
+# alineacion y la etiqueta de la segunda voz no estan validadas).
 
 
 def sha256(path: Path) -> str:
@@ -465,6 +471,11 @@ def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str,
     P_hist = 60.0 / bpm_hist / 2
     ata_sec = [seccion_de(e["compas"]) for e in ata]
     nombres = sorted(set(ata_sec))
+    cuenta_pos = {}                       # ataques de la tab por posicion, por seccion
+    for a, e in enumerate(ata):
+        d = cuenta_pos.setdefault(ata_sec[a], {})
+        d[e["pos"]] = d.get(e["pos"], 0) + 1
+    dobles_sec = {n: sum(1 for c in d.values() if c >= 2) for n, d in cuenta_pos.items()}
 
     def parejas(t_de):
         emp = emparejar(gs, ata, t_de)
@@ -646,11 +657,15 @@ def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str,
         i["motivos"] = motivos
         i["altura_fiable"] = i["entra"] and i["otra_nota_pct"] is not None and i["otra_nota_pct"] <= QC_OTRA_NOTA_MAX_PCT
 
+    for n, i in info_sec.items():
+        i["dobles"] = dobles_sec.get(n, 0)
+
     for f in filas:
         i = info_sec.get(f["seccion"])
         f["seccion_entra"] = int(bool(i and i["entra"]))
         f["altura_fiable"] = int(bool(i and i["altura_fiable"]))
         f["entra"] = int(f["seccion_entra"] and f["compas_fiable"])
+        f["seccion_dobles"] = int(dobles_sec.get(f["seccion"], 0) >= 1)
 
     deriva = {"histograma": deriva_de(info_sec, "desfase_hist_ms", T, P, rej),
               "recta": deriva_de(info_sec, "desfase_recta_ms", T, P, rej),
@@ -675,6 +690,7 @@ def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str,
             **{c: sum(f["etiqueta"] == c for f in filas) for c in CLASES + ["sobra", "faltante"]},
             "compases_no_fiables": sorted(no_fiables),
             "filas_que_entran": sum(f["entra"] for f in filas),
+            "dobles_total": sum(dobles_sec.values()),
         },
     }
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -684,6 +700,8 @@ def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str,
         for k in f:
             if k not in columnas:
                 columnas.append(k)
+    columnas.remove("seccion_dobles")
+    columnas.append("seccion_dobles")      # siempre la ultima: las demas columnas no se mueven
     with (carpeta / "notas.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=columnas)
         w.writeheader()

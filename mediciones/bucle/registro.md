@@ -704,6 +704,29 @@ numpy 1.26.4. Cifras sin cProfile (cProfile encarece el Python puro); medias de 
 - Sigue sin ser determinista entre corridas: `learned_params.json`, que cada corrida amplía (es el
   aprendizaje, no un fallo), y el modo mezcla (Demucs).
 
+## Conjunto de datos: dobles cuerdas y verificación compás a compás (2026-11-28)
+
+- Qué cubren 902 / 221 / 163 de The Strokes (`evaluar_a_ciegas.py --bateria`): la referencia entera,
+  compases 1-197, sin recorte. Por tramos (numeración de la referencia, 1 menos que la del informe):
+
+| tramo | ataques de la tab | coinciden | otra nota | faltan | sobran |
+|---|---|---|---|---|---|
+| cuerda A, fragmentos validados (16-27, 72-87, 92-103) | 320 | 315 | 0 | 5 | 22 |
+| cuerda A, resto (tempo extrapolado) | 166 | 154 | 0 | 12 | 22 |
+| cuerda D: intro, estribillos, outro (tempo extrapolado) | 504 | 415 | 38 | 51 | 148 |
+| final 168-197, dobles cuerdas (sin validar) | 116 | 18 | 3 | 95 | 29 |
+
+  - El final no validado da 95 de las 163 `faltan` (fundido: el stem calla).
+- El conjunto de datos de `mediciones/dataset/` ya cumplía casi todo lo pedido: tabs solo en PDF (no hay
+  Guitar Pro ni MusicXML), alineación por secciones, control de calidad, rasgos por corrida y prueba
+  final apartada. No usa la auto-mejora ni `learned_params.json`. Para comparaciones, copia fija en
+  `..\learned_params_congelado_2026-11-28.json` (26 entradas, sha256 `c62608394e01…`).
+- Nuevo: columna `seccion_dobles` y `verificar_lectura.py` (ver `mediciones/dataset/informe.md`).
+  Reconstruidas The Strokes, Metric y Odisseo: todas las columnas y filas anteriores son idénticas. Solo
+  The Strokes tiene dobles cuerdas (c169-200; entra c169-176).
+- Pendiente: las otras 4 canciones de entrenamiento (Highway, Creep, Dark Necessities, Hotel), mirar
+  en el PDF los compases dudosos de Odisseo.
+
 # Estado al cierre de la sesión (2026-11-25, compases)
 
 - Hecho: pulso amplio, primer tiempo por cambios de nota (con paridad de batería), sin pruebas de
