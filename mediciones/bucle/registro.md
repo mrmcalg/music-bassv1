@@ -672,6 +672,48 @@ numpy 1.26.4. Cifras sin cProfile (cProfile encarece el Python puro); medias de 
   Strokes): `PYTHONHASHSEED=0` da `suave` y 1-5 dan `agresiva`. Cambia el puntaje inicial y los
   intentos (17 frente a 16). En The Strokes no cambió la tab final, pero podría. Ver `MEJORAS_FUTURAS.md`.
 
+### 005: filtro de notas aprendido con las tabs frente a la regla de votos (2026-11-28)
+
+Fijado ANTES de medir (no se cambia después). Excepción de `CLAUDE.md` para modelos entrenados con tabs.
+
+- Hipótesis: la regla de la app (un grupo del consenso se queda si lo ven >= 2 corridas) separa mal las
+  notas reales de las sobrantes. Con los rasgos que la app ya tiene de cada grupo (duración, amplitudes,
+  votos y presencia por corrida, ataque, nivel), un clasificador aprendido en otras canciones separa
+  mejor, porque usa a la vez señales que la regla ignora (p. ej. un grupo de 1 voto fuerte y con ataque).
+- Datos: `datos/dataset/<clave>/notas.csv` de las 7 de entrenamiento (strokes, metric, odisseo, highway,
+  creep, darknec, hotel). Solo filas `fila` = detectada con `entra` = 1 y `seccion_dobles` = 0. Las
+  `faltante` se cuentan aparte (un filtro no las recupera). Prueba final y `fuera/`: no se tocan.
+- Dos vistas:
+  - A, ritmo (7 canciones): positivo = emparejada con la tab (coincide, octava, otra_nota, muerta);
+    negativo = sobra.
+  - B, altura (6, sin Odisseo): además `altura_fiable` = 1; positivo = coincide; negativo = sobra.
+    `octava` y `otra_nota` quedan fuera de B y se cuentan aparte.
+- Métricas por canción y total (todas las filas juntas), sobre la clase positiva ("se queda"): precisión,
+  exhaustividad, F1. Línea base: se queda si `votos` >= 2 (`CONSENSUS_MIN_VOTES`).
+- Rasgos (solo lo que la app tiene sin la tab): `duracion`, `amp_media`, `amp_max`, `votos`, `en_x10`,
+  `en_x08`, `en_x05`, `dur_x10`, `dur_x08`, `dur_x05`, `amp_x10`, `amp_x08`, `amp_x05` (vacío = 0; la
+  presencia ya va en `en_*`), `ataque`, `nivel_db`. Fuera: `tab_*`, `etiqueta`, `sobra_tipo`, `dt_ms`,
+  `pos_rejilla`, `seccion*`, `compas_fiable`, `entra`, `altura_fiable`, `cancion`, `inicio`, `fin`
+  (posición en la canción), `midi` (dudoso: marca la tonalidad de cada canción) y `en_consenso` (es la
+  regla base).
+- Modelos (parámetros fijados ahora, sin búsqueda): regresión logística (rasgos estandarizados, C = 1,
+  `max_iter` 1000) y árbol de decisión (`max_depth` 4, `min_samples_leaf` 50, `random_state` 0), de
+  scikit-learn 1.9.1. Un modelo por vista.
+- Evaluación: dejando una canción fuera, rotando. Umbral de probabilidad: el que maximiza F1 sobre las
+  predicciones fuera de muestra de un dejando-una-fuera interno con las canciones de entrenamiento de ese
+  pliegue. Nunca se mira la canción evaluada.
+- Criterio de éxito del paso 4 (por vista y por modelo): gana en una canción si su F1 supera al de la
+  regla en >= 0.01. Gana el modelo si gana en la mayoría (A: >= 4 de 7; B: >= 4 de 6) y su F1 total es
+  mayor que el de la regla. Si ganan los dos, va al paso 5 el que gane en más canciones de la vista A
+  (empate: la logística, más simple).
+- Paso 5, solo si gana en la vista A (la que decide si una nota existe): en una copia del repo, sin tocar
+  el repo, el modelo sustituye a la regla de votos; `evaluar_a_ciegas.py --bateria` sobre Odisseo, The
+  Strokes y Metric, con `--excluir` y el modelo entrenado sin la canción evaluada (las otras 6), con
+  `learned_params.json` congelado y `PYTHONHASHSEED` = 0. Antes = el código actual en las mismas
+  condiciones.
+  - Regresión (`LOOP.md`), en cada una de las 3: `coinciden` no baja y `faltan + sobran` no sube.
+  - Éxito: sin regresión en ninguna de las 3 y `faltan + sobran` baja en al menos 2 de 3.
+
 ## Determinismo de `prior_params` (2026-11-28)
 
 - Fuentes buscadas en `pipeline.py`, `selfimprove.py` y `app.py` (sets iterados, desempates por orden,
