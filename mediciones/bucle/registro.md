@@ -747,6 +747,27 @@ Resultado (medido después; el criterio de arriba no se tocó):
   - Si se retoma, fijarlo antes: un umbral elegido para no perder exhaustividad frente a la regla (p. ej.
     R >= la de votos >= 2) en vez de F1.
 
+### 006: filtro aprendido, segundo y último intento (2026-11-28)
+
+Fijado ANTES de medir (no se cambia después). Si falla, el filtro aprendido se abandona.
+
+- Hipótesis: en 005 el modelo separaba mejor, pero su umbral (máximo F1) quitaba notas reales y bajaba
+  `coinciden`. Perdiendo las mismas notas reales que la regla de votos >= 2, el modelo deja menos
+  sobrantes. Las amplitudes relativas a cada canción quitan la diferencia de volumen entre grabaciones.
+- Todo igual que en 005 (datos, filas, vistas A y B, métricas, regla base, rasgos, modelos y sus
+  parámetros, dejando una canción fuera, regla de victoria por canción y por vista, elección del modelo
+  para el paso 5, paso 5 y sus criterios de regresión y de éxito) salvo dos cambios:
+  1. Umbral: en cada rotación, con las canciones de entrenamiento de esa rotación, la regla de votos >= 2
+     da una exhaustividad R_base (todas sus filas juntas). Con las probabilidades fuera de muestra del
+     dejando-una-fuera interno (como en 005), el umbral es el mayor t con exhaustividad >= R_base.
+  2. Amplitudes relativas: `amp_media`, `amp_max`, `amp_x10`, `amp_x08` y `amp_x05` se dividen por la
+     mediana de esa misma amplitud en todas las notas detectadas de la misma canción (todos los grupos
+     del consenso, de 1 a 3 votos, entren o no; en `amp_x*`, solo los grupos donde esa corrida está).
+     Ausente sigue valiendo 0. Sustituyen a las absolutas. En la app (paso 5), la mediana se calcula
+     sobre todos los grupos de cada llamada al consenso, antes de filtrar.
+- Además se informa, por canción, la exhaustividad y los sobrantes que deja pasar cada método (es la
+  pregunta de la hipótesis), sin que cambie la regla de victoria.
+
 ## Determinismo de `prior_params` (2026-11-28)
 
 - Fuentes buscadas en `pipeline.py`, `selfimprove.py` y `app.py` (sets iterados, desempates por orden,
