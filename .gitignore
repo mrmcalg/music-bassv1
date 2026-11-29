@@ -16,3 +16,7 @@ mediciones/**/cortes/
 mediciones/**/_trabajo_*/
 # tabs oficiales (PDF comerciales): no van al repositorio
 tabs oficiales/
+
+# Datos locales con contenido de tabs comerciales o notas de la app sobre audio comercial
+# (referencias, notas.csv, corridas, salidas del evaluador): no van al repositorio.
+datos/

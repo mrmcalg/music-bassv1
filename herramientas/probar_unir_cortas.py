@@ -24,9 +24,9 @@ REPO = Path(__file__).resolve().parent.parent
 HUECO = 0.015
 
 ODISSEO = dict(proyecto=REPO / "projects/Odisseo NO (video con letra) (Bajo)",
-               dir=REPO / "mediciones/validacion_Odisseo")
+               dir=REPO / "datos/validacion_Odisseo")
 STROKES = dict(proyecto=REPO / "projects/The Strokes - The Adults Are Talking (Official Audio) (Bajo)",
-               dir=REPO / "mediciones/otras_notas_The Strokes")
+               dir=REPO / "datos/otras_notas_The Strokes")
 PARAMS_STROKES = {"clean": "suave", "bpm": None, "min_amp": 0.25, "legato_ratio": 1.3, "min_len": 0.08}
 
 

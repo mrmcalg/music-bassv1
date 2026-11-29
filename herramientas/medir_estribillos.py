@@ -24,8 +24,10 @@ import medir_otras_notas as mon  # noqa: E402
 
 BPM, T17 = 165.0, 24.515
 P = 60.0 / BPM / 2
-CICLO = [5, 5, 10, 10, 3, 3, 8, 8]
-RITMO = {1: (0, 2, 3, 4, 6, 7), 0: (0, 2, 3, 5, 6, 7)}
+# ciclo de trastes y ritmo de la tab: dato local (datos/), el mismo JSON que carga medir_otras_notas
+_EST = mon._TAB["estribillos"]
+CICLO = list(_EST["ciclo"])
+RITMO = {int(k): tuple(v) for k, v in _EST["ritmo"].items()}
 FRAG = {"estribillo 1 (c. 58-71)": (57, range(58, 72)),
         "estribillo 2 (c. 113-127)": (113, range(113, 128))}
 

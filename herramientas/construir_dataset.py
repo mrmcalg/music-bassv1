@@ -2,7 +2,7 @@
 la app). Fuera del flujo normal: no toca el detector, la auditoria, la auto-mejora ni la digitacion.
 
     .venv\\Scripts\\python.exe herramientas/construir_dataset.py corridas <stem> <corridas.json>
-    .venv\\Scripts\\python.exe herramientas/construir_dataset.py construir <stem> <corridas.json> <referencia.json> <cancion> <carpeta>
+    .venv\\Scripts\\python.exe herramientas/construir_dataset.py construir <stem> datos/dataset/<clave>/corridas.json datos/dataset/<clave>/referencia.json <clave> datos/dataset/<clave> --agregados mediciones/dataset/<clave>
 
 corridas:  Basic Pitch a 1.0x, 0.8x y 0.5x sobre el stem, como la app (prepare_isolated_bass +
            _detect_consensus), y guarda cada corrida por separado, ya en el tiempo original.
@@ -18,7 +18,7 @@ construir: 1. agrupa las notas de las tres corridas como pipeline.consensus_note
            4. etiqueta cada grupo emparejandolo uno a uno (+-70 ms) con los ataques de la tab, por orden:
               misma altura, otra octava, nota muerta X, otra nota; desempata por votos y luego por
               distancia. Los ataques de la tab sin ningun grupo salen como filas "faltante";
-           5. escribe <carpeta>/notas.csv (una fila por nota) y <carpeta>/calidad.json.
+           5. escribe <carpeta>/notas.csv (una fila por nota) y calidad.json (en <carpeta>, o en --agregados DIR).
            Dobles cuerdas: calidad.json lleva `dobles` por seccion (posiciones con >= 2 ataques de la tab)
            y `dobles_total`; notas.csv, la ultima columna `seccion_dobles` (1 si la seccion tiene dobles).
            No cambia `entra`: solo marca la seccion para que el entrenamiento pueda excluirla.
@@ -447,7 +447,7 @@ def nivel_db(y, sr, t, vent=0.15, hop=512, _cache={}):
 
 
 # ---------------------------------------------------------------- 5. construir
-def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str, carpeta: Path):
+def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str, carpeta: Path, agregados: Path = None):
     claves, runs, meta = leer_corridas(ruta_corridas)
     if meta.get("sha256") and meta["sha256"] != sha256(stem):
         raise SystemExit("el stem no es el de las corridas (sha256 distinto)")
@@ -694,7 +694,9 @@ def cmd_construir(stem: Path, ruta_corridas: Path, ruta_ref: Path, cancion: str,
         },
     }
     carpeta.mkdir(parents=True, exist_ok=True)
-    (carpeta / "calidad.json").write_text(json.dumps(calidad, ensure_ascii=False, indent=1), encoding="utf-8")
+    agregados = agregados or carpeta
+    agregados.mkdir(parents=True, exist_ok=True)
+    (agregados / "calidad.json").write_text(json.dumps(calidad, ensure_ascii=False, indent=1), encoding="utf-8")
     columnas = []
     for f in filas:
         for k in f:
@@ -753,10 +755,18 @@ def tipo_sobra(g, p, p_max, t_pos, por_pos, ata_matched_pos):
 
 
 def main():
-    if len(sys.argv) >= 4 and sys.argv[1] == "corridas":
-        cmd_corridas(Path(sys.argv[2]), Path(sys.argv[3]))
-    elif len(sys.argv) >= 7 and sys.argv[1] == "construir":
-        cmd_construir(Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), sys.argv[5], Path(sys.argv[6]))
+    argv = sys.argv[:]
+    agregados = None
+    if "--agregados" in argv:
+        i = argv.index("--agregados")
+        if i + 1 >= len(argv):
+            raise SystemExit(__doc__)
+        agregados = Path(argv[i + 1])
+        del argv[i:i + 2]
+    if len(argv) >= 4 and argv[1] == "corridas":
+        cmd_corridas(Path(argv[2]), Path(argv[3]))
+    elif len(argv) >= 7 and argv[1] == "construir":
+        cmd_construir(Path(argv[2]), Path(argv[3]), Path(argv[4]), argv[5], Path(argv[6]), agregados)
     else:
         raise SystemExit(__doc__)
 

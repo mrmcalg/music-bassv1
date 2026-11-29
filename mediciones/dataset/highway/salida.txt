@@ -1,5 +1,5 @@
 highway: histograma 87.50 bpm (votos 487; segundo pico 88.05 bpm, 198); recta 87.483 bpm, compas 1 en 16.859 s (356 parejas)
-totales: {'grupos': 3149, 'grupos_consenso': 1530, 'ataques_tab': 619, 'coincide': 502, 'octava': 45, 'muerta': 0, 'otra_nota': 53, 'sobra': 2549, 'faltante': 19, 'compases_no_fiables': [2], 'filas_que_entran': 2965}
+totales: {'grupos': 3149, 'grupos_consenso': 1530, 'ataques_tab': 619, 'coincide': 502, 'octava': 45, 'muerta': 0, 'otra_nota': 53, 'sobra': 2549, 'faltante': 19, 'compases_no_fiables': [2], 'filas_que_entran': 2965, 'dobles_total': 0}
 deriva histograma: {'ms_por_minuto': 9.98, 'secciones': 14, 'primera_ms': -44.5, 'ultima_ms': 12.0, 'rango_ms': 72.1}
 deriva recta: {'ms_por_minuto': -0.61, 'secciones': 14, 'primera_ms': -13.8, 'ultima_ms': -8.5, 'rango_ms': 43.6}
 deriva final: {'ms_por_minuto': 0.06, 'secciones': 14, 'primera_ms': -1.2, 'ultima_ms': 1.3, 'rango_ms': 12.7}

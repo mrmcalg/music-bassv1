@@ -1,7 +1,7 @@
 """Lector de tabs oficiales de Ultimate Guitar: con el PDF de Odisseo debe dar los mismos ataques que la
-referencia revisada a ojo (mediciones/validacion_Odisseo/referencia.json), sin nada escrito a mano.
+referencia revisada a ojo (datos/validacion_Odisseo/referencia.json), sin nada escrito a mano.
 
-El PDF esta en projects/ (datos locales, no van al repo): sin el, el test se salta.
+El PDF esta en projects/ y la referencia en datos/ (datos locales, no van al repo): sin ellos, el test se salta.
 Ejecutar desde la carpeta del proyecto:  python -m pytest tests -q
 """
 import collections
@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "herramientas"))
 
 PDF = REPO / "projects" / "Odisseo NO (video con letra) (Bajo)" / "NO TAB by Odisseo @ Ultimate-Guitar.Com.pdf"
-REF = REPO / "mediciones" / "validacion_Odisseo" / "referencia.json"
+REF = REPO / "datos" / "validacion_Odisseo" / "referencia.json"
 
 
 def ataques(eventos):
@@ -24,7 +24,8 @@ def ataques(eventos):
                                for e in eventos if e["ataque"])
 
 
-@pytest.mark.skipif(not PDF.exists() or not shutil.which("pdftoppm"), reason="falta el PDF de Odisseo o pdftoppm")
+@pytest.mark.skipif(not PDF.exists() or not REF.exists() or not shutil.which("pdftoppm"),
+                    reason="falta el PDF de Odisseo (projects/), su referencia (datos/) o pdftoppm")
 def test_odisseo_matches_hand_checked_reference():
     import leer_tab_ug
     eventos, avisos, compases = leer_tab_ug.leer(PDF)

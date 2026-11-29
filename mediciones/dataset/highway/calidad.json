@@ -1,7 +1,7 @@
 {
  "cancion": "highway",
  "stem": "projects\\I Am the Highway (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\dataset\\highway\\referencia.json",
+ "referencia": "datos\\dataset\\highway\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 87.5,
@@ -77,7 +77,8 @@
    "sobran_consenso": 38,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c009-016": {
    "ataques_tab": 42,
@@ -113,7 +114,8 @@
    "sobran_consenso": 62,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c017-024": {
    "ataques_tab": 43,
@@ -150,7 +152,8 @@
    "sobran_consenso": 63,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c025-032": {
    "ataques_tab": 38,
@@ -187,7 +190,8 @@
    "sobran_consenso": 84,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c033-040": {
    "ataques_tab": 40,
@@ -224,7 +228,8 @@
    "sobran_consenso": 73,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c041-048": {
    "ataques_tab": 43,
@@ -261,7 +266,8 @@
    "sobran_consenso": 72,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c049-056": {
    "ataques_tab": 42,
@@ -298,7 +304,8 @@
    "sobran_consenso": 62,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c057-064": {
    "ataques_tab": 40,
@@ -335,7 +342,8 @@
    "sobran_consenso": 75,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c065-072": {
    "ataques_tab": 53,
@@ -372,7 +380,8 @@
    "sobran_consenso": 62,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c073-080": {
    "ataques_tab": 64,
@@ -409,7 +418,8 @@
    "sobran_consenso": 75,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c081-088": {
    "ataques_tab": 58,
@@ -446,7 +456,8 @@
    "sobran_consenso": 77,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c089-096": {
    "ataques_tab": 40,
@@ -483,7 +494,8 @@
    "sobran_consenso": 65,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c097-104": {
    "ataques_tab": 43,
@@ -520,7 +532,8 @@
    "sobran_consenso": 81,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c105-112": {
    "ataques_tab": 37,
@@ -557,7 +570,8 @@
    "sobran_consenso": 66,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c113-120": {
    "ataques_tab": 6,
@@ -588,7 +602,8 @@
    "motivos": [
     "alineacion pocas_notas"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   }
  },
  "compases": [
@@ -1502,6 +1517,7 @@
   "compases_no_fiables": [
    2
   ],
-  "filas_que_entran": 2965
+  "filas_que_entran": 2965,
+  "dobles_total": 0
  }
 }

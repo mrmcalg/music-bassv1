@@ -1,7 +1,7 @@
 {
  "cancion": "darknec",
  "stem": "projects\\Red Hot Chili Peppers - Dark Necessities [OFFICIAL AUDIO] (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\dataset\\darknec\\referencia.json",
+ "referencia": "datos\\dataset\\darknec\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 92.0,
@@ -77,7 +77,8 @@
    "sobran_consenso": 48,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c009-016": {
    "ataques_tab": 128,
@@ -114,7 +115,8 @@
    "sobran_consenso": 32,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c017-024": {
    "ataques_tab": 107,
@@ -151,7 +153,8 @@
    "sobran_consenso": 61,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c025-032": {
    "ataques_tab": 105,
@@ -190,7 +193,8 @@
    "motivos": [
     "emparejadas 69.5 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c033-040": {
    "ataques_tab": 105,
@@ -227,7 +231,8 @@
    "sobran_consenso": 63,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c041-048": {
    "ataques_tab": 90,
@@ -264,7 +269,8 @@
    "sobran_consenso": 66,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 1
   },
   "c049-056": {
    "ataques_tab": 105,
@@ -303,7 +309,8 @@
    "motivos": [
     "alineacion no_fiable"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c057-064": {
    "ataques_tab": 103,
@@ -342,7 +349,8 @@
    "motivos": [
     "stem mudo 15.5 % > 5.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c065-072": {
    "ataques_tab": 27,
@@ -380,7 +388,8 @@
    "motivos": [
     "stem mudo 7.4 % > 5.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c073-080": {
    "ataques_tab": 79,
@@ -421,7 +430,8 @@
     "stem mudo 19.0 % > 5.0",
     "emparejadas 63.3 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c081-088": {
    "ataques_tab": 92,
@@ -458,7 +468,8 @@
    "sobran_consenso": 50,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c089-096": {
    "ataques_tab": 65,
@@ -499,7 +510,8 @@
     "stem mudo 23.1 % > 5.0",
     "emparejadas 64.6 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c097-104": {
    "ataques_tab": 11,
@@ -536,7 +548,8 @@
    "sobran_consenso": 6,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c105-112": {
    "ataques_tab": 71,
@@ -575,7 +588,8 @@
    "motivos": [
     "alineacion no_fiable"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 6
   },
   "c113-120": {
    "ataques_tab": 2,
@@ -608,7 +622,8 @@
     "stem mudo 100.0 % > 5.0",
     "emparejadas 0.0 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 7
   }
  },
  "compases": [
@@ -1283,6 +1298,7 @@
    113,
    114
   ],
-  "filas_que_entran": 1345
+  "filas_que_entran": 1345,
+  "dobles_total": 14
  }
 }

@@ -6,14 +6,15 @@ leídos y corrige silencios largos), `herramientas/construir_dataset.py` (corrid
 de calidad, CSV). Separación de prueba: `separacion.md`.
 
 ```
-.venv\Scripts\python.exe herramientas/leer_tab_ug.py "<tabs oficiales/X.pdf>" mediciones/dataset/<clave>/referencia_lector.json > mediciones/dataset/<clave>/lectura.txt
-.venv\Scripts\python.exe herramientas/preparar_referencia.py mediciones/dataset/<clave>/referencia_lector.json mediciones/dataset/<clave>/lectura.txt mediciones/dataset/<clave>/referencia.json [--silencio COMPAS=N]
-.venv\Scripts\python.exe herramientas/construir_dataset.py corridas "projects/<carpeta>/stems/bass.mp3" mediciones/dataset/<clave>/corridas.json
-.venv\Scripts\python.exe herramientas/construir_dataset.py construir "projects/<carpeta>/stems/bass.mp3" mediciones/dataset/<clave>/corridas.json mediciones/dataset/<clave>/referencia.json <clave> mediciones/dataset/<clave>
+.venv\Scripts\python.exe herramientas/leer_tab_ug.py "<tabs oficiales/X.pdf>" datos/dataset/<clave>/referencia_lector.json > datos/dataset/<clave>/lectura.txt
+.venv\Scripts\python.exe herramientas/preparar_referencia.py datos/dataset/<clave>/referencia_lector.json datos/dataset/<clave>/lectura.txt datos/dataset/<clave>/referencia.json [--silencio COMPAS=N]
+.venv\Scripts\python.exe herramientas/construir_dataset.py corridas "projects/<carpeta>/stems/bass.mp3" datos/dataset/<clave>/corridas.json
+.venv\Scripts\python.exe herramientas/construir_dataset.py construir "projects/<carpeta>/stems/bass.mp3" datos/dataset/<clave>/corridas.json datos/dataset/<clave>/referencia.json <clave> datos/dataset/<clave> --agregados mediciones/dataset/<clave>
 ```
 
-Salida por canción: `corridas.json` (Basic Pitch a 1.0x, 0.8x y 0.5x por separado), `notas.csv` (una fila
-por nota), `calidad.json` (alineación y control por sección), `salida.txt` (resumen).
+Salida por canción: en `datos/dataset/<clave>/` (local, fuera del repo) `corridas.json` (Basic Pitch a
+1.0x, 0.8x y 0.5x por separado) y `notas.csv` (una fila por nota); en `mediciones/dataset/<clave>/`
+`calidad.json` (alineación y control por sección), `salida.txt` (resumen) y `lectura_por_compas.csv`.
 
 ## Canciones
 
@@ -61,6 +62,15 @@ veredicto: puede ser un fallo de la app.
 | The Strokes | 194 | 2 (189, 191; secciones que no entran) | 1 | 0 |
 | Metric | 121 | 0 | 0 | 0 |
 | Odisseo | 136 | 24 | 12 | 0 |
+| I Am the Highway | 112 | 0 | 0 | 0 |
+| Creep | 87 | 3 (ninguno en secciones que entran) | 1 | 0 |
+| Dark Necessities | 108 | 54 (24 en secciones que entran) | 4 | 4 (99-102: compases que el lector leyó mal) |
+| Hotel California | 120 | 19 (9 en secciones que entran) | 1 | 1 (96: compás que el lector leyó mal) |
+
+- Validación en las 4 canciones nuevas (2026-11-28, umbrales sin reajustar): en las 7, ninguna nota de un
+  compás dudoso entra con altura fiable. Los 5 compases dudosos de secciones con altura fiable son
+  compases mal leídos (`compas_fiable` 0): sus notas no entran. Las de compases dudosos que entran solo
+  con ritmo: Dark Necessities 260, Hotel 62, Odisseo 160.
 
 - Los dos criterios (sección con hasta un 15 % de otra nota y compás dudoso) coinciden: ningún compás
   dudoso cae en una sección cuya altura se usa.

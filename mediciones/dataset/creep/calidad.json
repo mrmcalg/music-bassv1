@@ -1,7 +1,7 @@
 {
  "cancion": "creep",
  "stem": "projects\\Radiohead - Creep (Remastered) (Audio) (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\dataset\\creep\\referencia.json",
+ "referencia": "datos\\dataset\\creep\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 91.65,
@@ -77,7 +77,8 @@
    "sobran_consenso": 77,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c009-016": {
    "ataques_tab": 39,
@@ -114,7 +115,8 @@
    "sobran_consenso": 56,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c017-024": {
    "ataques_tab": 39,
@@ -151,7 +153,8 @@
    "sobran_consenso": 76,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c025-032": {
    "ataques_tab": 39,
@@ -187,7 +190,8 @@
    "sobran_consenso": 80,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c033-040": {
    "ataques_tab": 36,
@@ -224,7 +228,8 @@
    "sobran_consenso": 72,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c041-048": {
    "ataques_tab": 39,
@@ -263,7 +268,8 @@
    "motivos": [
     "alineacion no_fiable"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c049-056": {
    "ataques_tab": 39,
@@ -303,7 +309,8 @@
     "alineacion no_fiable",
     "emparejadas 56.4 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c057-064": {
    "ataques_tab": 48,
@@ -343,7 +350,8 @@
     "alineacion no_fiable",
     "emparejadas 27.1 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c065-072": {
    "ataques_tab": 40,
@@ -383,7 +391,8 @@
     "alineacion no_fiable",
     "emparejadas 42.5 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c073-080": {
    "ataques_tab": 11,
@@ -424,7 +433,8 @@
     "stem mudo 72.7 % > 5.0",
     "emparejadas 0.0 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c081-088": {
    "ataques_tab": 14,
@@ -465,7 +475,8 @@
     "stem mudo 100.0 % > 5.0",
     "emparejadas 0.0 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c089-096": {
    "ataques_tab": 4,
@@ -498,7 +509,8 @@
     "stem mudo 100.0 % > 5.0",
     "emparejadas 0.0 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   }
  },
  "compases": [
@@ -836,6 +848,7 @@
   "compases_no_fiables": [
    67
   ],
-  "filas_que_entran": 888
+  "filas_que_entran": 888,
+  "dobles_total": 0
  }
 }

@@ -18,9 +18,10 @@ medir:    1. reproduce la tab guardada en project.json a partir de las notas cru
              marcas_audacity.txt.
           Los resultado.json extra se clasifican por altura contra el mapa de cuerdas por compas.
 
-La tab de referencia de "The Adults Are Talking" (tab oficial publicada) esta escrita a mano
-abajo: compases, cuerda y traste. La cuerda de cada compas se leyo por la posicion de los
-numeros en las lineas del pentagrama de la tab (analisis de pixeles del PDF).
+La tab de referencia de "The Adults Are Talking" (tab oficial publicada) esta escrita a mano en
+datos/otras_notas_The Strokes/tab_a_mano.json (dato local, no va al repo): compases, cuerda y traste.
+La cuerda de cada compas se leyo por la posicion de los numeros en las lineas del pentagrama de la
+tab (analisis de pixeles del PDF).
 """
 import json
 import sys
@@ -33,33 +34,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pipeline  # noqa: E402
 
 # ---------------------------------------------------------------- tab de referencia
+# La transcripcion a mano de la tab oficial es dato local (datos/, fuera del repo): se carga al importar.
+TAB_A_MANO = Path(__file__).resolve().parent.parent / "datos" / "otras_notas_The Strokes" / "tab_a_mano.json"
+if not TAB_A_MANO.exists():
+    raise FileNotFoundError(f"falta {TAB_A_MANO}: la transcripcion a mano de la tab oficial de The Adults Are "
+                            "Talking es un dato local en datos/ y no esta en el repo")
+_TAB = json.loads(TAB_A_MANO.read_text(encoding="utf-8"))
 # Midi por cuerda al aire (E1 A1 D2 G2), como pipeline.OPEN_MIDI.
 E, A, D, G = pipeline.OPEN_MIDI
+_ABIERTA = dict(zip("EADG", pipeline.OPEN_MIDI))
 # Fragmentos con corcheas seguidas (8 por compas), una sola altura por compas.
 # compas -> midi. Cuerda A: traste 8 = F2 (41), traste 5 = D2 (38).
 _F2, _D2 = A + 8, A + 5
-_V = {0: _F2, 1: _F2, 2: _D2, 3: _D2}          # patron de 4 compases: 8 8 5 5
+_V = {i: _ABIERTA[_TAB["patron_cuerda"]] + t for i, t in enumerate(_TAB["patron_trastes"])}  # patron de 4 compases
 
 
 def _fragmento(desde, hasta):
     return {b: _V[(b - desde) % 4] for b in range(desde, hasta + 1)}
 
 
-REF_FRAGMENTOS = {
-    "verso 1 (c. 17-28)": _fragmento(17, 28),
-    "puente 1 (c. 73-88)": _fragmento(73, 88),
-    "verso 2 (c. 93-104)": _fragmento(93, 104),
-}
+REF_FRAGMENTOS = {k: _fragmento(*v) for k, v in _TAB["fragmentos"].items()}
 COMPAS_ANCLA = 17          # el ajuste da el instante del compas 17
 CORCHEAS = 8               # corcheas por compas
 # Mapa de cuerdas por compas (lectura de pixeles del PDF) y alturas de la tab en cada tramo.
-SECCIONES = [  # (desde, hasta, cuerda, alturas que aparecen en la tab)
-    (3, 15, "D", {D + 3, D + 5, D + 8, D + 10}),
-    (17, 56, "A", {A + 5, A + 7, A + 8}),
-    (57, 72, "D", {D + 3, D + 5, D + 8, D + 10}),
-    (73, 112, "A", {A + 5, A + 7, A + 8}),
-    (113, 168, "D", {D + 3, D + 5, D + 7, D + 8, D + 10}),
-]
+SECCIONES = [(s["desde"], s["hasta"], s["cuerda"], {_ABIERTA[s["cuerda"]] + t for t in s["trastes"]})
+             for s in _TAB["secciones"]]  # (desde, hasta, cuerda, alturas que aparecen en la tab)
 TOL = 0.07                 # s, igual que _onset_f1 de selfimprove
 SOLAPE_ANTES = 0.03        # la otra nota empezo al menos 30 ms antes...
 SOLAPE_DESPUES = 0.05      # ...y sigue sonando al menos 50 ms despues del inicio

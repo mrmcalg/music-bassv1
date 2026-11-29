@@ -1,5 +1,5 @@
 hotel: histograma 73.65 bpm (votos 258; segundo pico 74.35 bpm, 150); recta 73.638 bpm, compas 1 en 23.114 s (168 parejas)
-totales: {'grupos': 2160, 'grupos_consenso': 1307, 'ataques_tab': 921, 'coincide': 422, 'octava': 146, 'muerta': 0, 'otra_nota': 154, 'sobra': 1438, 'faltante': 199, 'compases_no_fiables': [2, 33, 35, 36, 47, 60, 63, 74, 93, 94, 96, 105, 120], 'filas_que_entran': 1628}
+totales: {'grupos': 2160, 'grupos_consenso': 1307, 'ataques_tab': 921, 'coincide': 422, 'octava': 146, 'muerta': 0, 'otra_nota': 154, 'sobra': 1438, 'faltante': 199, 'compases_no_fiables': [2, 33, 35, 36, 47, 60, 63, 74, 93, 94, 96, 105, 120], 'filas_que_entran': 1628, 'dobles_total': 31}
 deriva histograma: {'ms_por_minuto': 11.13, 'secciones': 12, 'primera_ms': -51.6, 'ultima_ms': 24.2, 'rango_ms': 99.1}
 deriva recta: {'ms_por_minuto': 3.86, 'secciones': 12, 'primera_ms': -41.0, 'ultima_ms': 2.9, 'rango_ms': 74.5}
 deriva final: {'ms_por_minuto': -1.53, 'secciones': 13, 'primera_ms': 1.1, 'ultima_ms': -4.5, 'rango_ms': 27.2}

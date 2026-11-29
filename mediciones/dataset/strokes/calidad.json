@@ -1,7 +1,7 @@
 {
  "cancion": "strokes",
  "stem": "projects\\The Strokes - The Adults Are Talking (Official Audio) (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\otras_notas_The Strokes\\referencia.json",
+ "referencia": "datos\\otras_notas_The Strokes\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 165.05,

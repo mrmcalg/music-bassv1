@@ -1,7 +1,0 @@
-compases 82, eventos 507, ataques 200 (X 0), posiciones con dobles cuerdas 4, slides 0, avisos 5
-  compases por largo (corcheas): {'6': 82}
-  aviso: c.1: silencio de varios compases (barra gruesa); el numero de encima no se lee y cuenta como 1 compas: los siguientes quedan corridos
-  aviso: c.6: suma 7 corcheas en vez de 6 (5 tiempos)
-  aviso: c.66: suma 7 corcheas en vez de 6 (5 tiempos)
-  aviso: c.68: suma 7 corcheas en vez de 6 (5 tiempos)
-  aviso: c.76: suma 7 corcheas en vez de 6 (5 tiempos)

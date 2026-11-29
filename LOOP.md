@@ -32,7 +32,7 @@ Haz el cambio mínimo en `pipeline.py`. Nada de umbrales elegidos mirando los da
 ## 5. Medir
 
 1. Tests: `.venv/Scripts/python.exe -m pytest tests -q`. Deben pasar.
-2. Evaluación a ciegas: el comando de `CLAUDE.md`, con salida `mediciones/bucle/<NNN>.json`
+2. Evaluación a ciegas: el comando de `CLAUDE.md`, con salida `datos/bucle/<NNN>.json` (lleva notas: no va al repo)
    (número de iteración). Siempre de cero: no reutilices resultados de iteraciones anteriores.
 
 ## 6. Decidir y registrar

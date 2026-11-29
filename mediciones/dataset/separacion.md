@@ -67,7 +67,7 @@ Hotel California.
 | prueba 2 | `Coldplay - Yellow (Bajo)` | `009e600569d1a560f39a695b2ee1bd34b49114f50ab7c072f843056c4845e2e7` | `OFFICIAL YELLOW CHORDS & TABS by Coldplay @ Ultimate-Guitar.Com.pdf` | `7602a641eb0a3e5e5182bc9e491e4a5767c85ba73fdbcc44e4ad2d230e49fada` | 100 % |
 | prueba 3 | `Red Hot Chili Peppers - Scar Tissue (Highest Quality) (Bajo)` | `540a3de6a2d58f3597540a77a589bfb3234d9ac3aaf32ef884ebe29ff7128ae2` | `SCAR TISSUE TAB by Red Hot Chili Peppers @ Ultimate-Guitar.Com.pdf` | `d605bd5686694a5e2f75228c0d015556a0e31c6444a693cbcc92774a4cc1838a` | 75.6 % (justo encima del corte) |
 
-Sus lecturas están en `mediciones/dataset/prueba/`. No se alinean ni se construye su conjunto hasta la
+Sus lecturas están en `datos/dataset/prueba/` (local, fuera del repo). No se alinean ni se construye su conjunto hasta la
 evaluación final.
 
 Aviso de contaminación (leve): antes del sorteo definitivo, compases de Scar Tissue se usaron para
@@ -76,11 +76,11 @@ con barra). Eso toca el instrumento que lee la tab, no el modelo ni los umbrales
 resultado de la app sobre Scar Tissue se ha mirado.
 
 Entrenamiento: The Strokes, Metric, Odisseo + I Am the Highway, Creep, Dark Necessities, Hotel California.
-Fuera: Sparks, Give It Away, Master of Puppets (`mediciones/dataset/fuera/`).
+Fuera: Sparks, Give It Away, Master of Puppets (`datos/dataset/fuera/`).
 
 ## Nota (2026-11-25, compases)
 
 El lector ya lee Sparks (6/8, 95 % de compases fiables) y Master of Puppets (2/4, 11/16, 4/4; 69 %). Siguen
 fuera de la prueba (ya está fijada) y por ahora también del entrenamiento: no alinean. Sparks tiene notas
 un semitono arriba (afinación de la grabación) y en Master of Puppets la app oye armónicos. Su lectura y
-corridas están en `mediciones/dataset/fuera/`.
+corridas están en `datos/dataset/fuera/`.

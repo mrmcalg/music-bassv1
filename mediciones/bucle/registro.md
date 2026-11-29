@@ -727,6 +727,29 @@ numpy 1.26.4. Cifras sin cProfile (cProfile encarece el Python puro); medias de 
 - Pendiente: las otras 4 canciones de entrenamiento (Highway, Creep, Dark Necessities, Hotel), mirar
   en el PDF los compases dudosos de Odisseo.
 
+## Datos fuera del repositorio y las 4 canciones de entrenamiento (2026-11-28)
+
+- 125 archivos con notas (de la tab oficial o de la app sobre audio comercial) pasan de `mediciones/` a
+  `datos/` (gitignored, misma estructura): referencias, `lectura.txt`, `notas.csv`, `corridas.json`,
+  `crudas.json`, salidas de `evaluar_a_ciegas.py` (`compases/`, `bucle/*.json`, `ciegas/`: llevan
+  `faltan_lista` y la tab de la app), etiquetas a mano de Odisseo (`lectura_pdf/`), `corregir_referencia.py`
+  de Metric y `regla_La Pesca (Bajo)/`. La transcripción a mano de The Strokes que estaba en
+  `medir_otras_notas.py` y `medir_estribillos.py` pasa a `datos/otras_notas_The Strokes/tab_a_mano.json`
+  (mismos valores: comparado el repr antes y después). Comprobado: sha256 de cada archivo movido; The
+  Strokes reconstruida con la disposición nueva sale igual byte a byte. Siguen en el historial de git.
+- Las 4 canciones con `seccion_dobles` y verificación por compás (umbrales sin reajustar):
+
+| | compases | dudosos | dudosos en secciones que entran | notas que entran (ritmo) | con altura fiable | sin secciones con dobles |
+|---|---|---|---|---|---|---|
+| I Am the Highway | 112 | 0 | 0 | 2965 | 2551 | 2965 |
+| Creep | 87 | 3 | 0 | 888 | 707 | 888 |
+| Dark Necessities | 108 | 54 | 24 | 1345 | 226 | 1128 |
+| Hotel California | 120 | 19 | 9 | 1628 | 1325 | 1158 |
+
+  - Los umbrales aguantan: ninguna nota de un compás dudoso entra con altura fiable. Las filas de todas las
+    columnas anteriores son idénticas a las del 2026-11-25.
+  - Dobles cuerdas: Dark Necessities 3 secciones, Hotel 4, Highway y Creep ninguna.
+
 # Estado al cierre de la sesión (2026-11-25, compases)
 
 - Hecho: pulso amplio, primer tiempo por cambios de nota (con paridad de batería), sin pruebas de

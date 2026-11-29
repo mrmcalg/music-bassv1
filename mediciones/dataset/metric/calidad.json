@@ -1,7 +1,7 @@
 {
  "cancion": "metric",
  "stem": "projects\\Metric - Black Sheep (bass tab) (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\Metric_Black Sheep\\referencia.json",
+ "referencia": "datos\\Metric_Black Sheep\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 124.0,

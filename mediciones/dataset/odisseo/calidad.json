@@ -1,7 +1,7 @@
 {
  "cancion": "odisseo",
  "stem": "projects\\Odisseo NO (video con letra) (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\validacion_Odisseo\\referencia.json",
+ "referencia": "datos\\validacion_Odisseo\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 160.0,

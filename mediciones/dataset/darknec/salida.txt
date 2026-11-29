@@ -1,5 +1,5 @@
 darknec: histograma 92.00 bpm (votos 475; segundo pico 91.45 bpm, 274); recta 91.999 bpm, compas 1 en 8.261 s (392 parejas)
-totales: {'grupos': 2962, 'grupos_consenso': 1763, 'ataques_tab': 1327, 'coincide': 462, 'octava': 20, 'muerta': 200, 'otra_nota': 369, 'sobra': 1911, 'faltante': 276, 'compases_no_fiables': [43, 65, 71, 88, 93, 95, 96, 97, 98, 99, 100, 101, 102, 104, 111, 112, 113, 114], 'filas_que_entran': 1345}
+totales: {'grupos': 2962, 'grupos_consenso': 1763, 'ataques_tab': 1327, 'coincide': 462, 'octava': 20, 'muerta': 200, 'otra_nota': 369, 'sobra': 1911, 'faltante': 276, 'compases_no_fiables': [43, 65, 71, 88, 93, 95, 96, 97, 98, 99, 100, 101, 102, 104, 111, 112, 113, 114], 'filas_que_entran': 1345, 'dobles_total': 14}
 deriva histograma: {'ms_por_minuto': -2.13, 'secciones': 13, 'primera_ms': 12.9, 'ultima_ms': 13.3, 'rango_ms': 31.1}
 deriva recta: {'ms_por_minuto': -1.65, 'secciones': 13, 'primera_ms': -2.7, 'ultima_ms': 3.0, 'rango_ms': 34.5}
 deriva final: {'ms_por_minuto': 0.24, 'secciones': 13, 'primera_ms': -0.7, 'ultima_ms': 3.0, 'rango_ms': 26.3}

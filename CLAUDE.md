@@ -9,7 +9,7 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   - pytest no está en `requirements.txt`: `.venv/Scripts/python.exe -m pip install pytest`
 - Evaluar a ciegas contra la tab oficial de Odisseo (unos 3 min, solo mide, no cambia nada):
   ```
-  .venv/Scripts/python.exe herramientas/evaluar_a_ciegas.py "projects/Odisseo NO (video con letra) (Bajo)/stems/bass.mp3" mediciones/validacion_Odisseo/referencia.json <salida.json> --excluir Odisseo
+  .venv/Scripts/python.exe herramientas/evaluar_a_ciegas.py "projects/Odisseo NO (video con letra) (Bajo)/stems/bass.mp3" datos/validacion_Odisseo/referencia.json <salida.json> --excluir Odisseo
   ```
   Corre la app de cero sobre el stem de n8n, como con una canción nueva. `--bateria <drums.mp3>` le da
   además el stem de batería, como el flujo n8n (tempo por tramos con sus golpes). La referencia solo se usa
@@ -27,26 +27,26 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
     caen donde el stem calla (< -20 dB); no son fallos de la app. `faltan` las sigue incluyendo.
   - The Strokes (segunda canción): el mismo comando con
     `"projects/The Strokes - The Adults Are Talking (Official Audio) (Bajo)/stems/bass.mp3"`,
-    `"mediciones/otras_notas_The Strokes/referencia.json"` y `--excluir Strokes`.
+    `"datos/otras_notas_The Strokes/referencia.json"` y `--excluir Strokes`.
   - Metric - Black Sheep (tercera canción, muchas notas seguidas de silencio de corchea): el mismo
     comando con `"projects/Metric - Black Sheep (bass tab) (Bajo)/stems/bass.mp3"`,
-    `"mediciones/Metric_Black Sheep/referencia.json"` y `--excluir Metric`. Su referencia lleva
-    correcciones a mano sobre la lectura del PDF (`mediciones/Metric_Black Sheep/corregir_referencia.py`).
+    `"datos/Metric_Black Sheep/referencia.json"` y `--excluir Metric`. Su referencia lleva
+    correcciones a mano sobre la lectura del PDF (`datos/Metric_Black Sheep/corregir_referencia.py`).
   - Con tres canciones: una regla nueva se elige con dos y se valida en la tercera sin reajustarla.
 - Leer una tab oficial de Ultimate Guitar (PDF) a `referencia.json` (unos 10 s, sin nada a mano):
   `.venv/Scripts/python.exe herramientas/leer_tab_ug.py <tab.pdf> <salida.json>`. Lo que no sabe leer
   sale en "avisos". Usa el banco de plantillas `herramientas/ug_plantillas.npz`. Reemplaza a
-  `mediciones/validacion_Odisseo/lectura_pdf/` (etiquetas y compases a mano, solo para Odisseo).
+  `datos/validacion_Odisseo/lectura_pdf/` (etiquetas y compases a mano, solo para Odisseo).
 - Conjunto de datos (notas de la app etiquetadas con la tab oficial; solo mide): leer la tab con
   `leer_tab_ug.py` guardando lo que imprime (`lectura.txt`), `herramientas/preparar_referencia.py`
   (marca compases mal leídos; `--silencio COMPAS=N` para silencios largos a mitad de canción, N leído en
   el PDF), y `herramientas/construir_dataset.py` `corridas` (Basic Pitch 1.0x/0.8x/0.5x, unos 2 min) y
   `construir` (unos 50 s). Comandos, columnas y umbrales en `mediciones/dataset/informe.md`.
   Las tabs nuevas están en `tabs oficiales/` (gitignored). Las canciones de prueba final están en
-  `mediciones/dataset/separacion.md` (y su lectura en `mediciones/dataset/prueba/`): nunca alinearlas,
+  `mediciones/dataset/separacion.md` (y su lectura en `datos/dataset/prueba/`): nunca alinearlas,
   entrenar ni ajustar umbrales con ellas hasta la evaluación final.
 - Verificar la lectura de una tab compás a compás contra el audio (solo mide, unos segundos):
-  `.venv/Scripts/python.exe herramientas/verificar_lectura.py mediciones/dataset/<clave>` (lee `notas.csv`,
+  `.venv/Scripts/python.exe herramientas/verificar_lectura.py datos/dataset/<clave> --salida mediciones/dataset/<clave>` (lee `notas.csv`,
   escribe `lectura_por_compas.csv`). Nunca sobre las canciones de prueba final antes de la evaluación.
 - Barras de compás de la app frente a la tab alineada (solo mide):
   `.venv/Scripts/python.exe herramientas/medir_compases.py <project.json o salida de evaluar_a_ciegas> mediciones/dataset/<clave>/calidad.json`.
@@ -77,6 +77,10 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - Umbrales nuevos se fijan en una canción y se validan en otra sin volver a ajustarlos. No ajustar un
   umbral mirando los datos de Odisseo y validarlo en Odisseo.
 - `projects/`, `*.wav` y `learned_params.json` son datos locales (gitignored). No editarlos.
+- `datos/` (gitignored, 2026-11-28): todo lo que lleva notas de una tab comercial o de la app sobre audio
+  comercial (referencias, `lectura.txt`, `notas.csv`, `corridas.json`, salidas de `evaluar_a_ciegas.py`,
+  etiquetas a mano). Misma estructura que `mediciones/`. En el repo solo código e informes agregados
+  (`calidad.json`, `lectura_por_compas.csv`, `salida.txt`, `.md`). Salidas nuevas con notas, a `datos/`.
 - Las herramientas de `herramientas/` solo miden. Los cambios de comportamiento van en `pipeline.py`.
 - Formato de las tabs (PDF y texto): copiar a Ultimate Guitar, no inventar notación. El PDF lleva el
   ritmo como las tabs oficiales (Guitar Pro); el texto, solo cifras, como las tabs de texto de UG.

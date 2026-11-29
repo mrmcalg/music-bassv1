@@ -1,7 +1,7 @@
 {
  "cancion": "hotel",
  "stem": "projects\\Eagles - Hotel California (Official Audio) (Bajo)\\stems\\bass.mp3",
- "referencia": "mediciones\\dataset\\hotel\\referencia.json",
+ "referencia": "datos\\dataset\\hotel\\referencia.json",
  "alineacion_global": {
   "histograma": {
    "bpm": 73.65,
@@ -71,7 +71,8 @@
    "motivos": [
     "alineacion pocas_notas"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c009-016": {
    "ataques_tab": 8,
@@ -108,7 +109,8 @@
    "sobran_consenso": 105,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c017-024": {
    "ataques_tab": 65,
@@ -144,7 +146,8 @@
    "sobran_consenso": 57,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c025-032": {
    "ataques_tab": 70,
@@ -181,7 +184,8 @@
    "sobran_consenso": 66,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c033-040": {
    "ataques_tab": 37,
@@ -221,7 +225,8 @@
     "alineacion no_fiable",
     "emparejadas 64.9 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 2
   },
   "c041-048": {
    "ataques_tab": 62,
@@ -258,7 +263,8 @@
    "sobran_consenso": 47,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c049-056": {
    "ataques_tab": 70,
@@ -299,7 +305,8 @@
     "stem mudo 5.7 % > 5.0",
     "emparejadas 57.1 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c057-064": {
    "ataques_tab": 47,
@@ -335,7 +342,8 @@
    "sobran_consenso": 41,
    "entra": true,
    "motivos": [],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 1
   },
   "c065-072": {
    "ataques_tab": 8,
@@ -372,7 +380,8 @@
    "sobran_consenso": 7,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c073-080": {
    "ataques_tab": 49,
@@ -409,7 +418,8 @@
    "sobran_consenso": 30,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c081-088": {
    "ataques_tab": 72,
@@ -446,7 +456,8 @@
    "sobran_consenso": 50,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c089-096": {
    "ataques_tab": 44,
@@ -483,7 +494,8 @@
    "sobran_consenso": 25,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 0
   },
   "c097-104": {
    "ataques_tab": 72,
@@ -522,7 +534,8 @@
    "motivos": [
     "stem mudo 6.9 % > 5.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   },
   "c105-112": {
    "ataques_tab": 112,
@@ -559,7 +572,8 @@
    "sobran_consenso": 27,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 14
   },
   "c113-120": {
    "ataques_tab": 82,
@@ -596,7 +610,8 @@
    "sobran_consenso": 47,
    "entra": true,
    "motivos": [],
-   "altura_fiable": true
+   "altura_fiable": true,
+   "dobles": 14
   },
   "c121-128": {
    "ataques_tab": 8,
@@ -637,7 +652,8 @@
     "stem mudo 100.0 % > 5.0",
     "emparejadas 0.0 % < 70.0"
    ],
-   "altura_fiable": false
+   "altura_fiable": false,
+   "dobles": 0
   }
  },
  "compases": [
@@ -1435,6 +1451,7 @@
    105,
    120
   ],
-  "filas_que_entran": 1628
+  "filas_que_entran": 1628,
+  "dobles_total": 31
  }
 }

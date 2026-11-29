@@ -1,7 +1,8 @@
 """Verificacion compas a compas de la lectura del PDF frente al audio (solo mide; lee un notas.csv ya hecho,
 no corre la app ni Basic Pitch).
 
-    .venv\\Scripts\\python.exe herramientas/verificar_lectura.py <carpeta con notas.csv> [--min-emparejadas 3] [--max-otra-pct 50]
+    .venv\\Scripts\\python.exe herramientas/verificar_lectura.py <carpeta con notas.csv> [--salida DIR] [--min-emparejadas 3] [--max-otra-pct 50]
+    .venv\\Scripts\\python.exe herramientas/verificar_lectura.py datos/dataset/<clave> --salida mediciones/dataset/<clave>
 
 Las tabs se leen del PDF (herramientas/leer_tab_ug.py). Una vez se confundio la cuerda D con la A (mismo
 traste en la cuerda contigua = 5 semitonos de diferencia). Esta herramienta marca los compases donde la
@@ -11,7 +12,7 @@ Por compas de la tab (filas con tab_compas: etiqueta coincide/octava/otra_nota/m
 etiquetas, `otra_pct` = 100 * otra_nota / emparejadas (emparejadas = coincide + octava + otra_nota),
 `otra_cuerda_contigua` (otra_nota con |midi - tab_midi| == 5) y `diferencia_tipica` (midi - tab_midi mas
 frecuente entre las otra_nota). `dudoso` = emparejadas >= --min-emparejadas y otra_pct >= --max-otra-pct.
-Escribe <carpeta>/lectura_por_compas.csv y un resumen.
+Escribe lectura_por_compas.csv (en <carpeta>, o en --salida DIR) y un resumen.
 
 Los valores por defecto (3 y 50 %) son una propuesta inicial: hay que comprobarlos con las canciones de
 desarrollo (The Strokes, Metric, Odisseo). Un compas "dudoso" tambien puede ser un error de la app, no de la
@@ -111,6 +112,7 @@ def resumen(nombre, filas, min_emp):
 def main():
     ap = argparse.ArgumentParser(description="Compases de la lectura del PDF que no concuerdan con el audio.")
     ap.add_argument("carpeta", type=Path)
+    ap.add_argument("--salida", type=Path, default=None, help="carpeta de lectura_por_compas.csv (por defecto, la de entrada)")
     ap.add_argument("--min-emparejadas", type=int, default=3)
     ap.add_argument("--max-otra-pct", type=float, default=50.0)
     a = ap.parse_args()
@@ -119,7 +121,9 @@ def main():
     if not filas:
         raise SystemExit("notas.csv vacio")
     res = por_compas(filas, a.min_emparejadas, a.max_otra_pct)
-    with (a.carpeta / "lectura_por_compas.csv").open("w", encoding="utf-8", newline="") as fh:
+    salida = a.salida or a.carpeta
+    salida.mkdir(parents=True, exist_ok=True)
+    with (salida / "lectura_por_compas.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNAS)
         w.writeheader()
         w.writerows(res)
