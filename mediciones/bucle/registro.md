@@ -11,6 +11,7 @@ con `--excluir Odisseo` (ver `CLAUDE.md`).
 | 003 | 2026-11-21 | medio tempo pierde notas | 921 | 461 | 115 | 220 | 100 | 108 | descartado |
 | 004 | 2026-11-21 | tempo recalculado en cada intento | 913 | 484 | 96 | 217 | 99 | 98 | conservado |
 | 005 | 2026-11-28 | sobran que la regla de votos deja pasar (filtro aprendido) | 843 | 464 | 75 | 207 | 150 | 82 | descartado |
+| 006 | 2026-11-28 | filtro aprendido, umbral por exhaustividad y amplitud relativa | 899 | 483 | 93 | 207 | 113 | 100 | descartado |
 
 ## Línea base (000)
 
@@ -767,6 +768,35 @@ Fijado ANTES de medir (no se cambia después). Si falla, el filtro aprendido se 
      sobre todos los grupos de cada llamada al consenso, antes de filtrar.
 - Además se informa, por canción, la exhaustividad y los sobrantes que deja pasar cada método (es la
   pregunta de la hipótesis), sin que cambie la regla de victoria.
+
+Resultado (medido después; el criterio no se tocó):
+
+- Pasos 2-4 (`entrenar_filtro.py evaluar --umbral exhaustividad --amplitud relativa`,
+  `mediciones/filtro/006_evaluacion.json`; idéntico en 2 corridas; las medianas por canción coinciden con
+  un cálculo aparte):
+
+| vista | regla: P / R / F1 total | logística | árbol | gana en (log / árbol) | sobrantes que pasan (regla / log / árbol) |
+|---|---|---|---|---|---|
+| A, ritmo (7) | 0.484 / 0.894 / 0.628 | 0.488 / 0.898 / 0.633 | 0.526 / 0.883 / 0.660 | 3 de 7 / 7 de 7 | 3748 / 3706 / 3131 |
+| B, altura (6) | 0.435 / 0.912 / 0.589 | 0.449 / 0.920 / 0.604 | 0.409 / 0.915 / 0.565 | 3 de 6 / 3 de 6 | 2739 / 2603 / 3055 |
+
+  - Con la misma exhaustividad, el árbol deja pasar 617 sobrantes menos (-16 %) en la vista A; la
+    logística, 42. En la vista B no gana ninguno. Va al paso 5 el árbol.
+- Paso 5 (árbol, vista A, copia `../bass-tab-006`; mismas condiciones que 005; control sin filtro igual
+  que el código actual; umbrales de los 3 modelos iguales a los de sus pliegues; paridad de rasgos 0.0):
+
+| | coinciden | faltan | sobran | faltan + sobran | grupos aceptados |
+|---|---|---|---|---|---|
+| Odisseo antes / después | 484 / 483 | 99 / 113 | 99 / 100 | 198 / 213 | 1477 / 1344 |
+| The Strokes antes / después | 902 / 873 | 163 / 192 | 221 / 164 | 384 / 356 | 1509 / 1326 |
+| Metric antes / después | 399 / 457 | 139 / 111 | 168 / 208 | 307 / 319 | 1373 / 1266 |
+
+  - Regresión en las 3 (Odisseo y The Strokes bajan `coinciden`; Odisseo y Metric suben `faltan +
+    sobran`). Descartado. Con 005, dos intentos fallidos: el filtro aprendido se abandona.
+  - Aprendido: la ganancia por grupo (-16 % de sobrantes con la misma exhaustividad) no llega a la tab
+    final. Después del consenso, la auditoría, las voces y la rejilla vuelven a filtrar, y la auto-mejora
+    elige otros parámetros con otras notas de partida. Medido sobre grupos, el problema no es el que la
+    app tiene al final. En Metric sube `coinciden` (+58) pero también `sobran` (+40).
 
 ## Determinismo de `prior_params` (2026-11-28)
 

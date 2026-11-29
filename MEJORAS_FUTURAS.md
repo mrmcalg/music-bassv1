@@ -111,6 +111,10 @@ anterior, ~0.12-0.17 s después): misma familia que las notas partidas. Ver "Not
 
 ## Evaluación
 
+- Filtro de notas aprendido con las tabs: abandonado tras dos intentos (005 y 006 en
+  `mediciones/bucle/registro.md`). Gana a la regla de votos sobre los grupos del consenso, pero de punta
+  a punta empeora la tab. No repetirlo sin medir sobre la tab final en vez de sobre los grupos.
+
 - La mezcla completa no es determinista: el Demucs de la app (`htdemucs`) aplica un desplazamiento al
   azar y la misma configuración da tabs distintas. Fijar la semilla permitiría evaluar también el camino
   de la mezcla (`--mezcla`). Además el flujo n8n separa con `htdemucs_ft` (M02) y la app con `htdemucs`.

@@ -1,0 +1,274 @@
+diff --git a/herramientas/entrenar_filtro.py b/herramientas/entrenar_filtro.py
+index 72add81..8834984 100644
+--- a/herramientas/entrenar_filtro.py
++++ b/herramientas/entrenar_filtro.py
+@@ -18,10 +18,10 @@ evaluar: lee datos/dataset/<clave>/notas.csv de las 7 canciones de entrenamiento
+          --amplitud relativa: amp_* / mediana de esa amplitud en todas las filas detectada de la cancion.
+          Imprime tablas markdown y escribe un JSON solo con agregados (sin notas ni datos de tab).
+ 
+-Plan (no implementado):
+-entrenar:  paso 5 del protocolo. Sigue exactamente el procedimiento de `evaluar` (mismos rasgos, modelo y
+-           umbral) con todas las canciones de entrenamiento (o las 6 sin la evaluada para el paso 5), y
+-           guarda los pesos junto a un archivo con canciones, commit, fecha y cifras de `evaluar`.
++    entrenar --modelo arbol|logistica --umbral f1|exhaustividad --amplitud absoluta|relativa --sin CLAVE [...]
++        --datos DIR --salida JSON
++entrenar:  paso 5 del protocolo. Mismas funciones que `evaluar` (vistas, medianas, hacer_modelo, elegir_umbral):
++           con --sin X da el modelo del pliegue externo de X. Escribe los pesos (vista A) con procedencia.
+ """
+ import argparse
+ import csv
+@@ -41,6 +41,7 @@ from sklearn.preprocessing import StandardScaler
+ from sklearn.tree import DecisionTreeClassifier
+ 
+ RAIZ = Path(__file__).resolve().parent.parent
++DATOS = RAIZ / "datos"   # carpeta con dataset/<clave>/notas.csv; --datos la cambia
+ # Canciones de entrenamiento (la separacion esta en mediciones/dataset/separacion.md).
+ ENTRENAMIENTO = ["creep", "darknec", "highway", "hotel", "metric", "odisseo", "strokes"]
+ # Prueba final: nunca se cargan.
+@@ -83,7 +84,7 @@ def medianas_amplitud(filas):
+ 
+ def cargar(clave):
+     assert clave in ENTRENAMIENTO and clave not in PROHIBIDAS, clave
+-    ruta = RAIZ / "datos" / "dataset" / clave / "notas.csv"
++    ruta = DATOS / "dataset" / clave / "notas.csv"
+     assert "prueba" not in ruta.parts and "fuera" not in ruta.parts[-3:-1]
+     with open(ruta, newline="", encoding="utf-8") as f:
+         filas = list(csv.DictReader(f))
+@@ -370,16 +371,73 @@ def evaluar(salida, umbral="f1", amplitud="absoluta"):
+     print(f"Tiempo: {time.time() - t0:.1f} s")
+ 
+ 
++def entrenar(modelo, umbral, amplitud, sin, salida):
++    """Vista A, mismo procedimiento que el pliegue externo de `evaluar` (vistas, medianas, hacer_modelo,
++    elegir_umbral con modo): entrena con las canciones de entrenamiento menos --sin y escribe los pesos."""
++    comprobar_rasgos()
++    for c in sin:
++        assert c in ENTRENAMIENTO, f"--sin {c}: no es de entrenamiento"
++    canciones = [c for c in sorted(ENTRENAMIENTO) if c not in sin]
++    assert canciones and not set(canciones) & set(PROHIBIDAS)
++    datos, shas = {}, {}
++    for c in canciones:
++        filas, shas[c] = cargar(c)
++        med = medianas_amplitud(filas)
++        if amplitud == "relativa":
++            assert all(m is not None and m > 0 for m in med.values()), (c, med)
++        v = vistas(c, filas, med if amplitud == "relativa" else None)["A"]
++        datos[c] = (v["X"], v["y"])
++    Xt = np.vstack([datos[k][0] for k in canciones])
++    yt = np.concatenate([datos[k][1] for k in canciones])
++    t = elegir_umbral(modelo, datos, umbral)
++    m = hacer_modelo(modelo).fit(Xt, yt)
++    out = {"modelo": "arbol" if modelo == "arbol" else "logistica", "amplitud": amplitud, "umbral_modo": umbral,
++           "features": RASGOS, "threshold": t, "vista": "A"}
++    if modelo == "arbol":
++        tr = m.tree_
++        val = tr.value[:, 0, :]
++        out["arbol"] = {"children_left": tr.children_left.tolist(), "children_right": tr.children_right.tolist(),
++                        "feature": tr.feature.tolist(), "threshold": tr.threshold.tolist(),
++                        "value": (val[:, 1] / val.sum(axis=1)).tolist()}   # prob. clase 1 por nodo
++        out["descripcion_modelo"] = "DecisionTreeClassifier(max_depth=4, min_samples_leaf=50, random_state=0)"
++    else:
++        sc, lr = m.named_steps["sc"], m.named_steps["lr"]
++        out.update(mean=sc.mean_.tolist(), scale=sc.scale_.tolist(), coef=lr.coef_[0].tolist(),
++                   intercept=float(lr.intercept_[0]))
++        out["descripcion_modelo"] = "logistica(StandardScaler, C=1, max_iter=1000)"
++    out.update(canciones=canciones, sin=sorted(sin), filas=int(len(yt)), positivos=int(yt.sum()),
++               procedencia={"fecha": date.today().isoformat(), "commit": commit(), "sklearn": sklearn.__version__,
++                            "sha256_notas_csv": shas})
++    ruta = Path(salida)
++    ruta.parent.mkdir(parents=True, exist_ok=True)
++    ruta.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++    print(f"pesos: {ruta} | {modelo} {umbral} {amplitud} | canciones {canciones} | umbral {t:.6f} | "
++          f"filas {len(yt)} pos {int(yt.sum())}")
++
++
+ def main():
++    global DATOS
+     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+     sub = ap.add_subparsers(dest="cmd", required=True)
+     e = sub.add_parser("evaluar")
+     e.add_argument("--salida", default="mediciones/filtro/005_evaluacion.json")
+     e.add_argument("--umbral", choices=["f1", "exhaustividad"], default="f1")
+     e.add_argument("--amplitud", choices=["absoluta", "relativa"], default="absoluta")
++    e.add_argument("--datos", default=None, help="carpeta con dataset/<clave>/notas.csv (por defecto datos/)")
++    t = sub.add_parser("entrenar")
++    t.add_argument("--modelo", choices=["arbol", "logistica"], required=True)
++    t.add_argument("--umbral", choices=["f1", "exhaustividad"], default="f1")
++    t.add_argument("--amplitud", choices=["absoluta", "relativa"], default="absoluta")
++    t.add_argument("--sin", action="append", default=[], metavar="CLAVE")
++    t.add_argument("--datos", default=None)
++    t.add_argument("--salida", required=True)
+     a = ap.parse_args()
++    if a.datos:
++        DATOS = Path(a.datos).resolve()
+     if a.cmd == "evaluar":
+         evaluar(a.salida, a.umbral, a.amplitud)
++    else:
++        entrenar(a.modelo, a.umbral, a.amplitud, a.sin, a.salida)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/pipeline.py b/pipeline.py
+index 398edd1..4d82517 100644
+--- a/pipeline.py
++++ b/pipeline.py
+@@ -5,6 +5,7 @@ descargan o se leen de disco; el audio nunca se envía a ningún servicio.
+ """
+ import io
+ import logging
++import os
+ import shutil
+ import subprocess
+ import sys
+@@ -96,6 +97,116 @@ CONSENSUS_SPEEDS = (1.0, 0.8, 0.5)   # 1.0 = audio original; <1 = mas lento, mis
+ CONSENSUS_TOL = 0.08                 # s: dos notas son "la misma" si el ataque difiere menos que esto
+ CONSENSUS_MIN_VOTES = 2              # corridas que deben coincidir en altura y ataque
+ 
++# Experimento 005 (copia): filtro aprendido que sustituye a la regla de votos. Solo si BASSTAB_FILTRO
++# apunta a un JSON de pesos (entrenar_filtro.py entrenar). Sin la variable, nada cambia.
++FILTRO = None
++_AUDIO = None            # (y, sr) del bajo; lo fija _detect_consensus / transcribe
++_AUDIO_NIVEL = {}        # id(y) -> (rms, ref p95), una vez por audio
++
++
++def _cargar_filtro(ruta):
++    """Pesos de entrenar_filtro.py entrenar. "modelo": "arbol" (arreglos del arbol) o "logistica"
++    (tambien el formato de 005, sin la clave). "amplitud": "relativa" | "absoluta"."""
++    import json
++    d = json.loads(Path(ruta).read_text(encoding="utf-8"))
++    modelo = "arbol" if str(d.get("modelo", "logistica")).startswith("arbol") else "logistica"
++    f = {"modelo": modelo, "amplitud": d.get("amplitud", "absoluta"), "features": list(d["features"]),
++         "threshold": float(d["threshold"])}
++    if modelo == "arbol":
++        t = d["arbol"]
++        f["arbol"] = {"izq": np.asarray(t["children_left"], dtype=int), "der": np.asarray(t["children_right"], dtype=int),
++                      "rasgo": np.asarray(t["feature"], dtype=int), "umbral": np.asarray(t["threshold"], dtype=float),
++                      "prob": np.asarray(t["value"], dtype=float)}
++    else:
++        f.update(mean=np.asarray(d["mean"], dtype=float), scale=np.asarray(d["scale"], dtype=float),
++                 coef=np.asarray(d["coef"], dtype=float), intercept=float(d["intercept"]))
++    return f
++
++
++if os.environ.get("BASSTAB_FILTRO"):
++    FILTRO = _cargar_filtro(os.environ["BASSTAB_FILTRO"])
++
++
++def _nivel_db(y, sr, t, vent=0.15, hop=512):
++    """Igual que construir_dataset.nivel_db: RMS maximo en los vent s tras t, en dB sobre el p95 del stem."""
++    k = id(y)
++    if k not in _AUDIO_NIVEL:
++        n = len(y) // hop
++        rms = np.sqrt(np.mean(np.asarray(y[:n * hop], dtype=np.float64).reshape(n, hop) ** 2, axis=1))
++        _AUDIO_NIVEL.clear()
++        _AUDIO_NIVEL[k] = (rms, np.percentile(rms, 95) + 1e-12)
++    rms, ref = _AUDIO_NIVEL[k]
++    a = max(0, int(t * sr / hop))
++    b = min(len(rms), int((t + vent) * sr / hop) + 1)
++    nivel = rms[a:b].max() if b > a else 0.0
++    return float(20 * np.log10(nivel / ref + 1e-12))
++
++
++_AMPS = ("amp_media", "amp_max", "amp_x10", "amp_x08", "amp_x05")
++_CACHE_RASGOS = {}       # (id(y), inicio) -> (ataque, nivel_db): caros y no dependen del grupo
++
++
++def _rasgos_grupo(c, y, sr):
++    """Rasgos de un grupo del consenso, como construir_dataset.cmd_construir (mismos redondeos del CSV).
++    c: lista de (inicio, fin, midi, amp, corrida). Amplitudes absolutas; ausente = 0."""
++    mi = {x[4]: x for x in c}
++    starts = sorted(x[0] for x in c)
++    ends = sorted(x[1] for x in c)
++    mid = len(c) // 2
++    ini, fin = starts[mid], max(ends[mid], starts[mid])
++    f = {"duracion": round(fin - ini, 4),
++         "amp_media": round(float(np.mean([x[3] for x in mi.values()])), 4),
++         "amp_max": round(float(max(x[3] for x in mi.values())), 4), "votos": len(mi)}
++    for r, sp in enumerate(CONSENSUS_SPEEDS):   # corrida r = velocidad r (como las claves x10/x08/x05)
++        k = "x" + f"{sp:g}".replace(".", "")[:2].ljust(2, "0") if sp != 1.0 else "x10"
++        x = mi.get(r)
++        f[f"en_{k}"] = int(x is not None)
++        f[f"dur_{k}"] = round(x[1] - x[0], 4) if x else 0.0
++        f[f"amp_{k}"] = round(x[3], 4) if x else 0.0
++    ck = (id(y), ini)
++    if ck not in _CACHE_RASGOS:
++        if len(_CACHE_RASGOS) > 200000:
++            _CACHE_RASGOS.clear()
++        _CACHE_RASGOS[ck] = (round(min(attack_ratio(y, sr, ini), 1e3), 4), round(_nivel_db(y, sr, ini), 2))
++    f["ataque"], f["nivel_db"] = _CACHE_RASGOS[ck]
++    return f
++
++
++def _medianas_amp(feats):
++    """Mediana de cada amplitud sobre todos los grupos de la llamada (amp_x*: solo donde la corrida esta)."""
++    med = {}
++    for a in _AMPS:
++        v = [f[a] for f in feats if not (a.startswith("amp_x") and not f["en_" + a[4:]])]
++        m = float(np.median(v)) if v else 0.0
++        med[a] = m if m > 0 else 1.0
++    return med
++
++
++def _prob_filtro(f, med=None):
++    """Probabilidad de clase 1 (nota real) de un grupo. med: medianas si la amplitud es relativa."""
++    x = []
++    for k in FILTRO["features"]:
++        v = f[k]
++        if med is not None and k in med and v != 0:   # ausente (0) sigue en 0
++            v = v / med[k]
++        x.append(v)
++    x = np.asarray(x, dtype=float)
++    if FILTRO["modelo"] == "arbol":
++        t = FILTRO["arbol"]
++        n = 0
++        while t["izq"][n] != -1:   # regla de sklearn: izquierda si x[feature] <= umbral
++            n = t["izq"][n] if x[t["rasgo"][n]] <= t["umbral"][n] else t["der"][n]
++        return float(t["prob"][n])
++    z = float(((x - FILTRO["mean"]) / FILTRO["scale"]) @ FILTRO["coef"] + FILTRO["intercept"])
++    return 1.0 / (1.0 + np.exp(-z))
++
++
++def _filtro_decide(clusters, y, sr):
++    """Lista de bool (se queda) por grupo, con los rasgos del dataset y medianas de TODOS los grupos."""
++    feats = [_rasgos_grupo(c, y, sr) for c in clusters]
++    med = _medianas_amp(feats) if FILTRO["amplitud"] == "relativa" else None
++    return [_prob_filtro(f, med) >= FILTRO["threshold"] for f in feats]
++
+ 
+ def slow_down(bass: Path, workdir: Path, speed: float):
+     """Copia del bajo a otra velocidad SIN cambiar el tono (ffmpeg atempo). None si falla."""
+@@ -128,8 +239,12 @@ def consensus_notes(runs, min_votes=CONSENSUS_MIN_VOTES, tol=CONSENSUS_TOL):
+         else:
+             clusters.append([n])
+     out, kept = [], 0
+-    for c in clusters:
+-        if len({x[4] for x in c}) < min_votes:
++    decide = _filtro_decide(clusters, *_AUDIO) if FILTRO is not None and _AUDIO is not None else None
++    for i, c in enumerate(clusters):
++        if decide is not None:
++            if not decide[i]:
++                continue
++        elif len({x[4] for x in c}) < min_votes:
+             continue
+         kept += 1
+         starts = sorted(x[0] for x in c)
+@@ -167,6 +282,9 @@ def detect_consensus(bass: Path, workdir: Path, on_stage=lambda _t: None, return
+ 
+ 
+ def _detect_consensus(bass: Path, workdir: Path, on_stage):
++    global _AUDIO
++    if FILTRO is not None:
++        _AUDIO = load_mono(bass)     # el filtro necesita el audio antes del primer consensus_notes
+     runs = []
+     for speed in CONSENSUS_SPEEDS:
+         on_stage(f"Consenso: detectando notas a {speed:g}x")
+@@ -1001,6 +1119,9 @@ def transcribe(src: Path, workdir: Path, bpm=None, on_stage=lambda _t: None, alr
+     else:
+         raw = detect_notes(bass)
+     y, sr = load_mono(bass)
++    if FILTRO is not None:
++        global _AUDIO
++        _AUDIO = (y, sr)
+     golpes = None
+     if drums is not None and Path(drums).exists():          # stem de bateria (n8n): tempo por tramos
+         try:
