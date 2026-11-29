@@ -91,6 +91,16 @@ tres canciones. Pendiente: `legato_flags` todavía decide cuerda/traste (un liga
 cuerda) con esas mismas banderas; medir si la digitación mejora sin ellas cuando el evaluador compare
 cuerda/traste.
 
+## Notas que faltan (2026-11-28, `mediciones/faltan/`, sección "Dónde se pierde cada `faltan`" del registro)
+
+- Siguiente candidata: repeticiones de la misma nota que Basic Pitch funde en una nota larga (148 de 401
+  `faltan` en Odisseo, The Strokes y Metric; ninguna etapa posterior las recupera). Ya probado sin éxito:
+  umbrales de Basic Pitch en toda la canción, rescate por `attack_ratio` y por envolvente. Sin probar:
+  picos de la activación de ataque de Basic Pitch dentro de cada nota larga. Medir primero si separan
+  las repeticiones reales de las falsas, con el criterio fijado antes (iteración de `LOOP.md`).
+- Segunda: la auto-mejora pierde 39 notas al cambiar `min_len`, `consensus_tol` y `merge_window` (32 en
+  Metric). Sin medir cuál de los tres.
+
 ## Duraciones
 
 Sesgo de -1 semicorchea corregido en parte el 2026-11-25 (`pipeline.FIN_ADELANTO`). Duraciones exactas:

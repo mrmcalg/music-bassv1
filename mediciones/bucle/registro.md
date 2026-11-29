@@ -906,6 +906,21 @@ etapa donde ya no está. Agregados en `mediciones/faltan/`; detalle por nota en 
     columnas anteriores son idénticas a las del 2026-11-25.
   - Dobles cuerdas: Dark Necessities 3 secciones, Hotel 4, Highway y Creep ninguna.
 
+# Estado al cierre de la sesión (2026-11-28)
+
+- Hecho: rendimiento (137 s -> 74 s en The Strokes, salida idéntica; Rust no), determinismo de
+  `prior_params`, datos con notas fuera del repo (`datos/`, sin copia de seguridad: no borrar),
+  conjunto de datos con `seccion_dobles` y verificación por compás (7 canciones), filtro aprendido
+  (005 y 006, descartado y abandonado), dónde se pierde cada `faltan` (3 canciones).
+- Siguiente paso propuesto: medir si los picos de ataque de Basic Pitch dentro de las notas largas
+  separan las repeticiones fundidas (ver `MEJORAS_FUTURAS.md`, "Notas que faltan"), como iteración 007
+  con el criterio fijado antes.
+- Pendiente de decisión del usuario: limpiar el historial de git (plan en
+  `..\plan_limpiar_historial_2026-11-28.md`, sin ejecutar); los compases +5 de Odisseo; las menciones
+  sueltas de alturas en algunos `.md`.
+- Pendiente de antes: octava (Dark Necessities, Hotel), compases de otro largo (6/8), batería con el
+  Demucs propio de la app, afinación (aplazada).
+
 # Estado al cierre de la sesión (2026-11-25, compases)
 
 - Hecho: pulso amplio, primer tiempo por cambios de nota (con paridad de batería), sin pruebas de

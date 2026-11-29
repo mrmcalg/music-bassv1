@@ -38,6 +38,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - `herramientas/medir_tab_referencia.py` reutiliza `corridas.json` y los parámetros de `project.json`
   guardados: no sirve para evaluar cambios, solo para el informe que lo generó.
 
+- Dónde se pierde cada `faltan`: `herramientas/rastrear_faltan.py` (ver `CLAUDE.md`).
+- `learned_params.json` congelado: `../learned_params_congelado_2026-11-28.json`.
+
 ## Gotchas
 
 - El puntaje de `selfimprove.py` no es verdad de terreno. Sirve para comparar intentos de la misma

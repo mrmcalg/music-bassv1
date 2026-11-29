@@ -48,6 +48,14 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
 - Verificar la lectura de una tab compás a compás contra el audio (solo mide, unos segundos):
   `.venv/Scripts/python.exe herramientas/verificar_lectura.py datos/dataset/<clave> --salida mediciones/dataset/<clave>` (lee `notas.csv`,
   escribe `lectura_por_compas.csv`). Nunca sobre las canciones de prueba final antes de la evaluación.
+- Dónde se pierde cada `faltan` (solo mide, unos 70 s por canción; la tab final sale igual que con
+  `evaluar_a_ciegas.py`): `PYTHONHASHSEED=0 .venv/Scripts/python.exe herramientas/rastrear_faltan.py <stem>
+  <referencia.json> --excluir TEXTO --bateria <drums.mp3> --learned ../learned_params_congelado_2026-11-28.json
+  --agregado mediciones/faltan/<Cancion>.json --detalle datos/faltan/<Cancion>.json`.
+- Filtro de notas aprendido (005 y 006, abandonado; solo para repetir la evaluación):
+  `.venv/Scripts/python.exe herramientas/entrenar_filtro.py evaluar [--umbral f1|exhaustividad] [--amplitud absoluta|relativa] --salida mediciones/filtro/<NNN>_evaluacion.json`.
+- `learned_params.json` congelado para comparaciones: `../learned_params_congelado_2026-11-28.json`
+  (fuera del repo, 26 entradas).
 - Barras de compás de la app frente a la tab alineada (solo mide):
   `.venv/Scripts/python.exe herramientas/medir_compases.py <project.json o salida de evaluar_a_ciegas> mediciones/dataset/<clave>/calidad.json`.
   Línea base del 2026-11-25 en `mediciones/bucle/registro.md` ("Compases").
