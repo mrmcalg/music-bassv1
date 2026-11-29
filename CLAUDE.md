@@ -74,6 +74,23 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   Las métricas fiables son las de ritmo: `faltan` y `sobran`.
 - Nada específico de una canción en el código: ni constantes elegidas mirando una tab, ni casos
   especiales por título, tempo o compás. La tab de referencia solo mide; nunca decide un valor.
+- Excepción aprobada por el usuario (2026-11-28): un modelo entrenado con las etiquetas que salen de las
+  tabs (`datos/dataset/*/notas.csv`) puede decidir en la app solo si cumple todas estas condiciones:
+  1. Se evalúa dejando una canción fuera: el modelo que se mide en una canción se entrenó sin ninguna nota
+     de ella, y cualquier umbral, rasgo o ajuste se eligió sin ella. Las cifras que cuentan son esas.
+  2. Nunca usa las canciones de prueba final (`mediciones/dataset/separacion.md`): ni para entrenar, ni
+     para elegir rasgos, umbrales o parámetros, ni para mirar resultados antes de la evaluación final.
+  3. No contiene nada específico de una canción: ni título, ni tempo, compás o posición en la canción, ni
+     nada calculado con la alineación a la tab (`tab_*`, `pos_rejilla`, `dt_ms`, `sobra_tipo`). Solo
+     rasgos que la app tiene sin la tab.
+  4. Solo aprende de filas que entran; para la altura, solo de filas con altura fiable.
+  5. Las cifras dejando una canción fuera validan el procedimiento; el modelo de la app se entrena con
+     todas las de entrenamiento siguiendo exactamente ese procedimiento.
+  6. Cada vez que cambien los datos, los rasgos o el modelo, se repite la evaluación completa antes de
+     usarlo.
+  Los pesos del modelo entrenado sí van al repositorio, siempre con un archivo al lado que diga con qué
+  canciones se entrenó, el commit del código, la fecha y las cifras de su evaluación dejando una fuera.
+  Fuera de esa excepción la regla sigue igual: ninguna constante se fija a mano mirando una tab.
 - Umbrales nuevos se fijan en una canción y se validan en otra sin volver a ajustarlos. No ajustar un
   umbral mirando los datos de Odisseo y validarlo en Odisseo.
 - `projects/`, `*.wav` y `learned_params.json` son datos locales (gitignored). No editarlos.
@@ -81,6 +98,9 @@ App que transcribe el bajo de una canción a tablatura. Código principal: `pipe
   comercial (referencias, `lectura.txt`, `notas.csv`, `corridas.json`, salidas de `evaluar_a_ciegas.py`,
   etiquetas a mano). Misma estructura que `mediciones/`. En el repo solo código e informes agregados
   (`calidad.json`, `lectura_por_compas.csv`, `salida.txt`, `.md`). Salidas nuevas con notas, a `datos/`.
+- `datos/` NO tiene copia de seguridad: es la única copia de las referencias, `notas.csv`, corridas y
+  salidas con notas. Ningún agente puede borrarla, moverla ni renombrarla, ni ejecutar `git clean` con
+  `-x` o `-X` (borraría lo ignorado). Si hace falta cambiar algo dentro, se copia y se pregunta antes.
 - Las herramientas de `herramientas/` solo miden. Los cambios de comportamiento van en `pipeline.py`.
 - Formato de las tabs (PDF y texto): copiar a Ultimate Guitar, no inventar notación. El PDF lleva el
   ritmo como las tabs oficiales (Guitar Pro); el texto, solo cifras, como las tabs de texto de UG.
