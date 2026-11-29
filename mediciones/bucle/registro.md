@@ -798,6 +798,36 @@ Resultado (medido después; el criterio no se tocó):
     elige otros parámetros con otras notas de partida. Medido sobre grupos, el problema no es el que la
     app tiene al final. En Metric sube `coinciden` (+58) pero también `sobran` (+40).
 
+## Dónde se pierde cada `faltan` (2026-11-28, solo medición, sin cambios en la app)
+
+`herramientas/rastrear_faltan.py` corre la app a ciegas como `evaluar_a_ciegas.py` (stem, `--bateria`,
+`--excluir`, `learned_params` congelado, `PYTHONHASHSEED` 0) envolviendo las etapas, sin cambiarlas: la tab
+final sale idéntica a la de `evaluar_a_ciegas.py` en las 3. Copia de `audit_notes` con la regla de cada
+nota, comprobada contra la real en las 48 llamadas. Cada `faltan` se busca etapa por etapa (ataque a
+<= 0.07 s, misma altura u octava) con los parámetros de partida de la auto-mejora; cuenta en la primera
+etapa donde ya no está. Agregados en `mediciones/faltan/`; detalle por nota en `datos/faltan/`.
+
+| etapa | Odisseo (99) | The Strokes (163) | Metric (139) | total (401) |
+|---|---|---|---|---|
+| el stem calla | 0 | 81 | 1 | 82 (20.4 %) |
+| ninguna corrida de Basic Pitch | 27 | 37 | 56 | 120 (29.9 %) |
+| una sola corrida (el consenso pide 2) | 21 | 33 | 29 | 83 (20.7 %) |
+| 2+ corridas pero el consenso no la deja | 6 | 3 | 4 | 13 (3.2 %) |
+| `min_len` | 16 | 0 | 5 | 21 (5.2 %) |
+| auditoría: duplicada / armónico / floja | 4 / 0 / 1 | 9 / 0 / 0 | 4 / 6 / 1 | 17 / 6 / 2 (6.2 %) |
+| voces (mismo instante) | 2 | 0 | 1 | 3 (0.7 %) |
+| cuantización | 0 | 0 | 0 | 0 |
+| parámetros que eligió la auto-mejora | 7 | 0 | 32 | 39 (9.7 %) |
+| otra: la app pone 1 nota para 2 ataques de la tab a < 70 ms | 15 | 0 | 0 | 15 (3.7 %) |
+
+- De las 203 que Basic Pitch no ve o solo ve en una corrida, 148 caen dentro de una nota larga de la
+  misma altura (repetición fundida: Odisseo 28, The Strokes 55, Metric 65) y 51 junto a una nota de
+  otra altura. (Detalle con `datos/dataset/<clave>/corridas.json`, que es el mismo stem.)
+- The Strokes: las 81 del stem mudo y 14 más caen en el final con dobles cuerdas (168-197, sin validar).
+- Auto-mejora: Metric pasa a `min_len` 0.12, `consensus_tol` 0.05 y `merge_window` 0.03 y pierde 32
+  notas; Odisseo, 7. Sin medir qué parámetro de los tres las quita.
+- Cuantización: 0 en las 3, como en la medición del 2026-11-24.
+
 ## Determinismo de `prior_params` (2026-11-28)
 
 - Fuentes buscadas en `pipeline.py`, `selfimprove.py` y `app.py` (sets iterados, desempates por orden,

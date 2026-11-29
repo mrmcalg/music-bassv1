@@ -1,0 +1,73 @@
+{
+ "alineacion": {
+  "bpm": 164.99999999999403,
+  "votos": 951.0
+ },
+ "cancion": "Strokes",
+ "faltan_medir": 163,
+ "faltan_total": 163,
+ "llamadas_audit_verificadas": 16,
+ "llamadas_build_result": 16,
+ "params_FINAL": {
+  "bpm": null,
+  "clean": "suave",
+  "legato_ratio": 1.3,
+  "merge_window": 0.045,
+  "min_amp": 0.25,
+  "min_len": 0.0,
+  "simul_min_rel": 0.7
+ },
+ "params_P0": {
+  "bpm": null,
+  "clean": "suave",
+  "legato_ratio": 1.3,
+  "merge_window": 0.045,
+  "min_amp": 0.25,
+  "min_len": 0.08,
+  "simul_min_rel": 0.7
+ },
+ "params_auto_mejora": {
+  "bpm": null,
+  "clean": "suave",
+  "consensus_tol": 0.11,
+  "consensus_votes": 2,
+  "legato_ratio": 1.3,
+  "merge_window": 0.045,
+  "min_amp": 0.25,
+  "min_len": 0.0,
+  "simul_min_rel": 0.7,
+  "tempo_pico": 0
+ },
+ "por_categoria": {
+  "auditoria_duplicada": {
+   "n": 9,
+   "pct": 5.5
+  },
+  "consenso_otro": {
+   "n": 3,
+   "pct": 1.8
+  },
+  "ninguna_corrida": {
+   "n": 37,
+   "pct": 22.7
+  },
+  "stem_mudo": {
+   "n": 81,
+   "pct": 49.7
+  },
+  "una_corrida": {
+   "n": 33,
+   "pct": 20.2
+  }
+ },
+ "por_subrazon": {},
+ "procedencia": {
+  "PYTHONHASHSEED": "0",
+  "commit": "4728cee5ff732ca50a2a0ae4ab903180c0d2f6ce",
+  "fecha": "2026-11-28",
+  "segundos_app": 51.6,
+  "sha256_learned": "c62608394e0122f19df203d7e3650d13795672c69daba39fc310138d596c767e",
+  "sha256_referencia": "2961bcf50f49533bc9d1d5948fde1e12a776e4b944db0d8ea25d014af4806889",
+  "sha256_stem": "098b6350378325c670e789419681774e0f8208a4723b613c4a64672b8c7242b1"
+ }
+}

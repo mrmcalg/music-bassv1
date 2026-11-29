@@ -1,0 +1,98 @@
+{
+ "alineacion": {
+  "bpm": 159.99999999999432,
+  "votos": 528.0
+ },
+ "cancion": "Odisseo",
+ "faltan_medir": 99,
+ "faltan_total": 99,
+ "llamadas_audit_verificadas": 16,
+ "llamadas_build_result": 16,
+ "params_FINAL": {
+  "bpm": null,
+  "clean": "suave",
+  "legato_ratio": 1.3,
+  "merge_window": 0.06,
+  "min_amp": 0.25,
+  "min_len": 0.08,
+  "simul_min_rel": 0.7
+ },
+ "params_P0": {
+  "bpm": null,
+  "clean": "suave",
+  "legato_ratio": 1.3,
+  "merge_window": 0.045,
+  "min_amp": 0.25,
+  "min_len": 0.08,
+  "simul_min_rel": 0.7
+ },
+ "params_auto_mejora": {
+  "bpm": null,
+  "clean": "suave",
+  "consensus_tol": 0.05,
+  "consensus_votes": 2,
+  "legato_ratio": 1.3,
+  "merge_window": 0.06,
+  "min_amp": 0.25,
+  "min_len": 0.08,
+  "simul_min_rel": 0.7,
+  "tempo_pico": 0
+ },
+ "por_categoria": {
+  "auditoria_duplicada": {
+   "n": 4,
+   "pct": 4.0
+  },
+  "auditoria_floja": {
+   "n": 1,
+   "pct": 1.0
+  },
+  "auto_mejora": {
+   "n": 7,
+   "pct": 7.1
+  },
+  "consenso_otro": {
+   "n": 6,
+   "pct": 6.1
+  },
+  "min_len": {
+   "n": 16,
+   "pct": 16.2
+  },
+  "ninguna_corrida": {
+   "n": 27,
+   "pct": 27.3
+  },
+  "otra": {
+   "n": 15,
+   "pct": 15.2
+  },
+  "una_corrida": {
+   "n": 21,
+   "pct": 21.2
+  },
+  "voces": {
+   "n": 2,
+   "pct": 2.0
+  }
+ },
+ "por_subrazon": {
+  "otra/en_tab_final_emparejada_con_otro_ataque": {
+   "n": 15,
+   "pct": 15.2
+  },
+  "voces/mismo_instante": {
+   "n": 2,
+   "pct": 2.0
+  }
+ },
+ "procedencia": {
+  "PYTHONHASHSEED": "0",
+  "commit": "4728cee5ff732ca50a2a0ae4ab903180c0d2f6ce",
+  "fecha": "2026-11-28",
+  "segundos_app": 45.0,
+  "sha256_learned": "c62608394e0122f19df203d7e3650d13795672c69daba39fc310138d596c767e",
+  "sha256_referencia": "11f274674b2c7e00d3c70b9c6505acd842a8b310c264bf4da6dd1793b0a6924f",
+  "sha256_stem": "c6531bd463f525e405722bf67883ff90d67f5bc457d0fe6b99530aae85a938bd"
+ }
+}
