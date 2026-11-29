@@ -2,6 +2,7 @@
 mediciones/bucle/registro.md; excepcion de CLAUDE.md). Solo mide: no toca la app.
 
     .venv\\Scripts\\python.exe herramientas/entrenar_filtro.py evaluar [--salida mediciones/filtro/005_evaluacion.json]
+        [--umbral f1|exhaustividad] [--amplitud absoluta|relativa]
 
 evaluar: lee datos/dataset/<clave>/notas.csv de las 7 canciones de entrenamiento (nunca las de prueba final
          ni datos/dataset/prueba/ ni fuera/). Filas detectada con entra = 1 y seccion_dobles = 0.
@@ -11,7 +12,11 @@ evaluar: lee datos/dataset/<clave>/notas.csv de las 7 canciones de entrenamiento
          Modelos fijos (regresion logistica estandarizada y arbol) frente a la regla votos >= 2.
          Dejando una cancion fuera; el umbral de probabilidad sale de un dejando-una-fuera interno con las
          canciones de entrenamiento de ese pliegue (maximiza F1; empate: el menor). Nunca se mira la cancion
-         evaluada. Imprime tablas markdown y escribe un JSON solo con agregados (sin notas ni datos de tab).
+         evaluada. Opciones del protocolo 006 (los valores por defecto reproducen 005 byte a byte):
+         --umbral exhaustividad: el umbral es el mayor t cuya exhaustividad fuera de muestra (dejando-una-fuera
+         interno) iguala a la de la regla votos >= 2 sobre las canciones de entrenamiento de la rotacion.
+         --amplitud relativa: amp_* / mediana de esa amplitud en todas las filas detectada de la cancion.
+         Imprime tablas markdown y escribe un JSON solo con agregados (sin notas ni datos de tab).
 
 Plan (no implementado):
 entrenar:  paso 5 del protocolo. Sigue exactamente el procedimiento de `evaluar` (mismos rasgos, modelo y
@@ -63,6 +68,19 @@ def num(s):
     return float(s) if s != "" else 0.0
 
 
+AMPS = ["amp_media", "amp_max", "amp_x10", "amp_x08", "amp_x05"]
+
+
+def medianas_amplitud(filas):
+    """Mediana por cancion de cada amplitud sobre TODAS las filas detectada (antes de filtrar entra,
+    seccion_dobles o altura); en amp_x* solo las filas donde esa amplitud no esta vacia."""
+    med = {}
+    for a in AMPS:
+        v = [float(r[a]) for r in filas if r["fila"] == "detectada" and r[a] != ""]
+        med[a] = float(np.median(v)) if v else None
+    return med
+
+
 def cargar(clave):
     assert clave in ENTRENAMIENTO and clave not in PROHIBIDAS, clave
     ruta = RAIZ / "datos" / "dataset" / clave / "notas.csv"
@@ -73,17 +91,25 @@ def cargar(clave):
     return filas, sha
 
 
-def vistas(clave, filas):
+def vistas(clave, filas, med=None):
     """Devuelve datos de las vistas A y B de una cancion."""
     base = [r for r in filas if r["entra"] == "1" and r["seccion_dobles"] == "0"]
     det = [r for r in base if r["fila"] == "detectada"]
     falt = [r for r in base if r["fila"] == "faltante"]
     out = {}
+
+    def fila_x(r):
+        v = [num(r[c]) for c in RASGOS]
+        if med is not None:   # amplitud relativa: ausente (vacio) sigue en 0
+            for a in AMPS:
+                if r[a] != "":
+                    v[RASGOS.index(a)] = float(r[a]) / med[a]
+        return v
     # Vista A
     X, y = [], []
     for r in det:
         if r["etiqueta"] in POS_A or r["etiqueta"] == "sobra":
-            X.append([num(r[c]) for c in RASGOS])
+            X.append(fila_x(r))
             y.append(1 if r["etiqueta"] in POS_A else 0)
     out["A"] = dict(X=np.array(X, dtype=float).reshape(-1, len(RASGOS)), y=np.array(y, dtype=int),
                     excluidas=0, faltantes=len(falt))
@@ -94,7 +120,7 @@ def vistas(clave, filas):
             if r["altura_fiable"] != "1":
                 continue
             if r["etiqueta"] == "coincide" or r["etiqueta"] == "sobra":
-                X.append([num(r[c]) for c in RASGOS])
+                X.append(fila_x(r))
                 y.append(1 if r["etiqueta"] == "coincide" else 0)
             elif r["etiqueta"] in ("octava", "otra_nota", "muerta"):
                 exc += 1
@@ -112,7 +138,8 @@ def metricas(y, pred):
     p = tp / (tp + fp) if tp + fp else 0.0
     r = tp / (tp + fn) if tp + fn else 0.0
     f = 2 * p * r / (p + r) if p + r else 0.0
-    return dict(n=int(len(y)), positivos=int(y.sum()), precision=p, exhaustividad=r, f1=f)
+    return dict(n=int(len(y)), positivos=int(y.sum()), precision=p, exhaustividad=r, f1=f,
+                falsos_positivos=fp)
 
 
 def f1(y, pred):
@@ -125,7 +152,7 @@ def hacer_modelo(nombre):
     return DecisionTreeClassifier(max_depth=4, min_samples_leaf=50, random_state=0)
 
 
-def elegir_umbral(modelo, datos):
+def elegir_umbral(modelo, datos, modo="f1"):
     """datos: {cancion: (X, y)} solo de entrenamiento. Dejando-una-fuera interno."""
     ys, ps = [], []
     for c in sorted(datos):
@@ -137,6 +164,16 @@ def elegir_umbral(modelo, datos):
         ys.append(datos[c][1])
     y, p = np.concatenate(ys), np.concatenate(ps)
     cands = sorted(set(np.unique(p).tolist()) | {0.5})
+    if modo == "exhaustividad":
+        # R_base: exhaustividad de votos >= 2 sobre las filas de entrenamiento de la rotacion (todas juntas)
+        vot = np.concatenate([datos[k][0][:, RASGOS.index("votos")] for k in sorted(datos)])
+        yy = np.concatenate([datos[k][1] for k in sorted(datos)])
+        r_base = metricas(yy, (vot >= VOTOS_MIN).astype(int))["exhaustividad"]
+        mejor_t = None
+        for t in cands:   # ascendente: se queda el mayor t que cumple
+            if metricas(y, (p >= t).astype(int))["exhaustividad"] >= r_base:
+                mejor_t = t
+        return float(mejor_t)
     mejor_t, mejor_f = None, -1.0
     for t in cands:   # ascendente: el empate se queda con el menor
         f = f1(y, (p >= t).astype(int))
@@ -151,7 +188,7 @@ def importancia(modelo, m):
     return m.feature_importances_
 
 
-def evaluar_vista(vista, canciones, datos):
+def evaluar_vista(vista, canciones, datos, modo="f1"):
     """Dejando una cancion fuera. Devuelve resultados por cancion y total."""
     preds = {"base": {}, "logistica": {}, "arbol": {}}
     umbrales = {"logistica": {}, "arbol": {}}
@@ -163,7 +200,7 @@ def evaluar_vista(vista, canciones, datos):
         Xc = datos[c][0]
         preds["base"][c] = (Xc[:, RASGOS.index("votos")] >= VOTOS_MIN).astype(int)
         for nombre in ("logistica", "arbol"):
-            t = elegir_umbral(nombre, ent)
+            t = elegir_umbral(nombre, ent, modo)
             m = hacer_modelo(nombre).fit(Xt, yt)
             preds[nombre][c] = (m.predict_proba(Xc)[:, 1] >= t).astype(int)
             umbrales[nombre][c] = t
@@ -203,8 +240,8 @@ def tabla(vista, canciones, datos, res):
     L.append(f"### Vista {vista} ({'ritmo' if vista == 'A' else 'altura'}, {len(canciones)} canciones)")
     L.append("")
     L.append("| cancion | filas | pos | neg | excl | faltantes | umbral log / arb | base P/R/F1 | "
-             "logistica P/R/F1 | arbol P/R/F1 | gana log | gana arb |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+             "logistica P/R/F1 | arbol P/R/F1 | gana log | gana arb | sobrantes que pasan base/log/arb |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     tf = te = 0
     for c in canciones:
         r = res["canciones"][c]
@@ -219,7 +256,9 @@ def tabla(vista, canciones, datos, res):
         ga = "si" if c in res["victorias"]["arbol"]["canciones_ganadas"] else "no"
         L.append(f"| {c} | {len(y)} | {int(y.sum())} | {int((y == 0).sum())} | {d['excluidas']} | "
                  f"{d['faltantes']} | {f3(r['logistica']['umbral'])} / {f3(r['arbol']['umbral'])} | "
-                 f"{prf('base')} | {prf('logistica')} | {prf('arbol')} | {gl} | {ga} |")
+                 f"{prf('base')} | {prf('logistica')} | {prf('arbol')} | {gl} | {ga} | "
+                 f"{r['base']['falsos_positivos']}/{r['logistica']['falsos_positivos']}/"
+                 f"{r['arbol']['falsos_positivos']} |")
     t = res["total"]
     ytot = np.concatenate([datos[c][1] for c in canciones])
 
@@ -229,7 +268,9 @@ def tabla(vista, canciones, datos, res):
     va = res["victorias"]["arbol"]
     L.append(f"| TOTAL | {len(ytot)} | {int(ytot.sum())} | {int((ytot == 0).sum())} | {te} | {tf} | - | "
              f"{prt('base')} | {prt('logistica')} | {prt('arbol')} | "
-             f"{vl['n_ganadas']}/{len(canciones)} | {va['n_ganadas']}/{len(canciones)} |")
+             f"{vl['n_ganadas']}/{len(canciones)} | {va['n_ganadas']}/{len(canciones)} | "
+             f"{t['base']['falsos_positivos']}/{t['logistica']['falsos_positivos']}/"
+             f"{t['arbol']['falsos_positivos']} |")
     L.append("")
     L.append(f"Gana la vista: logistica {'SI' if vl['gana_vista'] else 'no'}, "
              f"arbol {'SI' if va['gana_vista'] else 'no'}.")
@@ -254,27 +295,45 @@ def commit():
         return None
 
 
-def evaluar(salida):
+def quitar_fp(o):
+    """Con las opciones por defecto el JSON no lleva falsos_positivos (identico a 005)."""
+    if isinstance(o, dict):
+        o.pop("falsos_positivos", None)
+        for v in o.values():
+            quitar_fp(v)
+    elif isinstance(o, list):
+        for v in o:
+            quitar_fp(v)
+
+
+def evaluar(salida, umbral="f1", amplitud="absoluta"):
     t0 = time.time()
     comprobar_rasgos()
     assert not set(ENTRENAMIENTO) & set(PROHIBIDAS)
     ENTRENAMIENTO.sort()
     por = {}
     shas = {}
+    medianas = {}
     for c in ENTRENAMIENTO:
         filas, shas[c] = cargar(c)
-        por[c] = vistas(c, filas)
+        medianas[c] = medianas_amplitud(filas)
+        if amplitud == "relativa":
+            assert all(m is not None and m > 0 for m in medianas[c].values()), (c, medianas[c])
+        por[c] = vistas(c, filas, medianas[c] if amplitud == "relativa" else None)
     assert not set(por) & set(PROHIBIDAS)
     salida_json = {"procedencia": {
         "fecha": date.today().isoformat(), "commit": commit(), "sklearn": sklearn.__version__,
         "rasgos": RASGOS, "entrenamiento": ENTRENAMIENTO,
-        "sha256_notas_csv": {c: shas[c] for c in ENTRENAMIENTO}}}
+        "sha256_notas_csv": {c: shas[c] for c in ENTRENAMIENTO},
+        "opciones": {"umbral": umbral, "amplitud": amplitud}}}
+    if amplitud == "relativa":
+        salida_json["medianas_amplitud"] = {c: medianas[c] for c in ENTRENAMIENTO}
     textos = []
     ganador = {}
     for vista in ("A", "B"):
         canciones = [c for c in ENTRENAMIENTO if vista in por[c]]
         datos = {c: (por[c][vista]["X"], por[c][vista]["y"], por[c][vista]) for c in canciones}
-        res = evaluar_vista(vista, canciones, {c: datos[c][:2] for c in canciones})
+        res = evaluar_vista(vista, canciones, {c: datos[c][:2] for c in canciones}, umbral)
         textos.append(tabla(vista, canciones, datos, res))
         for c in canciones:
             res["canciones"][c]["conteos"] = {
@@ -299,6 +358,8 @@ def evaluar(salida):
     salida_json["procedencia"]["rasgos"] = RASGOS
     print("\n\n".join(textos))
     print(f"\nPaso 5 segun la regla: {paso5 if paso5 else 'ninguno (no gana en la vista A)'}")
+    if umbral == "f1" and amplitud == "absoluta":
+        quitar_fp(salida_json)
     ruta = Path(salida)
     if not ruta.is_absolute():
         ruta = RAIZ / ruta
@@ -314,9 +375,11 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("evaluar")
     e.add_argument("--salida", default="mediciones/filtro/005_evaluacion.json")
+    e.add_argument("--umbral", choices=["f1", "exhaustividad"], default="f1")
+    e.add_argument("--amplitud", choices=["absoluta", "relativa"], default="absoluta")
     a = ap.parse_args()
     if a.cmd == "evaluar":
-        evaluar(a.salida)
+        evaluar(a.salida, a.umbral, a.amplitud)
 
 
 if __name__ == "__main__":
